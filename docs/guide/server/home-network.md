@@ -35,6 +35,6 @@ Matinee decides a device is at home by the address its connection comes from, an
 
 - **apt, dnf, Homebrew, source, and Docker with `--network host`:** a device with a private address (such as `192.168.x.x`) connecting straight to the server counts as home.
 - **Behind a reverse proxy or ingress,** every request arrives from the proxy, including ones from the internet, so requests through it never count as home. Give the home network its own way in with `MATINEE_HOME_ADDR` (for example `:7172`); only connections there count, and the apps at home use it. Don't forward that port from your router.
-- **Kubernetes:** the chart does this for you. It opens port 7172 on the server's node (`discovery.homePort`) and runs the announcer on the same node, so the apps at home connect there and use your ingress address away from home. Set `discovery.homePort=0` to turn it off.
+- **Kubernetes:** the chart does this for you. It opens port 7172 on the server's node (`discovery.homePort`) and runs the announcer on the same node, so the apps at home connect there and use your ingress address away from home.<!-- since: v0.2.19 --> When the server moves to another node, the announcement moves with it.<!-- /since --> Set `discovery.homePort=0` to turn it off.
 
 If something in front of Matinee rewrites addresses without saying so, such as a port forward that makes internet traffic look like it comes from your router, turn on **Ask for sign-in at home**.
