@@ -33,6 +33,9 @@ The folder picker shows what the *server* can see. In Docker, your media has to 
 
 - The phone or TV has to be on the same network as the server.
 - In Docker, the server can only announce itself with `--network host`.
+<!-- since: v0.2.19 -->
+- On Kubernetes, if the apps say **Can't reach** a node's address with port 7172 while the web page works, they were sent to a node Matinee has left. The chart's announcer follows the server to its new node within about 10 seconds; go back and pick the server again. On a chart older than v0.2.19, restart the discovery pod (`kubectl delete pod -l app.kubernetes.io/component=discovery`) so it moves next to the server.
+<!-- /since -->
 - You can always type the server's address instead, such as `http://192.168.1.20:7171`.
 
 See [Home network](/docs/server/home-network/).

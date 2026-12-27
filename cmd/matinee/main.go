@@ -594,13 +594,16 @@ func initDBSecret() error {
 
 // announce runs on its own to make a server the apps can't otherwise see on
 // the local network findable, such as one inside Kubernetes: the Helm chart
-// runs it on the host network, pointing at the server's public address.
+// runs it on the host network, pointing at the server's public address. With
+// a home port the chart runs one on every node with -follow, and only the
+// node the server is on answers.
 func announce() error {
 	fs := flag.NewFlagSet("announce", flag.ContinueOnError)
 	var a discovery.Announcement
 	fs.StringVar(&a.URL, "url", os.Getenv("MATINEE_PUBLIC_URL"), "the server's address, such as https://matinee.example.com")
 	fs.StringVar(&a.Name, "name", cmp.Or(os.Getenv("MATINEE_SERVER_NAME"), "Matinee"), "the name the apps show")
 	homePort := fs.Int("home-port", 0, "a port on this host that serves Matinee to the home network (the server's MATINEE_HOME_ADDR)")
+	follow := fs.Bool("follow", false, "with -home-port, announce only while Matinee answers on that port here, for an announcer on every node")
 	if err := fs.Parse(os.Args[2:]); err != nil {
 		return err
 	}
@@ -621,10 +624,17 @@ func announce() error {
 	if *homePort > 0 {
 		a.Port, a.Home = *homePort, true
 	}
+	if *follow && *homePort <= 0 {
+		return errors.New("-follow needs -home-port")
+	}
 	a.Version = version.Version
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
-	return discovery.Run(ctx, a, slog.New(slog.NewTextHandler(os.Stderr, nil)))
+	log := slog.New(slog.NewTextHandler(os.Stderr, nil))
+	if *follow {
+		return discovery.Follow(ctx, a, log, discovery.HomeServing(*homePort), 10*time.Second)
+	}
+	return discovery.Run(ctx, a, log)
 }
 
 // listenPort is the port in an address like ":7171" or "0.0.0.0:8080".

@@ -48,10 +48,7 @@ func (a Announcement) TXT() []string {
 // on (no interface up yet, or multicast refused), it says why and tries
 // again, waiting a little longer each time, rather than giving up.
 func Run(ctx context.Context, a Announcement, log *slog.Logger) error {
-	name := a.Name
-	if name == "" {
-		name = "Matinee"
-	}
+	name := instanceName(a)
 	delay := retryFirst
 	for {
 		server, err := register(name, Service, "local.", a.Port, a.TXT(), homeInterfaces())
@@ -69,6 +66,14 @@ func Run(ctx context.Context, a Announcement, log *slog.Logger) error {
 		}
 		delay = min(delay*2, retryMax)
 	}
+}
+
+// instanceName is the name a is announced under: its own, or Matinee.
+func instanceName(a Announcement) string {
+	if a.Name == "" {
+		return "Matinee"
+	}
+	return a.Name
 }
 
 // How long Run waits before trying to announce again: retryFirst, doubling

@@ -150,6 +150,10 @@ Run one replica for now: a transcode in progress lives in the pod that started i
 
 The chart runs a small announcer on a node's host network so the apps find the server at home, pointing them at your ingress address. It also opens port 7172 on Matinee's node (`discovery.homePort`) as the [home network's own way in](/docs/server/home-network/#how-matinee-knows-youre-at-home), so devices at home can watch without signing in while everything through the ingress signs in. Set `discovery.homePort=0` to turn that off, `discovery.url` if your ingress is managed outside the chart, and `discovery.enabled=false` to keep the server unlisted.
 
+<!-- since: v0.2.19 -->
+The apps at home connect to the node that announces the server, so with a home port the announcer runs on every node (a few MB of memory each) and only the node Matinee is on answers. It checks every 10 seconds, so when Kubernetes moves Matinee to another node (that node restarts, or loses its network for a moment), the apps follow it there instead of trying the node it left. Without a home port a single announcer runs, since the apps then only need your ingress address.
+<!-- /since -->
+
 <!-- since: v0.1.1 -->
 ## Watching away from home
 
