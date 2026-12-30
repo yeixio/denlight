@@ -8,7 +8,7 @@
 set -euo pipefail
 
 tag="$1"
-repo="${GITHUB_REPOSITORY:-yeixio/lusoria}"
+repo="${GITHUB_REPOSITORY:-yeixio/denlight}"
 owner="${repo%%/*}"
 version="${tag#v}"
 
@@ -21,13 +21,13 @@ cat <<NOTES
 ### Install
 
 - **Docker:** \`docker pull ghcr.io/${repo}:${version}\`
-- **Kubernetes:** \`helm install lusoria oci://ghcr.io/${owner}/charts/lusoria --version ${version}\`
-- **Homebrew (macOS, Linux):** \`brew tap yeixio/lusoria https://github.com/yeixio/lusoria && brew install yeixio/lusoria/lusoria\`
-- **Debian, Ubuntu, Fedora, RHEL:** add the apt or dnf repository as the [README](https://github.com/${repo}#debian-and-ubuntu) shows, or install the \`.deb\` or \`.rpm\` below. Either runs Lusoria as a service on port 7171.
+- **Kubernetes:** \`helm install denlight oci://ghcr.io/${owner}/charts/denlight --version ${version}\`
+- **Homebrew (macOS, Linux):** \`brew tap yeixio/denlight https://github.com/yeixio/denlight && brew install yeixio/denlight/denlight\`
+- **Debian, Ubuntu, Fedora, RHEL:** add the apt or dnf repository as the [README](https://github.com/${repo}#debian-and-ubuntu) shows, or install the \`.deb\` or \`.rpm\` below. Either runs Denlight as a service on port 7171.
 NOTES
 # The Mac app is attached only when it was signed (see mac.yml).
-if [ -n "${MAC_APP:-}" ] || gh release view "$tag" -R "$repo" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx Lusoria-Server.dmg; then
-  echo "- **Mac app:** download \`Lusoria-Server.dmg\` below and drag Lusoria Server to Applications. It runs the server from the menu bar and updates itself (macOS 13 or later)."
+if [ -n "${MAC_APP:-}" ] || gh release view "$tag" -R "$repo" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx Denlight-Server.dmg; then
+  echo "- **Mac app:** download \`Denlight-Server.dmg\` below and drag Denlight Server to Applications. It runs the server from the menu bar and updates itself (macOS 13 or later)."
 fi
 cat <<NOTES
 - **Single binary:** download the archive for your system below. FFmpeg must be on the PATH.

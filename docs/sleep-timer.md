@@ -1,6 +1,6 @@
 # Sleep timer
 
-Every Lusoria player has a sleep timer, for falling asleep to a film or a
+Every Denlight player has a sleep timer, for falling asleep to a film or a
 show. This page is the shared behaviour for the web player and the apps
 (web `src/player/sleep.ts`, apps `src/sleep.ts`). It needs nothing from the
 server.

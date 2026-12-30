@@ -16,15 +16,15 @@ func TestTXT(t *testing.T) {
 	if want := []string{"product=matinee", "version=1.2.0"}; !slices.Equal(got, want) {
 		t.Fatalf("without a URL: %q", got)
 	}
-	got = Announcement{Port: 443, URL: "https://lusoria.example.com/", Version: "1.2.0"}.TXT()
-	if !slices.Contains(got, "url=https://lusoria.example.com") {
+	got = Announcement{Port: 443, URL: "https://denlight.example.com/", Version: "1.2.0"}.TXT()
+	if !slices.Contains(got, "url=https://denlight.example.com") {
 		t.Fatalf("with a URL: %q", got)
 	}
 	if slices.Contains(got, "home=1") {
 		t.Fatalf("an announcer without a home port claimed one: %q", got)
 	}
-	got = Announcement{Port: 7172, URL: "https://lusoria.example.com", Version: "1.2.0", Home: true}.TXT()
-	if !slices.Contains(got, "home=1") || !slices.Contains(got, "url=https://lusoria.example.com") {
+	got = Announcement{Port: 7172, URL: "https://denlight.example.com", Version: "1.2.0", Home: true}.TXT()
+	if !slices.Contains(got, "home=1") || !slices.Contains(got, "url=https://denlight.example.com") {
 		t.Fatalf("with a home port: %q", got)
 	}
 	got = Announcement{Port: 7171, Version: "1.2.0", UUID: "0f8fad5b-d9cb-469f-a165-70867728950e"}.TXT()
@@ -104,7 +104,7 @@ func TestRunRetries(t *testing.T) {
 	if tries != 4 {
 		t.Errorf("tries = %d, want 4", tries)
 	}
-	if !slices.Equal(announced, []string{"_lusoria._tcp", "_matinee._tcp"}) {
+	if !slices.Equal(announced, []string{"_denlight._tcp", "_matinee._tcp"}) {
 		t.Errorf("announced as %v", announced)
 	}
 }

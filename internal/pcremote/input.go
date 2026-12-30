@@ -7,7 +7,7 @@ import (
 // The player's input comes as the game stream's messages (see
 // gamestream.Session.input, and gamehost's kbm.go for 4 to 8): libretro's
 // button bits and a signed byte per stick axis for each controller, Linux
-// key codes, and the mouse. input turns them into what lusoria-pcremote
+// key codes, and the mouse. input turns them into what denlight-pcremote
 // takes, as Moonlight sends them: Xbox-style controllers, Windows
 // virtual-key codes.
 

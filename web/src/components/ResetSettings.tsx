@@ -13,16 +13,16 @@ import { Button } from './ui'
 // localSettings are what this browser keeps itself: its choices, not
 // what's playing, nor per-title fixes such as a film's lip sync.
 const localSettings = [
-  'lusoria.language',
-  'lusoria-theme',
-  'lusoria.audioDelay',
-  'lusoria.clearVoice',
-  'lusoria.subtitles',
-  'lusoria.visualizer',
-  'lusoria.music.volume',
-  'lusoria.watchCountry',
+  'denlight.language',
+  'denlight-theme',
+  'denlight.audioDelay',
+  'denlight.clearVoice',
+  'denlight.subtitles',
+  'denlight.visualizer',
+  'denlight.music.volume',
+  'denlight.watchCountry',
 ]
-const localPrefixes = ['lusoria.books.speed.']
+const localPrefixes = ['denlight.books.speed.']
 
 /** Clears this browser's own settings from storage. */
 export function clearLocalSettings(storage: Storage = localStorage) {

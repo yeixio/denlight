@@ -1,8 +1,8 @@
 # Voice
 
-"Hey Siri, play Abbey Road on Lusoria", and the same through Google
+"Hey Siri, play Abbey Road on Denlight", and the same through Google
 Assistant or Android Auto. The phone apps hear the request and play it in
-their audio player (lusoria-apps `mobile/modules/lusoria-car`): Siri.swift on
+their audio player (denlight-apps `mobile/modules/denlight-car`): Siri.swift on
 iPhones, Voice.kt and VoiceActivity.kt on Android. The guide page is
 `docs/guide/apps/voice.md`.
 
@@ -38,7 +38,7 @@ before `/search/play` gets the first music or book result of `/search`.
   the session's play-from-search the same way. `Library.planVoice` does the
   rest.
 - With the app's player open (and on screen), a song, album, artist or book
-  plays there, as a pick in the car does; playlists and "play Lusoria" play
+  plays there, as a pick in the car does; playlists and "play Denlight" play
   in the native player.
-- "Play Lusoria" with nothing named resumes what played last, else shuffles
+- "Play Denlight" with nothing named resumes what played last, else shuffles
   the music.

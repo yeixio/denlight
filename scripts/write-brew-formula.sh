@@ -1,5 +1,5 @@
 #!/bin/sh
-# Writes Formula/lusoria.rb from packaging/homebrew/lusoria.rb.tmpl and the
+# Writes Formula/denlight.rb from packaging/homebrew/denlight.rb.tmpl and the
 # checksums in dist/SHA256SUMS.txt.
 # Usage: VERSION=1.2.3 scripts/write-brew-formula.sh  (after scripts/release-binaries.sh)
 set -eu
@@ -8,8 +8,8 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 sums="$ROOT/dist/SHA256SUMS.txt"
 
 sha() {
-	s="$(awk -v f="lusoria_${VERSION}_$1.tar.gz" '$2 == f {print $1}' "$sums")"
-	[ -n "$s" ] || { echo "no checksum for lusoria_${VERSION}_$1.tar.gz in $sums" >&2; exit 1; }
+	s="$(awk -v f="denlight_${VERSION}_$1.tar.gz" '$2 == f {print $1}' "$sums")"
+	[ -n "$s" ] || { echo "no checksum for denlight_${VERSION}_$1.tar.gz in $sums" >&2; exit 1; }
 	echo "$s"
 }
 darwin_arm64="$(sha darwin_arm64)"
@@ -25,5 +25,5 @@ sed \
 	-e "s/DARWIN_AMD64_SHA/${darwin_amd64}/" \
 	-e "s/LINUX_ARM64_SHA/${linux_arm64}/" \
 	-e "s/LINUX_AMD64_SHA/${linux_amd64}/" \
-	"$ROOT/packaging/homebrew/lusoria.rb.tmpl" > "$ROOT/Formula/lusoria.rb"
-echo "Wrote Formula/lusoria.rb for $VERSION"
+	"$ROOT/packaging/homebrew/denlight.rb.tmpl" > "$ROOT/Formula/denlight.rb"
+echo "Wrote Formula/denlight.rb for $VERSION"

@@ -1,10 +1,10 @@
-# Lusoria Code of Conduct
+# Denlight Code of Conduct
 
 ## Our Commitment
 
-We are committed to making participation in the Lusoria community a welcoming, respectful, and productive experience for everyone, regardless of experience level, background, identity, or circumstance.
+We are committed to making participation in the Denlight community a welcoming, respectful, and productive experience for everyone, regardless of experience level, background, identity, or circumstance.
 
-Lusoria is a media server for people who would rather run their own. We welcome developers, designers, testers, documentation writers, people with unusual hardware or huge libraries, and users of all experience levels.
+Denlight is a media server for people who would rather run their own. We welcome developers, designers, testers, documentation writers, people with unusual hardware or huge libraries, and users of all experience levels.
 
 Participation in this project should be constructive, professional, and respectful.
 
@@ -42,7 +42,7 @@ Examples of unacceptable behavior include:
 
 ## Technical Discussions
 
-Lusoria deals with video formats, codecs, hardware, networking, performance, user interface design, and other areas where reasonable technical disagreements are common.
+Denlight deals with video formats, codecs, hardware, networking, performance, user interface design, and other areas where reasonable technical disagreements are common.
 
 Contributors are encouraged to challenge ideas.
 
@@ -95,11 +95,11 @@ Do not publicly disclose an exploitable vulnerability before maintainers have ha
 
 Security vulnerabilities should be reported using the process described in `SECURITY.md`.
 
-Attempts to exploit other users, access systems without authorization, expose credentials, or intentionally damage Lusoria installations are not considered good-faith research.
+Attempts to exploit other users, access systems without authorization, expose credentials, or intentionally damage Denlight installations are not considered good-faith research.
 
 ## Project Spaces
 
-This Code of Conduct applies to official Lusoria community spaces, including:
+This Code of Conduct applies to official Denlight community spaces, including:
 
 - GitHub Issues;
 - GitHub Discussions;
@@ -109,7 +109,7 @@ This Code of Conduct applies to official Lusoria community spaces, including:
 - official community channels;
 - other spaces operated by the project.
 
-It may also apply when someone is publicly representing the Lusoria project or community.
+It may also apply when someone is publicly representing the Denlight project or community.
 
 ## Enforcement
 
@@ -172,7 +172,7 @@ A technical disagreement or rejected contribution is not, by itself, a Code of C
 
 ## Attribution
 
-This Code of Conduct is informed by the Contributor Covenant and adapted for the Lusoria open-source project.
+This Code of Conduct is informed by the Contributor Covenant and adapted for the Denlight open-source project.
 
 For more information about the Contributor Covenant:
 

@@ -388,7 +388,7 @@ function EpisodeOverview({ text }: { text: string }) {
   )
 }
 
-// NoEmulator says a game can't be played here yet, and why: Lusoria has
+// NoEmulator says a game can't be played here yet, and why: Denlight has
 // no emulator for its system. It says where one can be added: in Settings
 // for an admin, and how, in the guide.
 function NoEmulator({ item, user }: { item: Item; user?: User }) {
@@ -417,7 +417,7 @@ function NoEmulator({ item, user }: { item: Item; user?: User }) {
   )
 }
 
-const emulatorGuide = 'https://lusoria.yeix.io/docs/server/games/#adding-your-own-emulator'
+const emulatorGuide = 'https://denlight.yeix.io/docs/server/games/#adding-your-own-emulator'
 
 // Facts are labelled lines found for an item, such as who made a game: by a
 // plugin, labelled in its words, or by a Games library, labelled with a key

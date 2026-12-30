@@ -13,9 +13,9 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/yeixio/lusoria/internal/mediaid"
-	"github.com/yeixio/lusoria/internal/nfo"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/mediaid"
+	"github.com/yeixio/denlight/internal/nfo"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Query describes the item to identify.
@@ -192,7 +192,7 @@ func (f *Fetcher) lookUp(ctx context.Context, lib store.Library, items []store.I
 	return matched, waiting
 }
 
-// fetchGenres fills in genres for movies and shows matched before Lusoria
+// fetchGenres fills in genres for movies and shows matched before Denlight
 // kept them, so the home screen's genre rows include the whole library.
 func (f *Fetcher) fetchGenres(ctx context.Context, lib store.Library) {
 	items, err := f.Store.NeedsGenres(ctx, lib.ID)

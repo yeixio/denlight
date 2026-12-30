@@ -23,8 +23,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/probe"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/probe"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Version goes up when the meter changes enough that videos it measured

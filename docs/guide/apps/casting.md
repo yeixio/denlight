@@ -6,7 +6,7 @@ sidebar:
   order: 4
 ---
 
-The phone and tablet apps can send a movie or episode to a TV that has no Lusoria app of its own: an Apple TV or AirPlay TV from an iPhone or iPad, and a Chromecast or a TV with Chromecast built in from any phone. The TV plays it straight from your server, in full quality, while the phone becomes the remote.
+The phone and tablet apps can send a movie or episode to a TV that has no Denlight app of its own: an Apple TV or AirPlay TV from an iPhone or iPad, and a Chromecast or a TV with Chromecast built in from any phone. The TV plays it straight from your server, in full quality, while the phone becomes the remote.
 
 ## AirPlay
 
@@ -30,5 +30,5 @@ Casting isn't offered in the TV apps.
 
 ## When it doesn't work
 
-- **No Cast or AirPlay button:** the phone and the TV must be on the same network, and some routers keep devices on guest Wi-Fi apart. On an iPhone, check that Lusoria has **Local Network** turned on in Settings → Privacy & Security.
+- **No Cast or AirPlay button:** the phone and the TV must be on the same network, and some routers keep devices on guest Wi-Fi apart. On an iPhone, check that Denlight has **Local Network** turned on in Settings → Privacy & Security.
 - **The TV says it can't play the video:** the TV loads the video from the server itself, at the address the phone uses. If the phone reaches the server through an outside address that only works away from home, check that the TV can reach it too.

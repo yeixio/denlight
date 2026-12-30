@@ -2,7 +2,7 @@
 // /items/{id}/next?shuffle=): which episodes it played lately, kept for
 // this tab, so the server picks others until the rest have played.
 
-const key = (from: number) => `lusoria.shuffle.${from}`
+const key = (from: number) => `denlight.shuffle.${from}`
 const keep = 200
 
 /** The episodes a shuffle of from played lately, oldest first. */

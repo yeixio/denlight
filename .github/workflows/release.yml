@@ -147,8 +147,8 @@ jobs:
         run: |
           VERSION="${TAG#v}"
           echo "$TOKEN" | helm registry login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          helm package deploy/helm/lusoria --version "$VERSION" --app-version "$VERSION" -d dist
-          helm push "dist/lusoria-$VERSION.tgz" oci://ghcr.io/${{ github.repository_owner }}/charts
+          helm package deploy/helm/denlight --version "$VERSION" --app-version "$VERSION" -d dist
+          helm push "dist/denlight-$VERSION.tgz" oci://ghcr.io/${{ github.repository_owner }}/charts
       - uses: actions/upload-artifact@v4
         with:
           name: chart
@@ -182,7 +182,7 @@ jobs:
           name: binaries
           path: dist/*
 
-  # Lusoria Server.app: signed, notarized and with its update feed when the
+  # Denlight Server.app: signed, notarized and with its update feed when the
   # signing secrets are set (see mac.yml), otherwise left out.
   mac:
     needs: [tag, test]
@@ -223,7 +223,7 @@ jobs:
           PACKAGE_REQUIRE_SIGNING: ${{ !contains(needs.tag.outputs.tag, '-') && '1' || '' }}
         run: scripts/package-repos.sh dist/packages
       # Fresh Debian, Ubuntu and Fedora add the repositories as the README
-      # says, install Lusoria and start it, before anything is published.
+      # says, install Denlight and start it, before anything is published.
       - name: Test the repositories
         if: ${{ !contains(needs.tag.outputs.tag, '-') }}
         run: scripts/test-packages.sh dist/packages
@@ -291,7 +291,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: windows
-          path: dist/Lusoria-Setup-*.exe
+          path: dist/Denlight-Setup-*.exe
 
   release:
     needs: [tag, image, chart, binaries, packages, windows, mac]
@@ -326,7 +326,7 @@ jobs:
           path: dist
       # Servers and Windows tray apps from before the rename look for the
       # old file names in the latest release. Copies under those names let
-      # them update into Lusoria. Drop this once few installs are that old
+      # them update into Denlight. Drop this once few installs are that old
       # (planned for mid-2027).
       - name: Copies under the old names, for updates from before the rename
         run: scripts/release-old-names.sh dist
@@ -336,12 +336,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ -f dist/Lusoria-Server.dmg ]; then export MAC_APP=1; fi
+          if [ -f dist/Denlight-Server.dmg ]; then export MAC_APP=1; fi
           scripts/release-notes.sh "$TAG" > notes.md
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.tag.outputs.tag }}
-          name: Lusoria ${{ needs.tag.outputs.tag }}
+          name: Denlight ${{ needs.tag.outputs.tag }}
           prerelease: ${{ contains(needs.tag.outputs.tag, '-') }}
           body_path: notes.md
           files: dist/*
@@ -394,12 +394,12 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="${TAG#v}" scripts/write-brew-formula.sh
-          cp Formula/lusoria.rb /tmp/lusoria.rb
+          cp Formula/denlight.rb /tmp/denlight.rb
           git fetch origin main
           git checkout -f -B formula origin/main
           mkdir -p Formula
-          cp /tmp/lusoria.rb Formula/lusoria.rb
-          git add Formula/lusoria.rb
+          cp /tmp/denlight.rb Formula/denlight.rb
+          git add Formula/denlight.rb
           if git diff --cached --quiet; then
             echo "The Homebrew formula on main is current."
             exit 0
@@ -410,7 +410,7 @@ jobs:
           if [ -z "$(gh pr list --head formula --base main --state open --json number --jq '.[0].number')" ]; then
             gh pr create --base main --head formula \
               --title "Publish the Homebrew formula for ${TAG#v}" \
-              --body "Updates Formula/lusoria.rb from the ${TAG} release."
+              --body "Updates Formula/denlight.rb from the ${TAG} release."
           fi
           # The workflow token can open the pull request but not approve it,
           # so a required review leaves it open rather than failing the release.

@@ -1,27 +1,27 @@
 ---
 title: How plugins work
-description: What a Lusoria plugin can add, the parts it's made of, and the tools for writing one.
+description: What a Denlight plugin can add, the parts it's made of, and the tools for writing one.
 since: v0.1.1
 sidebar:
   order: 1
 ---
 
-A plugin adds something to Lusoria without changing Lusoria itself. People install plugins in **Settings → Add-ons → Plugins** ([see the user guide](/docs/server/plugins/)). This part of the guide is for people who write them.
+A plugin adds something to Denlight without changing Denlight itself. People install plugins in **Settings → Add-ons → Plugins** ([see the user guide](/docs/server/plugins/)). This part of the guide is for people who write them.
 
 ## What a plugin can do
 
 A plugin can do any of these four things, or several:
 
-- **Add a kind of library.** Someone adding a library picks your kind, such as *Arcade* or *Stories*, and points it at a folder. Lusoria walks the folder and asks your plugin what each file is: a title, a year, a poster, facts, and the containers it sits in.
+- **Add a kind of library.** Someone adding a library picks your kind, such as *Arcade* or *Stories*, and points it at a folder. Denlight walks the folder and asks your plugin what each file is: a title, a year, a poster, facts, and the containers it sits in.
 - **Look up details** for your own kinds of titles after a scan, from a website you name.
 - **Play your titles in the web player**, with a web page of your own: an emulator, a reader, a viewer.
 - **Hear about what happens on the server**: a title added, a scan finished, someone starting or stopping a title.
 
-Lusoria does the rest: your titles get a library page and title pages with posters and facts, and Lusoria keeps track of who played what.
+Denlight does the rest: your titles get a library page and title pages with posters and facts, and Denlight keeps track of who played what.
 
 ## The parts of a plugin
 
-A plugin is a zip file named `<id>.lusoria-plugin` with these files in it:
+A plugin is a zip file named `<id>.denlight-plugin` with these files in it:
 
 | File | What it is |
 | --- | --- |
@@ -34,27 +34,27 @@ A plugin has a server part, a player, or both.
 
 ### Walled off by design
 
-Plugins come from anyone, so Lusoria keeps each one in its own sandbox:
+Plugins come from anyone, so Denlight keeps each one in its own sandbox:
 
-- The server part runs inside Lusoria in a WebAssembly sandbox. It sees only the folders of the library it's scanning, read only, and a folder of its own. It reaches only the websites its manifest lists, and only after an admin agrees.
-- The player runs in a frame with no origin of its own. It can't see who's signed in or call Lusoria's API. It asks the web player for the title's file and for storage, and the web player answers as whoever is watching.
+- The server part runs inside Denlight in a WebAssembly sandbox. It sees only the folders of the library it's scanning, read only, and a folder of its own. It reaches only the websites its manifest lists, and only after an admin agrees.
+- The player runs in a frame with no origin of its own. It can't see who's signed in or call Denlight's API. It asks the web player for the title's file and for storage, and the web player answers as whoever is watching.
 
 You don't need to do anything for this. It's how your plugin runs everywhere.
 
 ## The tools
 
-- **The Go SDK**, [`github.com/yeixio/lusoria/pluginsdk`](https://github.com/yeixio/lusoria/tree/main/pluginsdk), for the server part. It comes with `plugintest` for testing. A server part can be written in [other languages](/docs/plugins/server/#other-languages) too.
-- **`lusoria-player.js`**, with TypeScript types, for the player.
-- **The `lusoria-plugin` tool.** It starts a new plugin, runs its server part on a folder of files, previews its player in a browser without a Lusoria server, and builds the package.
+- **The Go SDK**, [`github.com/yeixio/denlight/pluginsdk`](https://github.com/yeixio/denlight/tree/main/pluginsdk), for the server part. It comes with `plugintest` for testing. A server part can be written in [other languages](/docs/plugins/server/#other-languages) too.
+- **`denlight-player.js`**, with TypeScript types, for the player.
+- **The `denlight-plugin` tool.** It starts a new plugin, runs its server part on a folder of files, previews its player in a browser without a Denlight server, and builds the package.
 
-The SDK and `lusoria-player.js` are MIT licensed, so your plugin can use any license you like.
+The SDK and `denlight-player.js` are MIT licensed, so your plugin can use any license you like.
 
 ```sh
-go install github.com/yeixio/lusoria/cmd/lusoria-plugin@latest
+go install github.com/yeixio/denlight/cmd/denlight-plugin@latest
 ```
 
 ## Examples
 
-- **[Stories](https://github.com/yeixio/lusoria/tree/main/pluginsdk/examples/stories)** files short stories kept as text files and comes with a reader that remembers where you got to. It's small, and it's what [Your first plugin](/docs/plugins/first-plugin/) builds.
+- **[Stories](https://github.com/yeixio/denlight/tree/main/pluginsdk/examples/stories)** files short stories kept as text files and comes with a reader that remembers where you got to. It's small, and it's what [Your first plugin](/docs/plugins/first-plugin/) builds.
 
 Next, build [your first plugin](/docs/plugins/first-plugin/).

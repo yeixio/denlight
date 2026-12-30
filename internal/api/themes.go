@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/yeixio/lusoria/internal/theme"
+	"github.com/yeixio/denlight/internal/theme"
 )
 
 // Themes: the built-in ones and the files an admin put in ThemeDir, the

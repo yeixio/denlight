@@ -97,7 +97,7 @@ func (m *Manager) serverName() string {
 	if m.Server != "" {
 		return m.Server
 	}
-	return "Lusoria"
+	return "Denlight"
 }
 
 func (m *Manager) webhook(ctx context.Context, h Webhook, a Alert) error {
@@ -134,7 +134,7 @@ func (m *Manager) webhook(ctx context.Context, h Webhook, a Alert) error {
 	for k, v := range header {
 		req.Header[k] = v
 	}
-	req.Header.Set("User-Agent", "Lusoria")
+	req.Header.Set("User-Agent", "Denlight")
 	resp, err := m.client().Do(req)
 	if err != nil {
 		var ue *url.Error
@@ -179,7 +179,7 @@ func ntfyTag(a Alert) string {
 }
 
 func (m *Manager) discordBody(a Alert) []byte {
-	color := 0xF97362 // Lusoria coral
+	color := 0xF97362 // Denlight coral
 	switch {
 	case a.Resolved:
 		color = 0x22C55E
@@ -198,7 +198,7 @@ func (m *Manager) discordBody(a Alert) []byte {
 	if d := m.dashboard(); d != "" {
 		embed["url"] = d
 	}
-	b, _ := json.Marshal(map[string]any{"username": "Lusoria", "embeds": []any{embed}, "allowed_mentions": map[string]any{"parse": []string{}}})
+	b, _ := json.Marshal(map[string]any{"username": "Denlight", "embeds": []any{embed}, "allowed_mentions": map[string]any{"parse": []string{}}})
 	return b
 }
 
@@ -315,7 +315,7 @@ func message(from *mail.Address, to []*mail.Address, subject, body string) []byt
 	}
 	id := make([]byte, 12)
 	rand.Read(id)
-	domain := "lusoria.local"
+	domain := "denlight.local"
 	if _, host, ok := strings.Cut(from.Address, "@"); ok {
 		domain = host
 	}

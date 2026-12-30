@@ -1,13 +1,13 @@
 // Refreshes src/roadmap.json, the data behind the Roadmap page, from the
-// target/* and priority/* labels on the issues in yeixio/lusoria and
-// yeixio/lusoria-apps: open issues are what's planned, issues closed as
+// target/* and priority/* labels on the issues in yeixio/denlight and
+// yeixio/denlight-apps: open issues are what's planned, issues closed as
 // completed are what's done.
 //
 //   cd site && pnpm roadmap [--previous <roadmap.json>]
 //
 // The Site workflow runs this before every build, and on issue changes and
 // on a schedule, so the page follows GitHub without anyone running it. It
-// needs the GitHub CLI signed in (GH_TOKEN works). lusoria-apps is private:
+// needs the GitHub CLI signed in (GH_TOKEN works). denlight-apps is private:
 // ROADMAP_APPS_TOKEN, if set, is used for it instead. When the apps' issues
 // can't be read, their items are kept from the previous data.
 //
@@ -52,13 +52,13 @@ function issues(repo, token) {
 
 const items = []
 for (const [repo, token] of [
-  ['lusoria', undefined],
-  ['lusoria-apps', process.env.ROADMAP_APPS_TOKEN],
+  ['denlight', undefined],
+  ['denlight-apps', process.env.ROADMAP_APPS_TOKEN],
 ]) {
   try {
     items.push(...itemsFor(repo, issues(repo, token), targets))
   } catch (err) {
-    if (repo === 'lusoria' || err.message.includes('target/')) throw err
+    if (repo === 'denlight' || err.message.includes('target/')) throw err
     const kept = (previous ?? roadmap).items.filter((i) => i.repo === repo)
     console.warn(`Couldn't read the ${repo} issues (${String(err.stderr || err.message).trim()}); keeping its ${kept.length} items from before.`)
     console.warn('Set the ROADMAP_TOKEN secret to a token that can read its issues.')

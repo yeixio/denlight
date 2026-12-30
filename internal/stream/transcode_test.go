@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/hwaccel"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/hwaccel"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Dragging the seek bar sends overlapping starts; the replaced ones must say so

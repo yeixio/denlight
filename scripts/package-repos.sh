@@ -2,8 +2,8 @@
 # Builds the apt and dnf/yum repositories from the packages in dist/, into a
 # directory the release publishes as the packages branch:
 #
-#   lusoria.asc    public signing key
-#   lusoria.repo   dnf/yum repository file
+#   denlight.asc    public signing key
+#   denlight.repo   dnf/yum repository file
 #   apt/           deb [signed-by=...] <url>/apt stable main
 #   rpm/           baseurl=<url>/rpm
 #
@@ -21,7 +21,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 OUT="${1:-dist/packages}"
 DEBS="${PACKAGE_DEBS:-dist}"
-URL="${PACKAGES_URL:-https://raw.githubusercontent.com/yeixio/lusoria/packages}"
+URL="${PACKAGES_URL:-https://raw.githubusercontent.com/yeixio/denlight/packages}"
 for tool in dpkg-scanpackages apt-ftparchive createrepo_c rpmsign gpg; do
   command -v "$tool" >/dev/null || { echo "$tool is required" >&2; exit 1; }
 done
@@ -48,7 +48,7 @@ if [ -n "${PACKAGE_SIGNING_KEY:-}" ]; then
     gpg --batch --yes --pinentry-mode loopback --passphrase-file "$GNUPGHOME/passphrase" \
       --local-user "$fpr" --digest-algo SHA512 "$@"
   }
-  gpg --batch --armor --export "$fpr" > "$OUT/lusoria.asc"
+  gpg --batch --armor --export "$fpr" > "$OUT/denlight.asc"
   signed=1
 elif [ "${PACKAGE_REQUIRE_SIGNING:-}" = 1 ]; then
   echo "PACKAGE_SIGNING_KEY isn't set, and this repository must be signed." >&2
@@ -69,13 +69,13 @@ for arch in $archs; do
   )
 done
 cat > "$OUT/apt/dists/stable/Release" <<RELEASE
-Origin: Lusoria
-Label: Lusoria
+Origin: Denlight
+Label: Denlight
 Suite: stable
 Codename: stable
 Architectures: $archs
 Components: main
-Description: Lusoria media server
+Description: Denlight media server
 RELEASE
 apt-ftparchive release "$OUT/apt/dists/stable" >> "$OUT/apt/dists/stable/Release"
 if [ -n "$signed" ]; then
@@ -99,13 +99,13 @@ if [ -n "$signed" ]; then
 fi
 check=0
 [ -n "$signed" ] && check=1
-cat > "$OUT/lusoria.repo" <<REPO
-[lusoria]
-name=Lusoria
+cat > "$OUT/denlight.repo" <<REPO
+[denlight]
+name=Denlight
 baseurl=$URL/rpm
 enabled=1
 gpgcheck=$check
 repo_gpgcheck=$check
-gpgkey=$URL/lusoria.asc
+gpgkey=$URL/denlight.asc
 REPO
 echo "Package repositories: $OUT${signed:+ (signed with $fpr)}"

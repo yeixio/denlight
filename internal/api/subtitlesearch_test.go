@@ -11,8 +11,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/store"
-	"github.com/yeixio/lusoria/internal/subtitle"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/subtitle"
 )
 
 // fakeOpenSubtitles stands in for the OpenSubtitles API: key "good-key-1234",
@@ -39,7 +39,7 @@ func newFakeOpenSubtitles(t *testing.T) *fakeOpenSubtitles {
 			fmt.Fprint(w, `{"message":"You cannot consume this service"}`)
 			return
 		}
-		if !strings.HasPrefix(r.Header.Get("User-Agent"), "Lusoria v") {
+		if !strings.HasPrefix(r.Header.Get("User-Agent"), "Denlight v") {
 			w.WriteHeader(http.StatusBadRequest)
 			return
 		}

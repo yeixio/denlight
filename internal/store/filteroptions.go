@@ -44,7 +44,7 @@ func releaseDate(d Details) any {
 const filterBackfill = "1"
 
 // backfillFilters fills in release dates and filter terms from details
-// stored before Lusoria kept them, once.
+// stored before Denlight kept them, once.
 func (s *Store) backfillFilters(ctx context.Context) error {
 	if v, err := s.Setting(ctx, "backfill:filters"); err != nil || v == filterBackfill {
 		return err

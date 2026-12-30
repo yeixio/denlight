@@ -11,10 +11,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/overseerr"
-	"github.com/yeixio/lusoria/internal/overseerr/overseerrtest"
-	"github.com/yeixio/lusoria/internal/store"
-	"github.com/yeixio/lusoria/internal/store/storetest"
+	"github.com/yeixio/denlight/internal/overseerr"
+	"github.com/yeixio/denlight/internal/overseerr/overseerrtest"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/store/storetest"
 )
 
 func TestDiscover(t *testing.T) {

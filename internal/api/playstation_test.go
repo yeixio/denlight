@@ -9,24 +9,24 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/gamestream"
-	"github.com/yeixio/lusoria/internal/psremote"
+	"github.com/yeixio/denlight/internal/gamestream"
+	"github.com/yeixio/denlight/internal/psremote"
 )
 
-// fakePSRemote stands in for lusoria-psremote.
+// fakePSRemote stands in for denlight-psremote.
 const fakePSRemote = `#!/bin/sh
 case "$1" in
 status) if [ "$2" = 192.168.1.20 ]; then echo '{"state":"standby","ps5":true,"name":"PS5-123"}'; else echo '{"error":"no PlayStation answered at '"$2"'"}'; exit 1; fi ;;
 regist)
-	if [ "$LUSORIA_PS_PIN" != 12345678 ] || [ "$LUSORIA_PS_ACCOUNT" != 0102030405060708 ]; then echo '{"error":"the console didn'"'"'t accept the pairing"}'; exit 1; fi
+	if [ "$DENLIGHT_PS_PIN" != 12345678 ] || [ "$DENLIGHT_PS_ACCOUNT" != 0102030405060708 ]; then echo '{"error":"the console didn'"'"'t accept the pairing"}'; exit 1; fi
 	echo '{"name":"PS5-123","mac":"aa:bb:cc:dd:ee:ff","target":1000100,"registKey":"3132333400000000000000000000000a","rpKey":"00112233445566778899aabbccddeeff"}' ;;
-wake) echo "$LUSORIA_PS_REGIST_KEY" > "$(dirname "$0")/woken"; echo '{}' ;;
+wake) echo "$DENLIGHT_PS_REGIST_KEY" > "$(dirname "$0")/woken"; echo '{}' ;;
 esac
 `
 
 func TestPlayStationSetup(t *testing.T) {
 	dir := t.TempDir()
-	bridge := filepath.Join(dir, "lusoria-psremote")
+	bridge := filepath.Join(dir, "denlight-psremote")
 	if err := os.WriteFile(bridge, []byte(fakePSRemote), 0o755); err != nil {
 		t.Fatal(err)
 	}

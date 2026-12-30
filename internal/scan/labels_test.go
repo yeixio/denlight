@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/probe"
-	"github.com/yeixio/lusoria/internal/store/storetest"
+	"github.com/yeixio/denlight/internal/probe"
+	"github.com/yeixio/denlight/internal/store/storetest"
 )
 
 func TestAlbumLabel(t *testing.T) {

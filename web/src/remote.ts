@@ -62,7 +62,7 @@ export type PlayerHooks = {
   handle: (c: Command) => void
 }
 
-const KEY = 'lusoria.clientId'
+const KEY = 'denlight.clientId'
 // How long to wait for commands per request; the server holds it open.
 const WAIT_SECONDS = 25
 
@@ -135,7 +135,7 @@ function hello() {
   return {
     name: '', // the server names it after the browser
     platform: 'web',
-    app: 'Lusoria web',
+    app: 'Denlight web',
     commands: top()?.commands() ?? ['playItem'],
     notifications: true,
     playing: top()?.state() ?? null,
@@ -243,7 +243,7 @@ function acquire(steal = false) {
       releaseLock = release
       hold().then(release, release)
     })
-  navigator.locks.request('lusoria-remote', steal ? { steal: true } : {}, held).catch(() => {
+  navigator.locks.request('denlight-remote', steal ? { steal: true } : {}, held).catch(() => {
     // Another tab took over: stop, and wait for another turn.
     current?.abort()
     active = false

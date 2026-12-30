@@ -3,7 +3,7 @@ package store
 import (
 	"context"
 
-	"github.com/yeixio/lusoria/internal/namefix"
+	"github.com/yeixio/denlight/internal/namefix"
 )
 
 // namesRepair is the version of repairNames a database has had; raising
@@ -13,7 +13,7 @@ const namesRepair = "1"
 // repairNames writes titles read from oddly written file names the way
 // they were meant (see internal/namefix): "Amélie", with its accent
 // as a separate mark as a Mac writes it, as "Amélie", and garbled
-// "Ã\u0086on Flux" as "Æon Flux". Scans did this from Lusoria 2026-11 on,
+// "Ã\u0086on Flux" as "Æon Flux". Scans did this from Denlight 2026-11 on,
 // but only for files they read again. A title an admin set is left
 // alone. Movies, shows, albums, artists and books that were looked up
 // and not matched are looked up again, since the online databases didn't

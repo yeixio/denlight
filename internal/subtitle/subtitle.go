@@ -11,8 +11,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yeixio/lusoria/internal/probe"
-	"github.com/yeixio/lusoria/internal/subsync"
+	"github.com/yeixio/denlight/internal/probe"
+	"github.com/yeixio/denlight/internal/subsync"
 )
 
 // Track is one subtitle track a player can offer.
@@ -60,7 +60,7 @@ type Sync struct {
 	// shown at t×Rate + OffsetMs. Rate is absent when it's 1.
 	OffsetMs int64   `json:"offsetMs,omitempty"`
 	Rate     float64 `json:"rate,omitempty"`
-	// Auto says Lusoria did it on its own, without anyone asking.
+	// Auto says Denlight did it on its own, without anyone asking.
 	Auto bool `json:"auto,omitempty"`
 	// Reference is what it was lined up with: audio, or subtitles (another
 	// track inside the video, whose times are right).
@@ -83,7 +83,7 @@ var imageCodecs = map[string]bool{
 var sidecarExts = map[string]string{".srt": "subrip", ".vtt": "webvtt", ".ass": "ass", ".ssa": "ssa", ".sup": "hdmv_pgs_subtitle", ".idx": "dvd_subtitle"}
 
 // List returns a video's tracks: embedded streams in file order, then
-// sidecar files. Codecs Lusoria can't show at all are left out.
+// sidecar files. Codecs Denlight can't show at all are left out.
 func List(videoPath string, embedded []probe.Subtitle) []Track {
 	return append(Embedded(embedded), Sidecars(videoPath)...)
 }

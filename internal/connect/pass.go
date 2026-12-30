@@ -23,7 +23,7 @@ import (
 // through. A service run without a Stripe key needs no pass, for people
 // who run their own.
 
-// Product is the Checkout Session metadata yeix.io marks a Lusoria Connect
+// Product is the Checkout Session metadata yeix.io marks a Denlight Connect
 // subscription with; the session's server metadata is the server's id.
 const Product = "matinee-connect"
 
@@ -79,7 +79,7 @@ type Stripe struct {
 // Why a session doesn't buy a pass.
 var (
 	errNotPaid  = errors.New("the checkout isn't paid yet")
-	errNotFound = errors.New("no Lusoria Connect checkout for this server")
+	errNotFound = errors.New("no Denlight Connect checkout for this server")
 	errEnded    = errors.New("the subscription has ended")
 )
 

@@ -10,7 +10,7 @@ import SiteNav from '../components/SiteNav.astro'
 import roadmap from '../roadmap.json'
 
 const base = import.meta.env.BASE_URL
-const github = 'https://github.com/yeixio/lusoria'
+const github = 'https://github.com/yeixio/denlight'
 
 type Item = { repo: string; number: number; title: string; target: string; priority: number; done?: boolean }
 const items = roadmap.items as Item[]
@@ -23,7 +23,7 @@ const targets = [...all.filter((t) => t.open.length > 0), ...all.filter((t) => t
 const tagFor = (t: (typeof targets)[number], index: number) => (t.open.length === 0 ? `Done · ${t.label}` : index === 0 ? `Next · ${t.label}` : t.label)
 
 // The apps' repository is private, so only the server's issues link to GitHub.
-const link = (i: Item) => (i.repo === 'lusoria' ? `${github}/issues/${i.number}` : undefined)
+const link = (i: Item) => (i.repo === 'denlight' ? `${github}/issues/${i.number}` : undefined)
 const updated = roadmap.updated
   ? new Date(`${roadmap.updated}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
   : ''
@@ -34,14 +34,14 @@ const updated = roadmap.updated
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Roadmap | Lusoria media server</title>
-    <meta name="description" content="What's coming next in Lusoria, the free, open source, self-hosted media server: the next releases and the ideas after them." />
+    <title>Roadmap | Denlight media server</title>
+    <meta name="description" content="What's coming next in Denlight, the free, open source, self-hosted media server: the next releases and the ideas after them." />
     <link rel="canonical" href={new URL('/roadmap/', Astro.site).href} />
     {base !== '/' && <meta name="robots" content="noindex, follow" />}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Lusoria" />
-    <meta property="og:title" content="Lusoria roadmap" />
-    <meta property="og:description" content="What's coming next in Lusoria, the free, open source, self-hosted media server." />
+    <meta property="og:site_name" content="Denlight" />
+    <meta property="og:title" content="Denlight roadmap" />
+    <meta property="og:description" content="What's coming next in Denlight, the free, open source, self-hosted media server." />
     <meta name="theme-color" content="#100d12" />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
   </head>
@@ -77,7 +77,7 @@ const updated = roadmap.updated
                     const href = link(i)
                     return (
                       <li>
-                        <span class="where">{i.repo === 'lusoria' ? 'Server' : 'Apps'}</span>
+                        <span class="where">{i.repo === 'denlight' ? 'Server' : 'Apps'}</span>
                         {href ? <a href={href}>{i.title}</a> : <span class="title">{i.title}</span>}
                         {i.priority === 1 && <span class="top">Top priority</span>}
                       </li>
@@ -95,7 +95,7 @@ const updated = roadmap.updated
                       const href = link(i)
                       return (
                         <li>
-                          <span class="where">{i.repo === 'lusoria' ? 'Server' : 'Apps'}</span>
+                          <span class="where">{i.repo === 'denlight' ? 'Server' : 'Apps'}</span>
                           <span class="check" aria-label="Done">✓</span>
                           {href ? <a href={href}>{i.title}</a> : <span class="title">{i.title}</span>}
                         </li>
@@ -118,7 +118,7 @@ const updated = roadmap.updated
     </main>
 
     <footer>
-      <span>Lusoria is free software under the AGPL 3.0 or later.</span>
+      <span>Denlight is free software under the AGPL 3.0 or later.</span>
       <span>Made by <a href="https://yeix.io">Yeix</a> in Juneau, Alaska.</span>
       <span>
         <a href={`${base}docs/`}>Guide</a> · <a href={`${base}download/`}>Download</a> · <a href={`${github}/releases`}>Releases</a> · <a href={`${github}/issues`}>Issues</a>

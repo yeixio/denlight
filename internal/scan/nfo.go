@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/yeixio/lusoria/internal/nfo"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/nfo"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // ReadNFOs applies the .nfo files next to a movie or TV library's files

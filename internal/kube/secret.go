@@ -94,7 +94,7 @@ func (c *Client) EnsureDatabaseSecret(ctx context.Context, s DatabaseSecret) (bo
 		"kind":       "Secret",
 		"metadata": map[string]any{
 			"name":   s.Name,
-			"labels": map[string]string{"app.kubernetes.io/name": "lusoria"},
+			"labels": map[string]string{"app.kubernetes.io/name": "denlight"},
 		},
 		"type":       "Opaque",
 		"stringData": map[string]string{"postgres-password": password, "database-url": dbURL},

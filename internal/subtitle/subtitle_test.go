@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/probe"
+	"github.com/yeixio/denlight/internal/probe"
 )
 
 func TestSidecars(t *testing.T) {

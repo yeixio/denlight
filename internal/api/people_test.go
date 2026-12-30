@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 func TestDetailsRelatedAndPeople(t *testing.T) {

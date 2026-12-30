@@ -54,7 +54,7 @@ func newRuntime(ctx context.Context, cacheDir string, client *http.Client, log *
 		rt.Close(ctx)
 		return nil, err
 	}
-	// Plugins import the host's functions from "lusoria", or from
+	// Plugins import the host's functions from "denlight", or from
 	// "matinee" when built with the SDK from before the rename.
 	for _, module := range abiNames {
 		_, err := rt.NewHostModuleBuilder(module).
@@ -92,10 +92,10 @@ func (r *runtime) compile(ctx context.Context, wasm []byte) (wazero.CompiledModu
 // abiNames are the names a plugin's module may use for the host's functions
 // and its own exports: the current one, then the one from before the
 // project was renamed.
-var abiNames = []string{"lusoria", "matinee"}
+var abiNames = []string{"denlight", "matinee"}
 
 // abiPrefix is the prefix of a module's exported functions, such as
-// "lusoria_" in lusoria_handle, going by which names it exports.
+// "denlight_" in denlight_handle, going by which names it exports.
 func abiPrefix(exports func(string) bool) string {
 	for _, n := range abiNames {
 		if exports(n + "_handle") {
@@ -143,8 +143,8 @@ func (r *runtime) instantiate(ctx context.Context, p *Plugin, mounts []mount) (*
 		WithSysWalltime().WithSysNanotime().WithSysNanosleep().
 		WithRandSource(rand.Reader).
 		WithArgs(p.ID).
-		WithEnv("LUSORIA_PLUGIN", p.ID).
-		WithEnv("LUSORIA_PLUGIN", p.ID)
+		WithEnv("DENLIGHT_PLUGIN", p.ID).
+		WithEnv("DENLIGHT_PLUGIN", p.ID)
 	ictx, cancel := context.WithTimeout(context.WithValue(ctx, instanceKey{}, in), callTimeout)
 	defer cancel()
 	mod, err := r.rt.InstantiateModule(ictx, p.compiled, cfg)
@@ -321,7 +321,7 @@ func (r *runtime) fetch(ctx context.Context, p *Plugin, req fetchRequest) fetchR
 		hreq.Header.Set(k, v)
 	}
 	if hreq.Header.Get("User-Agent") == "" {
-		hreq.Header.Set("User-Agent", "Lusoria plugin "+p.ID+"/"+p.Version)
+		hreq.Header.Set("User-Agent", "Denlight plugin "+p.ID+"/"+p.Version)
 	}
 	hres, err := r.client.Do(hreq)
 	if err != nil {

@@ -7,10 +7,10 @@ import (
 	"image/png"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/importer"
-	"github.com/yeixio/lusoria/internal/importer/importertest"
-	"github.com/yeixio/lusoria/internal/store"
-	"github.com/yeixio/lusoria/internal/store/storetest"
+	"github.com/yeixio/denlight/internal/importer"
+	"github.com/yeixio/denlight/internal/importer/importertest"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/store/storetest"
 )
 
 func pngBytes() []byte {
@@ -23,8 +23,8 @@ type library struct {
 	movie, other, ep1, ep2, show, season, track, book, part1, part2 int64
 }
 
-// lusoria has a movie library under /mnt/media and a show, an album and a book.
-func lusoria(t *testing.T, st *store.Store) library {
+// denlight has a movie library under /mnt/media and a show, an album and a book.
+func denlight(t *testing.T, st *store.Store) library {
 	t.Helper()
 	ctx := context.Background()
 	var l library
@@ -62,7 +62,7 @@ func lusoria(t *testing.T, st *store.Store) library {
 func TestImport(t *testing.T) {
 	ctx := context.Background()
 	st := storetest.Open(t)
-	l := lusoria(t, st)
+	l := denlight(t, st)
 	mike, _ := st.CreateUser(ctx, "mike", "x", true)
 	ellen, _ := st.CreateUser(ctx, "ellen", "x", false)
 
@@ -86,24 +86,24 @@ func TestImport(t *testing.T) {
 	src.View(1, "movie-heat", 0, 2, 1700000000) // watched
 	src.View(1, "ep-1", 0, 1, 1700000000)       // watched
 	src.View(1, "ep-2", 125000, 0, 1700000500)  // half way
-	src.View(1, "movie-gone", 0, 1, 1700000000) // a file Lusoria doesn't have
+	src.View(1, "movie-gone", 0, 1, 1700000000) // a file Denlight doesn't have
 	src.View(1, "track-1", 0, 4, 1700000000)    // played song
 	src.View(1, "part-1", 0, 1, 1700000000)     // finished part 1 of the book…
 	src.View(1, "part-2", 60000, 0, 1700001000) // …and a minute into part 2
-	src.View(5001, "movie-ronin", 300000, 0, 1) // Ellen's place, older than Lusoria's
+	src.View(5001, "movie-ronin", 300000, 0, 1) // Ellen's place, older than Denlight's
 	src.View(5001, "movie-heat", 0, 1, 1700000000)
 	src.Rate(1, "movie-heat", 8, 1700000000)     // four stars, on a watched movie
 	src.Rate(1, "show-sev", 9, 1700000000)       // a show
 	src.Rate(1, "album-ms", 7.0, 1700000000)     // an album
 	src.Rate(1, "part-1", 6, 1700000000)         // a book's part: not rated alone
 	src.Rate(5001, "movie-ronin", 2, 1700000000) // older than Ellen's rating here
-	src.Rate(5001, "movie-gone", 10, 1700000000) // a file Lusoria doesn't have
+	src.Rate(5001, "movie-gone", 10, 1700000000) // a file Denlight doesn't have
 	src.Collection("Heists", heat, ronin, show)
 	src.Poster(heat, "movie-heat", pngBytes())
 	src.Poster(season, "season-sev1", pngBytes())
 	src.Close()
 
-	// Ellen already started Ronin on Lusoria, more recently than there.
+	// Ellen already started Ronin on Denlight, more recently than there.
 	if err := st.SetProgress(ctx, ellen.ID, l.other, 42000, false); err != nil {
 		t.Fatal(err)
 	}

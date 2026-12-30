@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Messages from the admin: a short note everyone on the server sees, such

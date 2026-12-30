@@ -6,9 +6,9 @@ import (
 )
 
 func TestLookupPrefersNewName(t *testing.T) {
-	t.Setenv("LUSORIA_TEST_A", "new")
+	t.Setenv("DENLIGHT_TEST_A", "new")
 	t.Setenv("MATINEE_TEST_A", "old")
-	for _, key := range []string{"LUSORIA_TEST_A", "MATINEE_TEST_A"} {
+	for _, key := range []string{"DENLIGHT_TEST_A", "MATINEE_TEST_A"} {
 		if got := Get(key); got != "new" {
 			t.Errorf("Get(%s) = %q, want new", key, got)
 		}
@@ -17,8 +17,8 @@ func TestLookupPrefersNewName(t *testing.T) {
 
 func TestLookupFallsBackToOldName(t *testing.T) {
 	t.Setenv("MATINEE_TEST_B", "old")
-	t.Setenv("LUSORIA_TEST_B", "")
-	if got := Get("LUSORIA_TEST_B"); got != "old" {
+	t.Setenv("DENLIGHT_TEST_B", "")
+	if got := Get("DENLIGHT_TEST_B"); got != "old" {
 		t.Errorf("Get = %q, want old", got)
 	}
 	if !slices.Contains(OldNamesUsed(), "MATINEE_TEST_B") {

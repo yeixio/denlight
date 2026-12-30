@@ -102,7 +102,7 @@ var (
 	keyPattern  = regexp.MustCompile(`^[a-zA-Z][a-zA-Z0-9_]{0,39}$`)
 )
 
-// builtinKinds are the library and item kinds Lusoria itself has, which
+// builtinKinds are the library and item kinds Denlight itself has, which
 // plugins can't add again.
 var builtinKinds = []string{
 	"movies", "tv", "music",

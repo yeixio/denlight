@@ -347,7 +347,7 @@ export function AlertSettings() {
 }
 
 // Examples and protocol names read the same in every language.
-const examples = { host: 'smtp.example.com', from: 'lusoria@example.com', to: 'you@example.com' }
+const examples = { host: 'smtp.example.com', from: 'denlight@example.com', to: 'you@example.com' }
 const protocols = { starttls: 'STARTTLS', tls: 'TLS' }
 
 const placeholders: Record<WebhookKind, string> = {
@@ -480,7 +480,7 @@ function Metrics() {
   const url = `${window.location.origin}${data.path}`
   const u = new URL(url)
   const config = `scrape_configs:
-  - job_name: lusoria
+  - job_name: denlight
     scheme: ${u.protocol.replace(':', '')}
     metrics_path: ${data.path}
     authorization:

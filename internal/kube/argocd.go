@@ -10,7 +10,7 @@ import (
 	"strings"
 )
 
-// ArgoApp is the Argo CD Application that installs Lusoria, so Settings →
+// ArgoApp is the Argo CD Application that installs Denlight, so Settings →
 // Updates can move it to another version. Argo CD then renders the chart
 // from that revision and rolls the new pod out, as for any change in git.
 type ArgoApp struct {
@@ -18,7 +18,7 @@ type ArgoApp struct {
 	Namespace, Name string
 }
 
-// ImageTagParam is the chart value that picks Lusoria's image.
+// ImageTagParam is the chart value that picks Denlight's image.
 const ImageTagParam = "image.tag"
 
 // Source is where the Application installs the chart from.
@@ -39,7 +39,7 @@ func (a *ArgoApp) get(ctx context.Context) (map[string]any, error) {
 	switch status {
 	case http.StatusOK:
 	case http.StatusForbidden:
-		return nil, fmt.Errorf("Lusoria isn't allowed to read the Argo CD Application %s/%s; set the chart's updates.argoCD values", a.Namespace, a.Name)
+		return nil, fmt.Errorf("Denlight isn't allowed to read the Argo CD Application %s/%s; set the chart's updates.argoCD values", a.Namespace, a.Name)
 	case http.StatusNotFound:
 		return nil, fmt.Errorf("there's no Argo CD Application %s/%s", a.Namespace, a.Name)
 	default:
@@ -53,7 +53,7 @@ func (a *ArgoApp) get(ctx context.Context) (map[string]any, error) {
 }
 
 // source finds the Application's one source. Applications with several
-// (spec.sources) are left alone: which one is Lusoria's is anyone's guess.
+// (spec.sources) are left alone: which one is Denlight's is anyone's guess.
 func source(app map[string]any) (map[string]any, error) {
 	spec, _ := app["spec"].(map[string]any)
 	src, _ := spec["source"].(map[string]any)
@@ -138,9 +138,9 @@ func (a *ArgoApp) SetSource(ctx context.Context, s Source) error {
 	case http.StatusOK:
 		return nil
 	case http.StatusForbidden:
-		return fmt.Errorf("Lusoria isn't allowed to change the Argo CD Application %s/%s; set the chart's updates.argoCD values", a.Namespace, a.Name)
+		return fmt.Errorf("Denlight isn't allowed to change the Argo CD Application %s/%s; set the chart's updates.argoCD values", a.Namespace, a.Name)
 	case http.StatusConflict:
-		return fmt.Errorf("the Argo CD Application changed while Lusoria was updating it; try again")
+		return fmt.Errorf("the Argo CD Application changed while Denlight was updating it; try again")
 	}
 	return fmt.Errorf("change the Argo CD Application: HTTP %d: %s", status, strings.TrimSpace(string(resp)))
 }

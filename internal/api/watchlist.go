@@ -4,7 +4,7 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Everyone has their own watch list. Devices at home that haven't signed in

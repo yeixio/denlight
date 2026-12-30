@@ -12,7 +12,7 @@ import (
 )
 
 // clockTicks is USER_HZ, which Linux keeps at 100 on every architecture
-// Lusoria runs on.
+// Denlight runs on.
 const clockTicks = 100
 
 func read() reading {
@@ -36,7 +36,7 @@ func read() reading {
 		if v, ok := readUint(filepath.Join(dir, "memory.current")); ok {
 			r.procMem = v
 			// The page cache counts toward memory.current, but the kernel
-			// gives it back when it needs to; what's left is what Lusoria
+			// gives it back when it needs to; what's left is what Denlight
 			// really holds, as container tools show it.
 			if inactive, ok := cgroupValue(filepath.Join(dir, "memory.stat"), "inactive_file"); ok && inactive < v {
 				r.procMem = v - inactive
@@ -123,7 +123,7 @@ func meminfo() (total, available uint64) {
 }
 
 // ownCgroup finds this process's cgroup (v2) when it's one that holds just
-// Lusoria: a container's, or a systemd service's. A login session's would
+// Denlight: a container's, or a systemd service's. A login session's would
 // count everything else running there too.
 func ownCgroup() (string, bool) {
 	b, err := os.ReadFile("/proc/self/cgroup")

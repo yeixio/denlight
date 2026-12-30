@@ -1,6 +1,6 @@
 # Remote control
 
-Every Lusoria player tells the server what it's playing and takes commands,
+Every Denlight player tells the server what it's playing and takes commands,
 so Home Assistant (see the guide's Home Assistant page) and people's other
 devices, such as a phone used as the TV's remote, can see what's on and
 control it. This page is the shared
@@ -80,7 +80,7 @@ behaviour for the web player (`web/src/remote.ts`) and the apps. The API is
   `POST /notifications/clear` take `ids`, or none for all.
 - A notify that arrives while nobody's looking is still in the list, so
   a player that was closed shows the count when it opens.
-- They come from Box Office, when Lusoria's Radarr or Sonarr connection
+- They come from Box Office, when Denlight's Radarr or Sonarr connection
   goes to it (see `internal/api/notifications.go`).
 
 ## Who can do what

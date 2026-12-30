@@ -4,8 +4,8 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/yeixio/lusoria/internal/loudness"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/loudness"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Volume boost makes quiet films and shows louder: off, auto (quiet titles

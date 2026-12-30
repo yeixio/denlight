@@ -44,7 +44,7 @@ function build(version, base, docsSrc) {
 
 /** A checkout of docs/ at a tag, or main's when the tag has no guide. */
 function docsAt(tag) {
-  const dir = mkdtempSync(path.join(tmpdir(), `lusoria-docs-${tag}-`))
+  const dir = mkdtempSync(path.join(tmpdir(), `denlight-docs-${tag}-`))
   const tar = path.join(dir, 'docs.tar')
   try {
     execFileSync('git', ['archive', '-o', tar, tag, 'docs/guide', 'docs/release-notes'], { cwd: repo, stdio: 'ignore' })

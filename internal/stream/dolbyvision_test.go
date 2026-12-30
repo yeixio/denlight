@@ -14,7 +14,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 func TestCopyArgs(t *testing.T) {

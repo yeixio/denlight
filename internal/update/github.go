@@ -10,7 +10,7 @@ import (
 	"time"
 )
 
-// GitHub reads Lusoria's releases and the edge branch from GitHub's API,
+// GitHub reads Denlight's releases and the edge branch from GitHub's API,
 // without signing in. GitHub allows 60 such requests an hour from one
 // address; a check makes one or two.
 type GitHub struct {
@@ -19,8 +19,8 @@ type GitHub struct {
 	HTTP *http.Client
 }
 
-// DefaultRepo is Lusoria's repository.
-const DefaultRepo = "https://api.github.com/repos/yeixio/lusoria"
+// DefaultRepo is Denlight's repository.
+const DefaultRepo = "https://api.github.com/repos/yeixio/denlight"
 
 // EdgeBranch is the branch CI moves to each commit on main once its checks
 // pass and its image is published, so it never points at a build without one.
@@ -58,7 +58,7 @@ func (g *GitHub) get(ctx context.Context, path string, v any) error {
 	switch {
 	case resp.StatusCode == http.StatusOK:
 	case resp.StatusCode == http.StatusForbidden || resp.StatusCode == http.StatusTooManyRequests:
-		return fmt.Errorf("GitHub asked Lusoria to wait before looking again (%s)", resp.Status)
+		return fmt.Errorf("GitHub asked Denlight to wait before looking again (%s)", resp.Status)
 	default:
 		return fmt.Errorf("GitHub answered %s", resp.Status)
 	}

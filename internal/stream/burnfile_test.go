@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // pgsSquare is a Blu-ray subtitle (.sup) showing a white 100×50 box in the

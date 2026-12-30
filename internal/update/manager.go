@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/kube"
+	"github.com/yeixio/denlight/internal/kube"
 )
 
 // Settings are the admin's choices.
@@ -35,7 +35,7 @@ const (
 	followImageTag = "sha-$ARGOCD_APP_REVISION_SHORT"
 )
 
-// Argo is the Argo CD Application Lusoria is installed from (kube.ArgoApp).
+// Argo is the Argo CD Application Denlight is installed from (kube.ArgoApp).
 type Argo interface {
 	Source(ctx context.Context) (kube.Source, error)
 	SetSource(ctx context.Context, s kube.Source) error
@@ -198,7 +198,7 @@ func (m *Manager) fail(err error) {
 }
 
 // following is whether Argo CD follows edge by itself, so there's nothing
-// for Lusoria to install.
+// for Denlight to install.
 func (m *Manager) following(ctx context.Context) (*kube.Source, bool) {
 	if m.Argo == nil {
 		return nil, false
@@ -260,7 +260,7 @@ func (m *Manager) Check(ctx context.Context) {
 // ErrNothing is Apply with no update found.
 var ErrNothing = errors.New("there's no update to install")
 
-// ErrCantApply is Apply where whatever installed Lusoria updates it.
+// ErrCantApply is Apply where whatever installed Denlight updates it.
 var ErrCantApply = errors.New("this server can't install updates itself")
 
 // Apply installs the update that was found.
@@ -329,8 +329,8 @@ func (m *Manager) upgrade(c *Candidate) {
 	var err error
 	if m.Install.Kind == KindHomebrew {
 		if err = upgradeHomebrew(ctx, m.Install.Prefix); err == nil {
-			// opt/lusoria always points at the installed version.
-			m.restart(c, filepath.Join(m.Install.Prefix, "opt", "lusoria", "bin", "lusoria"))
+			// opt/denlight always points at the installed version.
+			m.restart(c, filepath.Join(m.Install.Prefix, "opt", "denlight", "bin", "denlight"))
 			return
 		}
 	} else {

@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // OpenLibrary finds covers for audiobooks and photos of their authors on
@@ -34,7 +34,7 @@ func NewOpenLibrary(version string) *OpenLibrary {
 	return &OpenLibrary{
 		BaseURL:   "https://openlibrary.org",
 		CoverURL:  "https://covers.openlibrary.org",
-		UserAgent: "Lusoria/" + version + " ( https://github.com/yeixio/lusoria )",
+		UserAgent: "Denlight/" + version + " ( https://github.com/yeixio/denlight )",
 		Client:    &http.Client{Timeout: 15 * time.Second},
 		Interval:  500 * time.Millisecond,
 	}

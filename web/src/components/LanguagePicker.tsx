@@ -53,7 +53,7 @@ export function LanguagePicker({ me }: { me: User }) {
         <p className="text-xs text-faint">
           {t('language.machine')}{' '}
           <a
-            href="https://github.com/yeixio/lusoria/blob/main/i18n/README.md"
+            href="https://github.com/yeixio/denlight/blob/main/i18n/README.md"
             target="_blank"
             rel="noreferrer"
             className="underline hover:text-muted"

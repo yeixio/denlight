@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/auth"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/auth"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Friends and invites (see store/friends.go and docs/guide friends page).
@@ -170,7 +170,7 @@ func (s *Server) joinInfo(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	writeJSON(w, http.StatusOK, map[string]any{
-		"server":    cmp.Or(s.Name, "Lusoria"),
+		"server":    cmp.Or(s.Name, "Denlight"),
 		"invitedBy": inv.CreatedBy,
 		"name":      inv.Name,
 		"libraries": shared,

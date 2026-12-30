@@ -9,8 +9,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/alerts"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/alerts"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Admins set up alerts, the secrets stay on the server, and a test alert
@@ -139,9 +139,9 @@ func TestMetrics(t *testing.T) {
 	if code != http.StatusOK {
 		t.Fatalf("scrape: %d %s", code, body)
 	}
-	for _, want := range []string{"# TYPE lusoria_http_requests_total counter", "lusoria_build_info{version=", "lusoria_disk_free_bytes{path=", `lusoria_alerts_firing{rule="disk"} 0`, "lusoria_transcodes_failed_total 0",
-		"lusoria_ffmpeg_processes 0", "lusoria_transcodes_superseded_total 0", `lusoria_transcode_start_seconds_bucket{le="+Inf"} 0`,
-		"# TYPE lusoria_segment_wait_seconds histogram", "lusoria_heap_live_bytes "} {
+	for _, want := range []string{"# TYPE denlight_http_requests_total counter", "denlight_build_info{version=", "denlight_disk_free_bytes{path=", `denlight_alerts_firing{rule="disk"} 0`, "denlight_transcodes_failed_total 0",
+		"denlight_ffmpeg_processes 0", "denlight_transcodes_superseded_total 0", `denlight_transcode_start_seconds_bucket{le="+Inf"} 0`,
+		"# TYPE denlight_segment_wait_seconds histogram", "denlight_heap_live_bytes "} {
 		if !strings.Contains(body, want) {
 			t.Errorf("metrics lack %q:\n%s", want, body)
 		}

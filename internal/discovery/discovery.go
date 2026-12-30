@@ -1,4 +1,4 @@
-// Package discovery announces a Lusoria server on the local network with
+// Package discovery announces a Denlight server on the local network with
 // DNS-SD over multicast DNS, so the apps can list it without anyone typing
 // an address.
 package discovery
@@ -14,7 +14,7 @@ import (
 )
 
 // Service is the DNS-SD service type the apps browse for.
-const Service = "_lusoria._tcp"
+const Service = "_denlight._tcp"
 
 // OldService is the service type from before the project was renamed. The
 // server announces itself under it too, so apps that haven't updated yet
@@ -26,12 +26,12 @@ var services = []string{Service, OldService}
 
 // Announcement is what the apps see in their list of servers nearby.
 type Announcement struct {
-	Name    string // shown in the list, such as "Lusoria"
-	Port    int    // where this host serves Lusoria
+	Name    string // shown in the list, such as "Denlight"
+	Port    int    // where this host serves Denlight
 	URL     string // optional: the server's address away from home
 	Version string
 	UUID    string // the server's own id (api.ServerUUID)
-	// Home means this host's IP and Port reach Lusoria directly from the home
+	// Home means this host's IP and Port reach Denlight directly from the home
 	// network, so devices there can use it without signing in. Otherwise
 	// apps connect to URL.
 	Home bool
@@ -79,10 +79,10 @@ func Run(ctx context.Context, a Announcement, log *slog.Logger) error {
 	}
 }
 
-// instanceName is the name a is announced under: its own, or Lusoria.
+// instanceName is the name a is announced under: its own, or Denlight.
 func instanceName(a Announcement) string {
 	if a.Name == "" {
-		return "Lusoria"
+		return "Denlight"
 	}
 	return a.Name
 }

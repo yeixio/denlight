@@ -5,7 +5,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/metadata"
+	"github.com/yeixio/denlight/internal/metadata"
 )
 
 func TestTMDBKeySetting(t *testing.T) {

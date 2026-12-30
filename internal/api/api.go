@@ -1,4 +1,4 @@
-// Package api is Lusoria's HTTP API and the host for the web player.
+// Package api is Denlight's HTTP API and the host for the web player.
 package api
 
 import (
@@ -20,43 +20,43 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/alerts"
-	"github.com/yeixio/lusoria/internal/analyze"
-	"github.com/yeixio/lusoria/internal/artwork"
-	"github.com/yeixio/lusoria/internal/auth"
-	"github.com/yeixio/lusoria/internal/backup"
-	"github.com/yeixio/lusoria/internal/diagnose"
-	"github.com/yeixio/lusoria/internal/download"
-	"github.com/yeixio/lusoria/internal/gamehost"
-	"github.com/yeixio/lusoria/internal/gamelib"
-	"github.com/yeixio/lusoria/internal/gamestream"
-	"github.com/yeixio/lusoria/internal/health"
-	"github.com/yeixio/lusoria/internal/hwaccel"
-	"github.com/yeixio/lusoria/internal/live"
-	"github.com/yeixio/lusoria/internal/livetv"
-	"github.com/yeixio/lusoria/internal/lyrics"
-	"github.com/yeixio/lusoria/internal/metadata"
-	"github.com/yeixio/lusoria/internal/netstate"
-	"github.com/yeixio/lusoria/internal/pcremote"
-	"github.com/yeixio/lusoria/internal/plugin"
-	"github.com/yeixio/lusoria/internal/podcast"
-	"github.com/yeixio/lusoria/internal/probe"
-	"github.com/yeixio/lusoria/internal/psremote"
-	"github.com/yeixio/lusoria/internal/radio"
-	"github.com/yeixio/lusoria/internal/remote"
-	"github.com/yeixio/lusoria/internal/scan"
-	"github.com/yeixio/lusoria/internal/slowfs"
-	"github.com/yeixio/lusoria/internal/spectrum"
-	"github.com/yeixio/lusoria/internal/store"
-	"github.com/yeixio/lusoria/internal/stream"
-	"github.com/yeixio/lusoria/internal/subtitle"
-	"github.com/yeixio/lusoria/internal/thumbs"
-	"github.com/yeixio/lusoria/internal/together"
-	"github.com/yeixio/lusoria/internal/trakt"
-	"github.com/yeixio/lusoria/internal/traktsync"
-	"github.com/yeixio/lusoria/internal/update"
-	"github.com/yeixio/lusoria/internal/version"
-	"github.com/yeixio/lusoria/internal/xboxremote"
+	"github.com/yeixio/denlight/internal/alerts"
+	"github.com/yeixio/denlight/internal/analyze"
+	"github.com/yeixio/denlight/internal/artwork"
+	"github.com/yeixio/denlight/internal/auth"
+	"github.com/yeixio/denlight/internal/backup"
+	"github.com/yeixio/denlight/internal/diagnose"
+	"github.com/yeixio/denlight/internal/download"
+	"github.com/yeixio/denlight/internal/gamehost"
+	"github.com/yeixio/denlight/internal/gamelib"
+	"github.com/yeixio/denlight/internal/gamestream"
+	"github.com/yeixio/denlight/internal/health"
+	"github.com/yeixio/denlight/internal/hwaccel"
+	"github.com/yeixio/denlight/internal/live"
+	"github.com/yeixio/denlight/internal/livetv"
+	"github.com/yeixio/denlight/internal/lyrics"
+	"github.com/yeixio/denlight/internal/metadata"
+	"github.com/yeixio/denlight/internal/netstate"
+	"github.com/yeixio/denlight/internal/pcremote"
+	"github.com/yeixio/denlight/internal/plugin"
+	"github.com/yeixio/denlight/internal/podcast"
+	"github.com/yeixio/denlight/internal/probe"
+	"github.com/yeixio/denlight/internal/psremote"
+	"github.com/yeixio/denlight/internal/radio"
+	"github.com/yeixio/denlight/internal/remote"
+	"github.com/yeixio/denlight/internal/scan"
+	"github.com/yeixio/denlight/internal/slowfs"
+	"github.com/yeixio/denlight/internal/spectrum"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/stream"
+	"github.com/yeixio/denlight/internal/subtitle"
+	"github.com/yeixio/denlight/internal/thumbs"
+	"github.com/yeixio/denlight/internal/together"
+	"github.com/yeixio/denlight/internal/trakt"
+	"github.com/yeixio/denlight/internal/traktsync"
+	"github.com/yeixio/denlight/internal/update"
+	"github.com/yeixio/denlight/internal/version"
+	"github.com/yeixio/denlight/internal/xboxremote"
 )
 
 type Server struct {
@@ -150,7 +150,7 @@ type Server struct {
 	// Remote keeps remote access going (see remote.go); nil when this
 	// server doesn't offer it.
 	Remote *remote.Manager
-	// PublicURL is the address set with LUSORIA_PUBLIC_URL, if any.
+	// PublicURL is the address set with DENLIGHT_PUBLIC_URL, if any.
 	PublicURL string
 	// LookupHost resolves PublicURL's host; nil uses the system resolver.
 	LookupHost  func(ctx context.Context, host string) ([]string, error)
@@ -244,7 +244,7 @@ type Server struct {
 	Database DatabaseInfo
 	// Updates looks for newer versions and installs them where it can.
 	Updates *update.Manager
-	// Restart stops the server and starts it again (cmd/lusoria); nil
+	// Restart stops the server and starts it again (cmd/denlight); nil
 	// when it can't restart itself.
 	Restart    func()
 	restarting atomic.Bool
@@ -1956,7 +1956,7 @@ func (s *Server) startHLS(w http.ResponseWriter, r *http.Request) {
 }
 
 // subtitleTracks lists a video's subtitle tracks. Files scanned before
-// Lusoria looked for embedded subtitles are probed now, once.
+// Denlight looked for embedded subtitles are probed now, once.
 func (s *Server) subtitleTracks(ctx context.Context, it store.Item) []subtitle.Track {
 	var embedded []probe.Subtitle
 	raw, ok, err := s.Store.SubtitleStreams(ctx, it.ID)
@@ -2062,7 +2062,7 @@ func (s *Server) webHandler() http.Handler {
 	if s.Web == nil {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			w.Write([]byte("<!doctype html><title>Lusoria</title><p>The web player isn't built. Run <code>make web</code>, then rebuild the server.</p>"))
+			w.Write([]byte("<!doctype html><title>Denlight</title><p>The web player isn't built. Run <code>make web</code>, then rebuild the server.</p>"))
 		})
 	}
 	files := http.FileServerFS(s.Web)

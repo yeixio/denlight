@@ -3,7 +3,7 @@ package api
 import (
 	"net/http"
 
-	"github.com/yeixio/lusoria/internal/stream"
+	"github.com/yeixio/denlight/internal/stream"
 )
 
 // versionView is one file of a title with several (see store.GroupVersions):

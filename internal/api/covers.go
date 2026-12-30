@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/metadata"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/metadata"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Admins can pick an album's or book's cover by hand: from covers found
@@ -24,7 +24,7 @@ type CoverFinder interface {
 	Find(ctx context.Context, q metadata.Query) []metadata.CoverOption
 }
 
-// maxCoverBytes is the largest cover Lusoria takes.
+// maxCoverBytes is the largest cover Denlight takes.
 const maxCoverBytes = 20 << 20
 
 // pickableCover loads the item and checks it's an album or book.
@@ -160,7 +160,7 @@ func (s *Server) downloadCover(ctx context.Context, u string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	req.Header.Set("User-Agent", "Lusoria (https://github.com/yeixio/lusoria)")
+	req.Header.Set("User-Agent", "Denlight (https://github.com/yeixio/denlight)")
 	res, err := http.DefaultClient.Do(req)
 	if err != nil {
 		return nil, err

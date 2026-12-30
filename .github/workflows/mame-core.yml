@@ -50,7 +50,7 @@ jobs:
     needs: version
     if: needs.version.outputs.exists != 'true'
     runs-on: ${{ matrix.runner }}
-    # An older system than any Lusoria runs on (glibc 2.35): a core built
+    # An older system than any Denlight runs on (glibc 2.35): a core built
     # on a newer one needs a newer glibc and won't load. It also runs on the
     # Linux packages' Debian 12+, Ubuntu 22.04+ and Fedora.
     container: ubuntu:22.04
@@ -79,7 +79,7 @@ jobs:
         run: |
           apt-get install -y -q --no-install-recommends lld
           echo "LDOPTS=-fuse-ld=lld" >> "$GITHUB_ENV"
-      # Arcade machines only: consoles have their own emulators in Lusoria.
+      # Arcade machines only: consoles have their own emulators in Denlight.
       - name: Build
         working-directory: mame-src
         run: |
@@ -97,11 +97,11 @@ jobs:
           ls -la out mame_libretro-*.so.xz
       - name: Play gridlee
         run: |
-          cc -O2 -o out/lusoria-game-runner games/runner/runner.c -ldl
-          out/lusoria-game-runner --info out/mame_libretro.so
+          cc -O2 -o out/denlight-game-runner games/runner/runner.c -ldl
+          out/denlight-game-runner --info out/mame_libretro.so
           mkdir roms
           curl -fsSL -o roms/gridlee.zip https://www.mamedev.org/roms/gridlee/gridlee.zip
-          python3 games/mame-test/play.py out/lusoria-game-runner out/mame_libretro.so roms/gridlee.zip 30
+          python3 games/mame-test/play.py out/denlight-game-runner out/mame_libretro.so roms/gridlee.zip 30
       - uses: actions/upload-artifact@v4
         with:
           name: mame-${{ matrix.arch }}
@@ -110,7 +110,7 @@ jobs:
             mame-COPYING.txt
           compression-level: 0
 
-  # Apple silicon Macs, for Lusoria Server.app. Added to the release on its
+  # Apple silicon Macs, for Denlight Server.app. Added to the release on its
   # own, so a release that has the Linux cores gets the Mac one without
   # building those again.
   build-mac:
@@ -123,7 +123,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       TAG: ${{ needs.version.outputs.tag }}
-      # The oldest macOS Lusoria Server.app runs on.
+      # The oldest macOS Denlight Server.app runs on.
       MACOSX_DEPLOYMENT_TARGET: '13.0'
     steps:
       - id: have
@@ -162,11 +162,11 @@ jobs:
       - name: Play gridlee
         if: steps.have.outputs.done != '1'
         run: |
-          cc -O2 -o out/lusoria-game-runner games/runner/runner.c -ldl -lm
-          out/lusoria-game-runner --info out/mame_libretro.so
+          cc -O2 -o out/denlight-game-runner games/runner/runner.c -ldl -lm
+          out/denlight-game-runner --info out/mame_libretro.so
           mkdir roms
           curl -fsSL -o roms/gridlee.zip https://www.mamedev.org/roms/gridlee/gridlee.zip
-          python3 games/mame-test/play.py out/lusoria-game-runner out/mame_libretro.so roms/gridlee.zip 30
+          python3 games/mame-test/play.py out/denlight-game-runner out/mame_libretro.so roms/gridlee.zip 30
       # Into the release once it exists (the Linux builds publish it), on
       # main or a run by hand.
       - name: Publish
@@ -238,16 +238,16 @@ jobs:
           # Only Windows' own DLLs: no MinGW runtime to ship beside it.
           objdump -p out/mame_libretro.so | grep 'DLL Name' | tee dlls.txt
           if grep -iE 'libgcc|libstdc|libwinpthread' dlls.txt; then echo "needs MinGW's runtime DLLs" >&2; exit 1; fi
-          gcc -O2 -o out/lusoria-game-runner.exe games/runner/runner.c -lwinmm -static
+          gcc -O2 -o out/denlight-game-runner.exe games/runner/runner.c -lwinmm -static
           xz -T0 -6 -c out/mame_libretro.so > mame_libretro-windows-amd64.so.xz
           ls -la out mame_libretro-windows-amd64.so.xz
       - name: Play gridlee
         if: steps.have.outputs.done != '1'
         run: |
-          out/lusoria-game-runner.exe --info out/mame_libretro.so
+          out/denlight-game-runner.exe --info out/mame_libretro.so
           mkdir roms
           curl -fsSL -o roms/gridlee.zip https://www.mamedev.org/roms/gridlee/gridlee.zip
-          python games/mame-test/play.py out/lusoria-game-runner.exe out/mame_libretro.so roms/gridlee.zip 30
+          python games/mame-test/play.py out/denlight-game-runner.exe out/mame_libretro.so roms/gridlee.zip 30
       - name: Publish
         if: steps.have.outputs.done != '1' && (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch')
         run: sh games/mame-add-asset.sh "$TAG" mame_libretro-windows-amd64.so.xz
@@ -275,5 +275,5 @@ jobs:
             --repo '${{ github.repository }}' \
             --target "$GITHUB_SHA" \
             --title 'Arcade emulator: MAME ${{ needs.version.outputs.version }}' \
-            --notes 'MAME ${{ needs.version.outputs.version }} as a libretro core, built from https://github.com/libretro/mame at ${{ needs.version.outputs.commit }} (GPL-2.0-or-later). The Lusoria server image plays arcade games with it.' \
+            --notes 'MAME ${{ needs.version.outputs.version }} as a libretro core, built from https://github.com/libretro/mame at ${{ needs.version.outputs.commit }} (GPL-2.0-or-later). The Denlight server image plays arcade games with it.' \
             --latest=false

@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/radio"
-	"github.com/yeixio/lusoria/internal/store"
-	"github.com/yeixio/lusoria/internal/stream"
+	"github.com/yeixio/denlight/internal/radio"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/stream"
 )
 
 // Radio stations live in music libraries (see store/stations.go and

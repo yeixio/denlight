@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/probe"
-	"github.com/yeixio/lusoria/internal/store"
-	"github.com/yeixio/lusoria/internal/store/storetest"
+	"github.com/yeixio/denlight/internal/probe"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/store/storetest"
 )
 
 // fileID returns the id of the item that has this file, or 0.

@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/yeixio/lusoria/i18n"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/i18n"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Titles come in the profile's language, or the device's until it picks one,

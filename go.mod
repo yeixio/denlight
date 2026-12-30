@@ -1,4 +1,4 @@
-module github.com/yeixio/lusoria
+module github.com/yeixio/denlight
 
 go 1.26.0
 

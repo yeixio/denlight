@@ -3,7 +3,7 @@ package api
 import (
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/health"
+	"github.com/yeixio/denlight/internal/health"
 )
 
 // Shares of one NAS read a moment apart are one disk, even while files are

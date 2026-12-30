@@ -13,13 +13,13 @@ for target in ${TARGETS:-linux/amd64 linux/arm64 linux/arm/7 darwin/amd64 darwin
 	arch=${rest%%/*}
 	arm=""
 	[ "$arch" = arm ] && arm=${rest#*/}
-	name="lusoria_${VERSION}_${os}_${arch}${arm:+v$arm}"
-	exe=lusoria
-	[ "$os" = windows ] && exe=lusoria.exe
+	name="denlight_${VERSION}_${os}_${arch}${arm:+v$arm}"
+	exe=denlight
+	[ "$os" = windows ] && exe=denlight.exe
 	mkdir -p "dist/$name"
 	CGO_ENABLED=0 GOOS=$os GOARCH=$arch GOARM=$arm go build -trimpath \
-		-ldflags "-s -w -X github.com/yeixio/lusoria/internal/version.Version=$VERSION -X github.com/yeixio/lusoria/internal/config.DefaultTMDBKey=${TMDB_KEY:-}" \
-		-o "dist/$name/$exe" ./cmd/lusoria
+		-ldflags "-s -w -X github.com/yeixio/denlight/internal/version.Version=$VERSION -X github.com/yeixio/denlight/internal/config.DefaultTMDBKey=${TMDB_KEY:-}" \
+		-o "dist/$name/$exe" ./cmd/denlight
 	cp LICENSE README.md "dist/$name/"
 	if [ "$os" = windows ]; then
 		(cd dist && zip -qr "$name.zip" "$name")

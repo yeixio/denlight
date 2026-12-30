@@ -1,5 +1,5 @@
 // The pretend library the docs' screenshots show: original titles, people
-// and music, made up for Lusoria. demo/library.mjs turns it into files and
+// and music, made up for Denlight. demo/library.mjs turns it into files and
 // demo/fake-tmdb.mjs answers the server's metadata lookups from it.
 
 // TMDB's genre ids, which the server maps to its own names.
@@ -31,13 +31,13 @@ const cast = (...list) => list.map(([id, character], order) => ({ id, character,
 // share a scene.
 export let movies = [
   {
-    id: 101, title: 'The Long Lusoria', year: 2024, date: '2024-03-08', minutes: 124, genres: [G.drama, G.mystery, G.fantasy], cert: 'PG-13', vote: 8.1,
+    id: 101, title: 'The Long Denlight', year: 2024, date: '2024-03-08', minutes: 124, genres: [G.drama, G.mystery, G.fantasy], cert: 'PG-13', vote: 8.1,
     tagline: 'Tomorrow is already showing.',
     overview: 'A lighthouse keeper on a remote island finds a reel of film that shows tomorrow. Each night she watches, and each day she tries to change what she saw, until the island begins to change around her.',
     cast: cast([1, 'Mara Quill'], [2, 'The Projectionist'], [3, 'Elsie'], [4, 'Harbormaster'], [5, 'Young Mara'], [6, 'Ferryman'], [7, 'Radio Voice']),
     crew: [[20, 'Director'], [20, 'Screenplay'], [21, 'Original Music Composer']],
     studios: ['Lantern Pictures'], countries: ['Norway', 'United Kingdom'], budget: 18000000, revenue: 64200000,
-    collection: { id: 900, name: 'The Long Lusoria Collection' }, keywords: [1, 2], uhd: true,
+    collection: { id: 900, name: 'The Long Denlight Collection' }, keywords: [1, 2], uhd: true,
   },
   {
     id: 102, title: 'Harbor Lights', year: 2019, date: '2019-06-14', minutes: 108, genres: [G.romance, G.drama], cert: 'PG', vote: 7.2,
@@ -104,7 +104,7 @@ export let movies = [
     overview: 'A travelling projectionist crosses the desert with a film everyone wants and no one should see.',
     cast: cast([2, 'Cole Varga'], [9, 'Marisol'], [4, 'Sheriff Dunn']),
     crew: [[23, 'Director'], [21, 'Original Music Composer']],
-    studios: ['Neon Hour'], countries: ['Mexico', 'United States'], collection: { id: 900, name: 'The Long Lusoria Collection' },
+    studios: ['Neon Hour'], countries: ['Mexico', 'United States'], collection: { id: 900, name: 'The Long Denlight Collection' },
   },
   {
     id: 111, title: 'Midnight Ferry', year: 2015, date: '2015-03-13', minutes: 96, genres: [G.mystery, G.thriller], cert: 'PG-13', vote: 6.6, scene: 102, hue: 150,
@@ -191,7 +191,7 @@ export let albums = [
   { artist: 'Aurora Static', album: 'Night Signals', label: 'Lantern Records', year: 2018, scene: 104, tracks: ['Dial Tone', 'Static Bloom', 'Last Broadcast', 'Antenna Song', 'Test Pattern'] },
   { artist: 'Paper Lanterns', album: 'Small Hours', label: 'Lantern Records', year: 2022, scene: 106, hue: 40, tracks: ['Kettle', 'Porch Light', 'Small Hours', 'Fog Lamp'] },
   { artist: 'Cobalt Avenue', album: 'Drive-In', label: 'Marquee Sound', year: 2020, scene: 108, hue: 300, tracks: ['Headlights', 'Speaker Post', 'Second Feature', 'Tail Lights', 'Gravel'] },
-  { artist: 'The Midnight Reels', album: 'Lusoria Idols', label: 'Marquee Sound', year: 2024, scene: 103, hue: 200, tracks: ['Front Row', 'Cartoon Short', 'Popcorn Line', 'House Lights'] },
+  { artist: 'The Midnight Reels', album: 'Denlight Idols', label: 'Marquee Sound', year: 2024, scene: 103, hue: 200, tracks: ['Front Row', 'Cartoon Short', 'Popcorn Line', 'House Lights'] },
 ]
 
 // Made-up audiobooks: a series in two books (one file with chapters inside,
@@ -213,7 +213,7 @@ export let audiobooks = [
     chapters: ['Reel One', 'Reel Two', 'Intermission', 'Reel Three', 'Reel Four', 'The Last Show'],
   },
   {
-    author: 'June Okafor', title: 'The Last Lusoria', narrator: 'June Okafor', year: 2024, scene: 103, hue: 40, whole: true,
+    author: 'June Okafor', title: 'The Last Denlight', narrator: 'June Okafor', year: 2024, scene: 103, hue: 40, whole: true,
     overview: 'Three generations of one family, and the small-town cinema that kept them together.',
     chapters: ['Previews', 'Grandmother\'s Ticket', 'The Balcony', 'Double Feature', 'Closing Night', 'Credits'],
   },
@@ -322,7 +322,7 @@ export const channels = [
   { name: 'Copper Valley Weather', country: 'US', categories: ['weather'], language: 'eng', hue: 190, shows: ['Forecast First', 'Storm Watch', 'The Weekend Ahead'] },
   { name: 'Lantern Sports', country: 'US', categories: ['sports'], language: 'eng', hue: 12, shows: ['Match Day Live', 'Extra Time', 'The Final Whistle'] },
   { name: 'Northwind Docs', country: 'GB', categories: ['documentary'], language: 'eng', hue: 150, shows: ['Coastlines', 'The Clockmakers', 'Deep Forest', 'Night Trains'] },
-  { name: 'Marquee Classics', country: 'US', categories: ['movies', 'classic'], language: 'eng', hue: 40, shows: ['Saturday Lusoria', 'The Silver Screen Hour', 'Midnight Double Bill'] },
+  { name: 'Marquee Classics', country: 'US', categories: ['movies', 'classic'], language: 'eng', hue: 40, shows: ['Saturday Denlight', 'The Silver Screen Hour', 'Midnight Double Bill'] },
   { name: 'Kestrel Kids', country: 'GB', categories: ['kids'], language: 'eng', hue: 95, shows: ['Puddle Jumpers', 'The Paper Planes', 'Moon Bakery', 'Story Time'] },
   { name: 'Juniper Kitchen', country: 'CA', categories: ['cooking'], language: 'eng', hue: 330, shows: ['Supper in Twenty', 'The Bread Hour', 'Market to Table'] },
   { name: 'Atlas Travel', country: 'CA', categories: ['travel'], language: 'eng', hue: 255, shows: ['Slow Roads', 'Islands', 'Night Markets'] },
@@ -331,6 +331,6 @@ export const channels = [
 
 // The README's library of public-domain and Creative Commons titles
 // (public-catalog.mjs) in place of the made-up one, for `pnpm shots:readme`.
-if (process.env.LUSORIA_DEMO_LIBRARY === 'public') {
+if (process.env.DENLIGHT_DEMO_LIBRARY === 'public') {
   ;({ people, movies, shows, albums, audiobooks, keywords, recommendations } = await import('./public-catalog.mjs'))
 }

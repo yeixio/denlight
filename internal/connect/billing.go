@@ -11,11 +11,11 @@ import (
 	"time"
 )
 
-// DefaultBillingURL is where Lusoria Connect is bought: yeix.io opens a
+// DefaultBillingURL is where Denlight Connect is bought: yeix.io opens a
 // Stripe checkout for one server and its customer portal.
 const DefaultBillingURL = "https://yeix.io"
 
-// Billing is yeix.io's side of buying Lusoria Connect.
+// Billing is yeix.io's side of buying Denlight Connect.
 type Billing struct {
 	URL        string
 	HTTPClient *http.Client

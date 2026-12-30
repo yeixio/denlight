@@ -10,7 +10,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yeixio/lusoria/internal/probe"
+	"github.com/yeixio/denlight/internal/probe"
 )
 
 // Song is what the finder needs to know about a song.

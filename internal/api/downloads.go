@@ -13,10 +13,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/auth"
-	"github.com/yeixio/lusoria/internal/download"
-	"github.com/yeixio/lusoria/internal/store"
-	"github.com/yeixio/lusoria/internal/subtitle"
+	"github.com/yeixio/denlight/internal/auth"
+	"github.com/yeixio/denlight/internal/download"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/subtitle"
 )
 
 // ---- downloads for offline playback ----

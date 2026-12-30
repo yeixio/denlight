@@ -22,13 +22,13 @@ ARG TARGETOS TARGETARCH TARGETVARIANT
 RUN --mount=type=secret,id=tmdb_key \
     TMDB_KEY="$(cat /run/secrets/tmdb_key 2>/dev/null || true)" && \
     CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH GOARM="${TARGETVARIANT#v}" go build -trimpath \
-    -ldflags "-s -w -X github.com/yeixio/lusoria/internal/version.Version=${VERSION} -X github.com/yeixio/lusoria/internal/config.DefaultTMDBKey=${TMDB_KEY}" \
-    -o /out/lusoria ./cmd/lusoria
+    -ldflags "-s -w -X github.com/yeixio/denlight/internal/version.Version=${VERSION} -X github.com/yeixio/denlight/internal/config.DefaultTMDBKey=${TMDB_KEY}" \
+    -o /out/denlight ./cmd/denlight
 # The game host for PC games (docs/guide/server/games.md), shipped in the
 # image so a Steam container can copy it in.
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH GOARM="${TARGETVARIANT#v}" go build -trimpath \
-    -ldflags "-s -w -X github.com/yeixio/lusoria/internal/version.Version=${VERSION}" \
-    -o /out/lusoria-gamehost ./cmd/lusoria-gamehost
+    -ldflags "-s -w -X github.com/yeixio/denlight/internal/version.Version=${VERSION}" \
+    -o /out/denlight-gamehost ./cmd/denlight-gamehost
 
 # The game runner and the emulators that play games on the server
 # (games/). They're built once, by the "Game emulators" workflow, and
@@ -49,8 +49,8 @@ RUN apt-get update \
        esac \
     && rm -rf /var/lib/apt/lists/*
 COPY games/ /src/games/
-RUN tag=$(sh /src/games/cores-tag.sh /src/games) && f="lusoria-games-linux-$TARGETARCH.tar.xz" \
-    && base="https://github.com/yeixio/lusoria/releases/download/$tag" \
+RUN tag=$(sh /src/games/cores-tag.sh /src/games) && f="denlight-games-linux-$TARGETARCH.tar.xz" \
+    && base="https://github.com/yeixio/denlight/releases/download/$tag" \
     && if curl -fsSL -o "/tmp/$f" "$base/$f" && curl -fsSL -o /tmp/SHA256SUMS "$base/SHA256SUMS"; then \
          (cd /tmp && grep " $f\$" SHA256SUMS | sha256sum -c -) \
          && mkdir -p /out/games && tar -xJf "/tmp/$f" -C /out/games && rm "/tmp/$f" \
@@ -72,7 +72,7 @@ RUN tag=$(sh /src/games/cores-tag.sh /src/games) && f="lusoria-games-linux-$TARG
 # release existed has no MAME: change this step to rebuild it.)
 RUN v=$(sed -n 's/^version=//p' /src/games/mame.txt) && c=$(sed -n 's/^commit=//p' /src/games/mame.txt | cut -c1-7) \
     && b=$(sed -n 's/^build=//p' /src/games/mame.txt) && c="$c${b:+-$b}" \
-    && base="https://github.com/yeixio/lusoria/releases/download/mame-core-$v-$c" \
+    && base="https://github.com/yeixio/denlight/releases/download/mame-core-$v-$c" \
     && case "$TARGETARCH" in amd64|arm64) \
          if curl -fsSL -o /tmp/mame.so.xz "$base/mame_libretro-$TARGETARCH.so.xz" && curl -fsSL -o /tmp/SHA256SUMS "$base/SHA256SUMS"; then \
            (cd /tmp && grep " mame_libretro-$TARGETARCH.so.xz\$" SHA256SUMS | sed "s/mame_libretro-$TARGETARCH.so.xz/mame.so.xz/" | sha256sum -c -) \
@@ -91,7 +91,7 @@ RUN apt-get update \
        protobuf-compiler pkg-config libssl-dev libjson-c-dev libminiupnpc-dev libevent-dev zlib1g-dev libzstd-dev \
     && rm -rf /var/lib/apt/lists/*
 COPY games/psremote/ /src/psremote/
-RUN sh /src/psremote/build.sh /out/psremote && test -x /out/psremote/lusoria-psremote
+RUN sh /src/psremote/build.sh /out/psremote && test -x /out/psremote/denlight-psremote
 
 # The bridge to a gaming PC running Sunshine (games/pcremote), built on
 # moonlight-common-c. As with the PlayStation bridge, a failed build fails
@@ -101,12 +101,12 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates git cmake make gcc g++ libc6-dev pkg-config libssl-dev libzstd-dev zlib1g-dev \
     && rm -rf /var/lib/apt/lists/*
 COPY games/pcremote/ /src/pcremote/
-RUN sh /src/pcremote/build.sh /out/pcremote && test -x /out/pcremote/lusoria-pcremote
+RUN sh /src/pcremote/build.sh /out/pcremote && test -x /out/pcremote/denlight-pcremote
 
 # Debian rather than Alpine: its FFmpeg is built with every hardware backend
-# Lusoria uses on Linux, and glibc lets NVIDIA's container runtime add its
+# Denlight uses on Linux, and glibc lets NVIDIA's container runtime add its
 # driver libraries. mesa-va-drivers runs VAAPI on AMD GPUs (and older Intel);
-# intel-media-va-driver runs VAAPI on newer Intel ones (Lusoria prefers VAAPI
+# intel-media-va-driver runs VAAPI on newer Intel ones (Denlight prefers VAAPI
 # to Quick Sync on Linux).
 FROM debian:trixie-slim
 ARG TARGETARCH
@@ -114,20 +114,20 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends ffmpeg mesa-va-drivers ca-certificates tzdata wget \
     && if [ "$TARGETARCH" = amd64 ]; then apt-get install -y --no-install-recommends intel-media-va-driver; fi \
     && rm -rf /var/lib/apt/lists/* \
-    && useradd -u 1000 -U -m -d /home/lusoria lusoria \
-    && mkdir -p /data && chown lusoria:lusoria /data
+    && useradd -u 1000 -U -m -d /home/denlight denlight \
+    && mkdir -p /data && chown denlight:denlight /data
 # Tells NVIDIA's container runtime to add the video encode/decode libraries.
 ENV NVIDIA_DRIVER_CAPABILITIES=compute,video,utility
-COPY --from=server /out/lusoria /usr/local/bin/lusoria
-COPY --from=server /out/lusoria-gamehost /usr/local/bin/lusoria-gamehost
-COPY --from=games /out/games /usr/lib/lusoria/games
-COPY --from=psremote /out/psremote /usr/lib/lusoria/psremote
-COPY --from=pcremote /out/pcremote /usr/lib/lusoria/pcremote
-USER lusoria
-# LUSORIA_INSTALL tells Settings → Updates that a new image is the way to update.
-ENV LUSORIA_DATA_DIR=/data LUSORIA_ADDR=:7171 LUSORIA_INSTALL=docker
+COPY --from=server /out/denlight /usr/local/bin/denlight
+COPY --from=server /out/denlight-gamehost /usr/local/bin/denlight-gamehost
+COPY --from=games /out/games /usr/lib/denlight/games
+COPY --from=psremote /out/psremote /usr/lib/denlight/psremote
+COPY --from=pcremote /out/pcremote /usr/lib/denlight/pcremote
+USER denlight
+# DENLIGHT_INSTALL tells Settings → Updates that a new image is the way to update.
+ENV DENLIGHT_DATA_DIR=/data DENLIGHT_ADDR=:7171 DENLIGHT_INSTALL=docker
 VOLUME /data
 # 7173/udp streams games to players.
 EXPOSE 7171 7173/udp
 HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://127.0.0.1:7171/healthz || exit 1
-ENTRYPOINT ["lusoria"]
+ENTRYPOINT ["denlight"]

@@ -20,14 +20,14 @@ import (
 
 	"github.com/tetratelabs/wazero"
 
-	"github.com/yeixio/lusoria/internal/metadata"
-	"github.com/yeixio/lusoria/internal/scan"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/metadata"
+	"github.com/yeixio/denlight/internal/scan"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Limits on a plugin package.
 const (
-	MaxPackageSize  = 1 << 30 // the .lusoria-plugin file
+	MaxPackageSize  = 1 << 30 // the .denlight-plugin file
 	maxUnpackedSize = 2 << 30
 	maxFiles        = 20000
 )
@@ -35,9 +35,9 @@ const (
 // Errors an admin can do something about.
 var (
 	ErrNotFound      = errors.New("no such plugin")
-	ErrNotSupported  = errors.New("this plugin was made for a different version of Lusoria")
+	ErrNotSupported  = errors.New("this plugin was made for a different version of Denlight")
 	ErrKindTaken     = errors.New("another plugin already adds a library kind with this name")
-	ErrBadPackage    = errors.New("not a Lusoria plugin")
+	ErrBadPackage    = errors.New("not a Denlight plugin")
 	ErrPackageTooBig = errors.New("the plugin is too large")
 )
 
@@ -86,7 +86,7 @@ type Manager struct {
 	plays   playbackTracker
 }
 
-// Retired are plugins whose work Lusoria now does itself, by id, with
+// Retired are plugins whose work Denlight now does itself, by id, with
 // why. They're removed when the server starts and can't be installed.
 var Retired = map[string]string{
 	"arcade": "Games libraries play arcade games themselves, on every device",
@@ -119,7 +119,7 @@ func Open(ctx context.Context, dir string, st *store.Store, log *slog.Logger) (*
 			continue
 		}
 		if why, ok := Retired[p.ID]; ok {
-			log.Info("removing a plugin Lusoria no longer needs", "plugin", p.ID, "why", why)
+			log.Info("removing a plugin Denlight no longer needs", "plugin", p.ID, "why", why)
 			os.RemoveAll(p.dir)
 			os.RemoveAll(m.dataDir(p.ID))
 			st.SetSetting(ctx, settingKey(p.ID), "")
@@ -437,7 +437,7 @@ func (m *Manager) Install(ctx context.Context, pkg []byte) (View, error) {
 		return View{}, err
 	}
 	if why, ok := Retired[man.ID]; ok {
-		return View{}, fmt.Errorf("%w: Lusoria no longer needs this plugin: %s", ErrBadPackage, why)
+		return View{}, fmt.Errorf("%w: Denlight no longer needs this plugin: %s", ErrBadPackage, why)
 	}
 	tmp, err := os.MkdirTemp(m.Dir, ".install-")
 	if err != nil {
@@ -780,6 +780,6 @@ func (m *Manager) baseMounts(p *Plugin) []mount {
 // Where a plugin finds its own package and data folder in the sandbox. They
 // sit under one folder no library is likely to be in.
 const (
-	packageDir = "/_lusoria/plugin"
-	dataDir    = "/_lusoria/data"
+	packageDir = "/_denlight/plugin"
+	dataDir    = "/_denlight/data"
 )

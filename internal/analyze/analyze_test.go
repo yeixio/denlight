@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/probe"
-	"github.com/yeixio/lusoria/internal/scan"
-	"github.com/yeixio/lusoria/internal/slowfs"
-	"github.com/yeixio/lusoria/internal/store/storetest"
+	"github.com/yeixio/denlight/internal/probe"
+	"github.com/yeixio/denlight/internal/scan"
+	"github.com/yeixio/denlight/internal/slowfs"
+	"github.com/yeixio/denlight/internal/store/storetest"
 )
 
 // Gentle analysis waits while someone is watching, then carries on.

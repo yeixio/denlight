@@ -5,9 +5,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/probe"
-	"github.com/yeixio/lusoria/internal/rating"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/probe"
+	"github.com/yeixio/denlight/internal/rating"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // After each episode comes the next, across seasons but not into specials,

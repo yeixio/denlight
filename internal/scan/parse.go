@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/mediaid"
-	"github.com/yeixio/lusoria/internal/namefix"
+	"github.com/yeixio/denlight/internal/mediaid"
+	"github.com/yeixio/denlight/internal/namefix"
 )
 
 var (

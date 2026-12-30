@@ -4,7 +4,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Plays is what a player takes as it is inside the server's HLS: the video
@@ -22,7 +22,7 @@ var (
 )
 
 // ParsePlays reads Plays from comma-separated lists, as in ?video=h264,hevc&hdr=hdr10.
-// Values Lusoria doesn't know are left out.
+// Values Denlight doesn't know are left out.
 func ParsePlays(video, hdr string) Plays {
 	pick := func(list string, known []string) []string {
 		var out []string
@@ -122,7 +122,7 @@ const (
 // its codec, its screen shows its HDR, nothing has to be drawn into it and
 // it fits the quality asked for.
 //
-// H.264 is copied whatever its HDR, as Lusoria always has: HDR in H.264 is
+// H.264 is copied whatever its HDR, as Denlight always has: HDR in H.264 is
 // rare, and every player takes H.264.
 func videoPlan(it store.Item, pic Picture, burnSub int, steps []Step, can Plays) (copy bool, why string) {
 	switch {

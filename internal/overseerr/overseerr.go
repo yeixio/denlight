@@ -2,11 +2,11 @@
 // media server to discover titles and ask for them. Jellyseerr serves the
 // same API, so it works too.
 //
-// Lusoria uses it for the Discover tab: trending and popular titles,
+// Denlight uses it for the Discover tab: trending and popular titles,
 // recommendations based on what someone watched, and asking for a title,
 // which Overseerr then approves and hands to Radarr or Sonarr by its own rules.
 //
-// Everything Lusoria needs from Overseerr goes through Client, so the rest
+// Everything Denlight needs from Overseerr goes through Client, so the rest
 // of the server doesn't know its API.
 package overseerr
 
@@ -24,10 +24,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/arr"
+	"github.com/yeixio/denlight/internal/arr"
 )
 
-// Config is how Lusoria reaches Overseerr, set by an admin. The API key
+// Config is how Denlight reaches Overseerr, set by an admin. The API key
 // stays on the server.
 type Config struct {
 	URL    string `json:"url"`
@@ -324,7 +324,7 @@ func (c *Client) listPage(ctx context.Context, path, kind string, query url.Valu
 	return out, page.TotalPages, nil
 }
 
-// Lists Overseerr's discover pages offer, by the name Lusoria uses.
+// Lists Overseerr's discover pages offer, by the name Denlight uses.
 var Lists = map[string]struct{ Path, Kind string }{
 	"trending":        {"/discover/trending", ""},
 	"popular-movies":  {"/discover/movies", "movie"},

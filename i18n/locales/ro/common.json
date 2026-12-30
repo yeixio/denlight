@@ -291,7 +291,7 @@
       "description": "Alb cald de hârtie cu coral, pentru o cameră luminoasă."
     },
     "matinee": {
-      "name": "Lusoria",
+      "name": "Denlight",
       "description": "Întuneric cald de sală de cinema cu accent coral. Stilul casei."
     },
     "sci-fi": {
@@ -455,7 +455,7 @@
     "instrumental": "Instrumental",
     "lyricsFromLrclib": "Versuri de la LRCLIB",
     "gapless": "Redă fără pauze",
-    "gaplessHeard": "Lusoria a auzit că aceste melodii se leagă una de alta, așa că sunt redate fără pauze.",
+    "gaplessHeard": "Denlight a auzit că aceste melodii se leagă una de alta, așa că sunt redate fără pauze.",
     "gaplessOn": "Se redă fără pauze",
     "gaplessOff": "Se redă cu pauze între melodii"
   },
@@ -617,7 +617,7 @@
     "intro": "Urmărește asta cu prieteni sau familia pe alte dispozitive. Redarea, pauza și salturile rămân sincronizate pentru toți.",
     "start": "Pornește vizionarea împreună",
     "share": "Trimite acest cod sau link celor care se alătură.",
-    "shareText": "Urmărește cu mine pe Lusoria cu codul {{code}}",
+    "shareText": "Urmărește cu mine pe Denlight cu codul {{code}}",
     "copyLink": "Copiază linkul",
     "copied": "Copiat",
     "watchingWith_one": "Vizionare împreună: {{count}} persoană",
@@ -711,7 +711,7 @@
   "why": {
     "title": "De ce s-a încărcat",
     "slowDisk": "Serverul tău citește lent acest fișier acum (o bucată a durat {{seconds}} secunde), ca la o unitate de rețea ocupată. De obicei recuperează singur.",
-    "slowConvert": "Serverul tău nu poate converti acest video destul de repede pentru o redare fluentă (ajunge la {{speed}}× viteză). Pune pauză un minut ca să ia avans sau alege o calitate mai mică. Data viitoare Lusoria pornește mai ușor.",
+    "slowConvert": "Serverul tău nu poate converti acest video destul de repede pentru o redare fluentă (ajunge la {{speed}}× viteză). Pune pauză un minut ca să ia avans sau alege o calitate mai mică. Data viitoare Denlight pornește mai ușor.",
     "slowConnection": "Conexiunea ta la server e prea lentă pentru acest video acum ({{have}} Mbps, iar el are nevoie de {{need}} Mbps). Alege o calitate mai mică sau apropie-te de Wi-Fi.",
     "unknown": "Serverul și conexiunea păreau în regulă, deci rețeaua probabil a căzut o clipă. Ar trebui să continue singur.",
     "noSpace": "Serverul tău a rămas fără spațiu pentru a converti acest video. Roagă-l pe cel care îl administrează să elibereze spațiu pe disc.",

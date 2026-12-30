@@ -1,5 +1,5 @@
 // Package traktsync keeps each person's watched history, ratings and watch
-// list the same in Lusoria and on their Trakt account.
+// list the same in Denlight and on their Trakt account.
 //
 // What goes to Trakt: plays as they happen (scrobbling), anything marked
 // watched, star ratings, and the watch list. What comes back, when the
@@ -25,8 +25,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/store"
-	"github.com/yeixio/lusoria/internal/trakt"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/trakt"
 )
 
 const (

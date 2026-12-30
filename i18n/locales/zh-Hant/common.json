@@ -241,7 +241,7 @@
       "description": "溫暖的紙白配珊瑚色，適合明亮的房間。"
     },
     "matinee": {
-      "name": "Lusoria",
+      "name": "Denlight",
       "description": "溫暖的影院暗色配珊瑚色點綴。預設外觀。"
     },
     "sci-fi": {
@@ -399,7 +399,7 @@
     "instrumental": "純音樂",
     "lyricsFromLrclib": "歌詞來自 LRCLIB",
     "gapless": "無間隙播放",
-    "gaplessHeard": "Lusoria 聽出這些歌曲首尾相連，因此會無間隙播放。",
+    "gaplessHeard": "Denlight 聽出這些歌曲首尾相連，因此會無間隙播放。",
     "gaplessOn": "無間隙播放",
     "gaplessOff": "歌曲之間有間隙"
   },
@@ -557,7 +557,7 @@
     "intro": "和朋友或家人在不同裝置上一起看。播放、暫停和跳轉會為所有人保持同步。",
     "start": "開始一起看",
     "share": "把這個代碼或連結傳給一起看的人。",
-    "shareText": "來 Lusoria 和我一起看，代碼 {{code}}",
+    "shareText": "來 Denlight 和我一起看，代碼 {{code}}",
     "copyLink": "複製連結",
     "copied": "已複製",
     "watchingWith_other": "一起看：{{count}} 人",
@@ -647,7 +647,7 @@
   "why": {
     "title": "為什麼會緩衝",
     "slowDisk": "你的伺服器現在讀取這個檔案很慢（一段用了 {{seconds}} 秒），就像忙碌的網路硬碟。通常它會自己趕上。",
-    "slowConvert": "你的伺服器轉換這部影片的速度不夠流暢播放（只有 {{speed}}× 速度）。暫停一分鐘讓它領先，或選擇較低的畫質。下次 Lusoria 會從較輕的畫質開始。",
+    "slowConvert": "你的伺服器轉換這部影片的速度不夠流暢播放（只有 {{speed}}× 速度）。暫停一分鐘讓它領先，或選擇較低的畫質。下次 Denlight 會從較輕的畫質開始。",
     "slowConnection": "你與伺服器的連線現在對這部影片太慢（{{have}} Mbps，需要 {{need}} Mbps）。選擇較低的畫質，或靠近 Wi-Fi。",
     "unknown": "伺服器和連線看起來都正常，可能是網路短暫中斷。它應該會自己繼續。",
     "noSpace": "你的伺服器沒有空間轉換這部影片了。請管理伺服器的人騰出一些磁碟空間。",

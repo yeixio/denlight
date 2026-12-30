@@ -18,14 +18,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/credits"
-	"github.com/yeixio/lusoria/internal/gapless"
-	"github.com/yeixio/lusoria/internal/intro"
-	"github.com/yeixio/lusoria/internal/loudness"
-	"github.com/yeixio/lusoria/internal/probe"
-	"github.com/yeixio/lusoria/internal/slowfs"
-	"github.com/yeixio/lusoria/internal/store"
-	"github.com/yeixio/lusoria/internal/thumbs"
+	"github.com/yeixio/denlight/internal/credits"
+	"github.com/yeixio/denlight/internal/gapless"
+	"github.com/yeixio/denlight/internal/intro"
+	"github.com/yeixio/denlight/internal/loudness"
+	"github.com/yeixio/denlight/internal/probe"
+	"github.com/yeixio/denlight/internal/slowfs"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/thumbs"
 )
 
 // Mode is how hard the analysis works, an admin setting.

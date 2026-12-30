@@ -2,7 +2,7 @@
   "id": "sci-fi",
   "name": "Sci-fi",
   "description": "Deep space navy with a neon cyan glow and a futuristic typeface.",
-  "author": "Lusoria",
+  "author": "Denlight",
   "scheme": "dark",
   "fonts": { "display": "orbitron", "body": "inter" },
   "colors": {

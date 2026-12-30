@@ -18,7 +18,7 @@ import (
 )
 
 // Podcast Index (podcastindex.org) is an open directory of podcasts that
-// anyone can use with a free key. Lusoria asks it only to find shows: once
+// anyone can use with a free key. Denlight asks it only to find shows: once
 // someone follows one, its episodes come from the show's own feed.
 
 // IndexBase is Podcast Index's API. The docs' screenshot server points it
@@ -79,7 +79,7 @@ func (ix *Index) Trending(ctx context.Context, lang, category string, max int) (
 }
 
 // Category is a kind of show to browse, like Comedy or News. ID is
-// Lusoria's own name for it, which the apps translate; Name is English.
+// Denlight's own name for it, which the apps translate; Name is English.
 type Category struct {
 	ID   string `json:"id"`
 	Name string `json:"name"`

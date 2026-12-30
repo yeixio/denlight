@@ -10,48 +10,48 @@ if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
   if systemctl is-enabled --quiet matinee-update.path 2>/dev/null; then was_updating=1; fi
   systemctl disable --now matinee-update.path matinee.service >/dev/null 2>&1 || true
 fi
-if getent passwd matinee >/dev/null 2>&1 && ! getent passwd lusoria >/dev/null 2>&1; then
-  usermod -l lusoria -d /var/lib/lusoria matinee
-  if getent group matinee >/dev/null 2>&1 && ! getent group lusoria >/dev/null 2>&1; then
-    groupmod -n lusoria matinee
+if getent passwd matinee >/dev/null 2>&1 && ! getent passwd denlight >/dev/null 2>&1; then
+  usermod -l denlight -d /var/lib/denlight matinee
+  if getent group matinee >/dev/null 2>&1 && ! getent group denlight >/dev/null 2>&1; then
+    groupmod -n denlight matinee
   fi
 fi
-if [ -d /var/lib/matinee ] && [ ! -e /var/lib/lusoria ]; then
-  mv /var/lib/matinee /var/lib/lusoria
+if [ -d /var/lib/matinee ] && [ ! -e /var/lib/denlight ]; then
+  mv /var/lib/matinee /var/lib/denlight
 fi
-if [ -f /etc/matinee/matinee.env ] && [ ! -e /etc/lusoria/.from-matinee ]; then
-  install -d /etc/lusoria
-  cp -p /etc/matinee/matinee.env /etc/lusoria/lusoria.env
-  : > /etc/lusoria/.from-matinee
+if [ -f /etc/matinee/matinee.env ] && [ ! -e /etc/denlight/.from-matinee ]; then
+  install -d /etc/denlight
+  cp -p /etc/matinee/matinee.env /etc/denlight/denlight.env
+  : > /etc/denlight/.from-matinee
 fi
-if ! getent passwd lusoria >/dev/null 2>&1; then
-  useradd --system --user-group --home-dir /var/lib/lusoria --shell /usr/sbin/nologin lusoria
+if ! getent passwd denlight >/dev/null 2>&1; then
+  useradd --system --user-group --home-dir /var/lib/denlight --shell /usr/sbin/nologin denlight
 fi
 # Hardware transcoding opens the GPU's render device (/dev/dri/renderD*),
 # which the render group (video on older systems) may use (#8). Only groups
 # this system has.
 for group in render video; do
   if getent group "$group" >/dev/null 2>&1; then
-    usermod -a -G "$group" lusoria || true
+    usermod -a -G "$group" denlight || true
   fi
 done
-install -d -m 0750 -o lusoria -g lusoria /var/lib/lusoria
-# Where the server asks lusoria-update.path to install an update.
-install -d -m 0750 -o lusoria -g lusoria /var/lib/lusoria/update
+install -d -m 0750 -o denlight -g denlight /var/lib/denlight
+# Where the server asks denlight-update.path to install an update.
+install -d -m 0750 -o denlight -g denlight /var/lib/denlight/update
 if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
   systemctl daemon-reload || true
-  systemctl enable lusoria.service || true
+  systemctl enable denlight.service || true
   # Lets admins install updates from Settings → Updates. Only on a first
   # install (deb: configure with no old version, rpm: 1), so an admin who
   # turned it off keeps it off through upgrades.
   if { [ "$1" = configure ] && [ -z "$2" ]; } || [ "$1" = 1 ]; then
-    if [ -n "${was_updating:-}" ] || ! [ -e /etc/lusoria/.from-matinee ]; then
-      systemctl enable lusoria-update.path || true
+    if [ -n "${was_updating:-}" ] || ! [ -e /etc/denlight/.from-matinee ]; then
+      systemctl enable denlight-update.path || true
     fi
   fi
-  if systemctl is-enabled --quiet lusoria-update.path 2>/dev/null; then
-    systemctl start lusoria-update.path || true
+  if systemctl is-enabled --quiet denlight-update.path 2>/dev/null; then
+    systemctl start denlight-update.path || true
   fi
-  systemctl restart lusoria.service || true
-  echo "Lusoria is running. Open http://$(hostname):7171 to set it up."
+  systemctl restart denlight.service || true
+  echo "Denlight is running. Open http://$(hostname):7171 to set it up."
 fi

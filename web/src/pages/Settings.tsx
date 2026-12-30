@@ -562,7 +562,7 @@ export function FolderPicker({
 }: {
   picked: string[]
   onPick: (path: string) => void
-  // Where it opens; empty asks the server for its media root (LUSORIA_MEDIA_ROOT), so the picker opens on the media.
+  // Where it opens; empty asks the server for its media root (DENLIGHT_MEDIA_ROOT), so the picker opens on the media.
   start?: string
   // The other library a folder is in, if any, so it can't be added here by mistake.
   inLibrary?: (path: string) => string | undefined
@@ -1012,7 +1012,7 @@ function RemoteAccess() {
           />
         </label>
       )}
-      {!publicURL && data.remoteAccess && remote?.connect && <LusoriaConnect status={remote.connect} />}
+      {!publicURL && data.remoteAccess && remote?.connect && <DenlightConnect status={remote.connect} />}
       {!publicURL && remote && data.remoteAccess && (
         <div className="rounded-xl border border-line/60 bg-surface/50 p-4">
           <Field label={t('settings.remote.forward')}>
@@ -1036,9 +1036,9 @@ function RemoteAccess() {
   )
 }
 
-// Lusoria Connect: the paid service that keeps the apps able to find the
+// Denlight Connect: the paid service that keeps the apps able to find the
 // server when the home's address changes. Bought here, paid on yeix.io.
-function LusoriaConnect({ status }: { status: ConnectStatus }) {
+function DenlightConnect({ status }: { status: ConnectStatus }) {
   const { t } = useTranslation()
   const offer = status.state === 'none' || status.state === 'ended'
   const plans = useQuery({ queryKey: ['connectPlans'], queryFn: api.connectPlans, enabled: offer, staleTime: 60 * 60 * 1000, retry: false })
@@ -1240,7 +1240,7 @@ function Playback() {
 }
 
 // Where people learn to get a TMDB key.
-const tmdbGuide = 'https://lusoria.yeix.io/docs/getting-started/posters-and-details/'
+const tmdbGuide = 'https://denlight.yeix.io/docs/getting-started/posters-and-details/'
 
 function TMDBKey() {
   const { t } = useTranslation()

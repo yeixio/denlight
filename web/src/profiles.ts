@@ -40,7 +40,7 @@ export const isKids = (u?: Pick<User, 'kidsLevel'>) => !!u?.kidsLevel
 // The account a user is, or belongs to as a profile.
 export const accountOf = (u: Pick<User, 'id' | 'accountId'>) => u.accountId ?? u.id
 
-const askedKey = 'lusoria-profile-asked'
+const askedKey = 'denlight-profile-asked'
 
 // shouldAsk says whether to show "Who's watching?": the account has
 // profiles and this browser hasn't picked one since signing in. The server

@@ -1,8 +1,8 @@
 #!/bin/sh
-# Builds lusoria-game-runner, the lag test and the emulators in cores.txt
+# Builds denlight-game-runner, the lag test and the emulators in cores.txt
 # into OUT:
 #
-#   OUT/lusoria-game-runner
+#   OUT/denlight-game-runner
 #   OUT/cores/<name>_libretro.so, OUT/cores/lagtest.so
 #   OUT/licenses/<name>.txt
 #
@@ -10,7 +10,7 @@
 # On a Mac it builds for that Mac's CPU with its own compiler; the cores
 # keep the .so name there too, so the server finds them the same way.
 # HOST=x86_64-w64-mingw32 builds for Windows (the runner is then
-# lusoria-game-runner.exe, and the cores, .dll files, keep the .so name too).
+# denlight-game-runner.exe, and the cores, .dll files, keep the .so name too).
 # KEEP_GOING=1 leaves out an emulator that doesn't build instead of failing.
 set -eu
 mkdir -p "${1:?usage: build.sh OUT}"
@@ -36,8 +36,8 @@ fi
 mkdir -p "$out/cores" "$out/licenses"
 
 # shellcheck disable=SC2086 # separate flags
-runner=lusoria-game-runner
-[ "$os" = Windows ] && runner=lusoria-game-runner.exe
+runner=denlight-game-runner
+[ "$os" = Windows ] && runner=denlight-game-runner.exe
 "$cc" -O2 -Wall -o "$out/$runner" "$here/runner/runner.c" $runner_libs
 "$cc" -O2 -Wall -shared -fPIC -o "$out/cores/lagtest.so" "$here/testcore/testcore.c"
 failed=""

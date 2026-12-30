@@ -16,10 +16,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/envvar"
+	"github.com/yeixio/denlight/internal/envvar"
 )
 
-// Preferences besides a Kind: let Lusoria pick, or always use the CPU.
+// Preferences besides a Kind: let Denlight pick, or always use the CPU.
 const (
 	Auto = "auto"
 	Off  = "off"
@@ -53,7 +53,7 @@ type Status struct {
 	Available []Accel `json:"available"`
 	// Detecting is true while the startup tests are still running.
 	Detecting bool `json:"detecting"`
-	// Problem explains, when no accelerator works, why a GPU Lusoria can
+	// Problem explains, when no accelerator works, why a GPU Denlight can
 	// see couldn't be used, such as a missing permission.
 	Problem string `json:"problem,omitempty"`
 }
@@ -147,7 +147,7 @@ func (m *Manager) detect(ctx context.Context) (found []Accel, problem string) {
 		return nil, ""
 	}
 	filters, _ := m.list(ctx, "-filters")
-	dir, err := os.MkdirTemp("", "lusoria-hwaccel")
+	dir, err := os.MkdirTemp("", "denlight-hwaccel")
 	if err != nil {
 		return nil, ""
 	}
@@ -210,7 +210,7 @@ var decodeHwaccels = []struct{ hwaccel, format string }{
 
 // vaapiV4L2Env makes libva load the v4l2_request driver, which passes VA-API
 // decodes to a V4L2 stateless decoder such as Apple silicon's (AVD).
-// Lusoria sets it only for FFmpeg's runs on the decoder, so it never gets in
+// Denlight sets it only for FFmpeg's runs on the decoder, so it never gets in
 // the way of a GPU's own VA-API driver.
 var vaapiV4L2Env = []string{"LIBVA_DRIVER_NAME=v4l2_request"}
 
@@ -357,7 +357,7 @@ func devices(k Kind) []string {
 	if k != VAAPI && !(k == QSV && runtime.GOOS == "linux") {
 		return []string{""}
 	}
-	if d := envvar.Get("LUSORIA_VAAPI_DEVICE"); d != "" {
+	if d := envvar.Get("DENLIGHT_VAAPI_DEVICE"); d != "" {
 		return []string{d}
 	}
 	nodes, _ := filepath.Glob("/dev/dri/renderD*")

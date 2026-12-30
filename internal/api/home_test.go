@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/scan"
-	"github.com/yeixio/lusoria/internal/tz"
+	"github.com/yeixio/denlight/internal/scan"
+	"github.com/yeixio/denlight/internal/tz"
 )
 
 func TestFromHome(t *testing.T) {
@@ -288,14 +288,14 @@ func TestCrossOriginFromHome(t *testing.T) {
 
 	// The Windows, Xbox and Mac apps are at home like the Apple TV, from
 	// origins no website can have; they still read answers through CORS.
-	for _, origin := range []string{"http://app.lusoria.example", "https://app.lusoria.example", "lusoria-app://app"} {
+	for _, origin := range []string{"http://app.denlight.example", "https://app.denlight.example", "denlight-app://app"} {
 		res := send("GET", "/api/v1/home", origin, "")
 		if res.StatusCode != http.StatusOK || res.Header.Get("Access-Control-Allow-Origin") != "*" {
 			t.Errorf("%s: guest got %d %v", origin, res.StatusCode, res.Header)
 		}
 	}
 	// A look-alike isn't one of them.
-	for _, origin := range []string{"https://app.lusoria.example.com", "http://app.lusoria.example:8080", "lusoria-app://app.evil"} {
+	for _, origin := range []string{"https://app.denlight.example.com", "http://app.denlight.example:8080", "denlight-app://app.evil"} {
 		if res := send("GET", "/api/v1/home", origin, ""); res.StatusCode != http.StatusUnauthorized {
 			t.Errorf("%s: guest got %d", origin, res.StatusCode)
 		}

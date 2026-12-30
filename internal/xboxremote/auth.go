@@ -1,12 +1,12 @@
 // Package xboxremote plays an Xbox Series X|S or Xbox One at home through
-// Lusoria, with the console's remote play: Microsoft's servers start the
+// Denlight, with the console's remote play: Microsoft's servers start the
 // session and swap the addresses, then the console streams its picture and
 // sound straight to this server over WebRTC on the home network, and this
 // package turns them into the RTP packets the game stream sends on to
 // players (see gamestream.Remote). The controller goes back the same way.
 //
 // Signing in is Microsoft's own device sign-in: the admin opens
-// microsoft.com/link and types the code Lusoria shows. Lusoria keeps the
+// microsoft.com/link and types the code Denlight shows. Denlight keeps the
 // sign-in's refresh token, the only thing that lets it start remote play
 // again later, on the server; never the password.
 //
@@ -141,7 +141,7 @@ func (c *Client) WaitSignIn(ctx context.Context, d *DeviceCode) (string, error) 
 		case err != nil:
 			return "", err
 		default:
-			return "", errors.New("Microsoft's sign-in didn't give Lusoria a way to stay signed in")
+			return "", errors.New("Microsoft's sign-in didn't give Denlight a way to stay signed in")
 		}
 	}
 }

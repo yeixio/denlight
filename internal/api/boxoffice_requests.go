@@ -7,20 +7,20 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/arr"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/arr"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Requests with Box Office: when the app a title goes to is a Box Office
 // that takes requests ("requests" in its boxOfficeFeatures), asking for a
 // title, from Discover or from search, files it on Box Office's Requests
-// page under the person's Lusoria account, the one they'd sign in to Box
+// page under the person's Denlight account, the one they'd sign in to Box
 // Office's request site with. Box Office's rules decide it there: who's
-// approved automatically, and weekly limits. People Lusoria lets add titles
+// approved automatically, and weekly limits. People Denlight lets add titles
 // without an admin (its admins, or everyone, by the request setting) have
 // theirs added straight away.
 //
-// Lusoria keeps its own copy of each request, with Box Office's id, so My
+// Denlight keeps its own copy of each request, with Box Office's id, so My
 // requests, where titles stand on Discover, and who's told when a title
 // arrives work as before. It reads where they stand whenever it reads Box
 // Office's notifications, tells the person when one's approved or
@@ -48,7 +48,7 @@ func (s *Server) accountName(ctx context.Context, u store.User) (string, error) 
 	return a.Username, err
 }
 
-// requestState is a Box Office request's state, as Lusoria keeps it.
+// requestState is a Box Office request's state, as Denlight keeps it.
 func requestState(r arr.BoxOfficeRequest) string {
 	switch r.Status {
 	case "approved":
@@ -70,7 +70,7 @@ func boxOfficeRule(err error) (string, bool) {
 }
 
 // fileWithBoxOffice files a request for a title on Box Office's Requests
-// page, and keeps Lusoria's copy. A failure is answered on w.
+// page, and keeps Denlight's copy. A failure is answered on w.
 func (s *Server) fileWithBoxOffice(w http.ResponseWriter, r *http.Request, auto bool, desk *arr.Client, kind string, t arr.Title, profileID int) (store.Request, bool) {
 	ctx, u := r.Context(), currentUser(r)
 	app, _ := appFor(kind)

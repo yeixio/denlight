@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // openapi.yaml documents exactly the routes the server has.

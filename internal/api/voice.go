@@ -6,10 +6,10 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
-// Voice: "Hey Siri, play Abbey Road on Lusoria", or the same said to Google
+// Voice: "Hey Siri, play Abbey Road on Denlight", or the same said to Google
 // Assistant or in Android Auto. The phone apps hear what was asked for and
 // ask GET /search/play for the one thing to play; see docs/voice.md.
 

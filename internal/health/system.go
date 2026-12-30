@@ -7,13 +7,13 @@ type reading struct {
 	// all, in any unit; hostOK says they were read.
 	hostBusy, hostTotal float64
 	hostOK              bool
-	// procCPU is the CPU time, in seconds, Lusoria has used: with the
+	// procCPU is the CPU time, in seconds, Denlight has used: with the
 	// FFmpeg processes it runs when scope is ScopeGroup.
 	procCPU float64
 	procOK  bool
 	// memTotal and memAvailable are the machine's memory; 0 when unknown.
 	memTotal, memAvailable uint64
-	// procMem is the memory Lusoria uses (with FFmpeg for ScopeGroup).
+	// procMem is the memory Denlight uses (with FFmpeg for ScopeGroup).
 	procMem uint64
 	// memLimit and cpuLimit are a container's limits; 0 for none.
 	memLimit uint64
@@ -23,7 +23,7 @@ type reading struct {
 }
 
 const (
-	// ScopeGroup means Lusoria's numbers include the FFmpeg processes it runs.
+	// ScopeGroup means Denlight's numbers include the FFmpeg processes it runs.
 	ScopeGroup = "group"
 	// ScopeProcess means they're for the server process alone.
 	ScopeProcess = "process"

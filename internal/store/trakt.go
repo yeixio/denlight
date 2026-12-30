@@ -10,7 +10,7 @@ import (
 
 // Each person can connect their own Trakt account (see internal/trakt and
 // api/trakt.go). trakt_accounts holds the sign-in; trakt_state what
-// Lusoria last knew was on the Trakt account, per title, so a sync can
+// Denlight last knew was on the Trakt account, per title, so a sync can
 // tell a change made here from one made on Trakt.
 
 // TraktSignedOut is a TraktAccount's Error when the sign-in no longer

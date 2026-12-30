@@ -1,4 +1,4 @@
-// Takes the user guide's screenshots (docs/guide/images) from a real Lusoria
+// Takes the user guide's screenshots (docs/guide/images) from a real Denlight
 // server running on the demo library. Run it after a change to the web
 // player that the guide shows:
 //
@@ -93,7 +93,7 @@ try {
 
   // What the screenshots show: something half-watched, a few watched, a
   // watch list, a second person and a kids profile.
-  const lm = await find('The Long Lusoria')
+  const lm = await find('The Long Denlight')
   const crumb = await find('Crumb Street')
   const [s1] = await children(crumb.id)
   const eps = await children(s1.id)
@@ -568,7 +568,7 @@ try {
     }
 
     // Picks at a movie's end credits: Last Reel's collection moves on to The
-    // Long Lusoria, then films by the same director not yet watched
+    // Long Denlight, then films by the same director not yet watched
     // (docs/guide/watching/end-of-movie-picks.md).
     if (wanted('end-picks')) {
       const film = await api(token, 'GET', `/items/${(await find('Last Reel')).id}`)
@@ -648,8 +648,8 @@ try {
     writeFileSync(
       path.join(logs, `${started}.log`),
       [
-        JSON.stringify({ run: started, version: 'v0.2.3', host: 'lusoria-7d9c5b6f4-x2k8q' }),
-        line(0, 'info', 'lusoria started', { version: 'v0.2.3', addr: ':7171' }),
+        JSON.stringify({ run: started, version: 'v0.2.3', host: 'denlight-7d9c5b6f4-x2k8q' }),
+        line(0, 'info', 'denlight started', { version: 'v0.2.3', addr: ':7171' }),
         line(42, 'info', 'scan started', { library: 'Movies', reason: 'schedule' }),
         line(44, 'warn', 'slow read', { path: '/media/movies/Harbor Lights (1951)/Harbor Lights.mkv', took: '12.4s' }),
         line(45, 'error', 'probe failed', { path: '/media/movies/Night Ferry (1948)/Night Ferry.mkv', err: 'ffprobe: signal: killed' }),
@@ -658,7 +658,7 @@ try {
     )
     writeFileSync(
       path.join(logs, `${started}.crash`),
-      'fatal error: runtime: out of memory\n\nruntime stack:\nruntime.throw({0x1a2b3c4, 0x16})\n\t/usr/local/go/src/runtime/panic.go:1101 +0x48\nruntime.sysMap(0xc0a0000000, 0x4000000, 0x2f8c1d0)\n\t/usr/local/go/src/runtime/mem_linux.go:167 +0x84\n\ngoroutine 2187 [running]:\ngithub.com/yeixio/lusoria/internal/scan.(*Scanner).probe(...)\n\t/src/internal/scan/probe.go:88 +0x1f4\n',
+      'fatal error: runtime: out of memory\n\nruntime stack:\nruntime.throw({0x1a2b3c4, 0x16})\n\t/usr/local/go/src/runtime/panic.go:1101 +0x48\nruntime.sysMap(0xc0a0000000, 0x4000000, 0x2f8c1d0)\n\t/usr/local/go/src/runtime/mem_linux.go:167 +0x84\n\ngoroutine 2187 [running]:\ngithub.com/yeixio/denlight/internal/scan.(*Scanner).probe(...)\n\t/src/internal/scan/probe.go:88 +0x1f4\n',
     )
     const page = await open(desktop, token)
     await settings(page, 'health')
@@ -676,7 +676,7 @@ try {
     await settings(page, 'health')
     page.once('dialog', (d) => d.accept())
     await page.getByRole('button', { name: 'Restart server' }).click()
-    await page.getByText('Lusoria restarted and is back.').waitFor({ timeout: 60_000 })
+    await page.getByText('Denlight restarted and is back.').waitFor({ timeout: 60_000 })
     await shot(page, 'server-restart', { target: page.locator('#server-health > section > div:nth-child(1) > div:first-child') })
     await page.context().close()
   }
@@ -686,9 +686,9 @@ try {
     // A webhook that takes alerts here, standing in for Home Assistant.
     const received = http.createServer((req, res) => req.resume().on('end', () => res.end()))
     await new Promise((resolve) => received.listen(0, '127.0.0.1', resolve))
-    const hook = `http://127.0.0.1:${received.address().port}/api/webhook/lusoria-alerts`
+    const hook = `http://127.0.0.1:${received.address().port}/api/webhook/denlight-alerts`
     await api(token, 'PUT', '/admin/alerts', {
-      email: { on: true, host: 'smtp.example.com', port: 587, security: 'starttls', username: 'lusoria@example.com', from: 'lusoria@example.com', to: 'me@example.com' },
+      email: { on: true, host: 'smtp.example.com', port: 587, security: 'starttls', username: 'denlight@example.com', from: 'denlight@example.com', to: 'me@example.com' },
       webhooks: [{ kind: 'homeassistant', name: 'Home Assistant', url: hook }],
       rules: { disk: { on: true, percent: 90 }, folder: { on: true }, errors: { on: true, count: 10, minutes: 15 }, transcodes: { on: true, count: 3, minutes: 15 }, restart: { on: true } },
     })

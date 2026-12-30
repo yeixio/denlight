@@ -1,5 +1,5 @@
 {
-  "$comment": "Which Lusoria app has which feature. The guide's Features on each app page is made from this file (site/scripts/features.mjs), and the site build fails if it's incomplete. For each app: true when it has the feature, \"repo#123\" for the issue that adds it, or {\"na\": \"why\"} when it doesn't need it. since is the server version that brought the feature.",
+  "$comment": "Which Denlight app has which feature. The guide's Features on each app page is made from this file (site/scripts/features.mjs), and the site build fails if it's incomplete. For each app: true when it has the feature, \"repo#123\" for the issue that adds it, or {\"na\": \"why\"} when it doesn't need it. since is the server version that brought the feature.",
   "tables": [
     {
       "id": "watch",
@@ -77,13 +77,13 @@
               "since": "v0.2.18",
               "apps": {
                 "web": true,
-                "ios": "lusoria-apps#300",
-                "android": "lusoria-apps#300",
-                "appletv": "lusoria-apps#300",
-                "androidtv": "lusoria-apps#300",
-                "tvweb": "lusoria-apps#300",
-                "windows": "lusoria-apps#300",
-                "xbox": "lusoria-apps#300"
+                "ios": "denlight-apps#300",
+                "android": "denlight-apps#300",
+                "appletv": "denlight-apps#300",
+                "androidtv": "denlight-apps#300",
+                "tvweb": "denlight-apps#300",
+                "windows": "denlight-apps#300",
+                "xbox": "denlight-apps#300"
               }
             },
             {
@@ -149,13 +149,13 @@
               "doc": "/docs/watching/collections/",
               "apps": {
                 "web": true,
-                "ios": "lusoria-apps#171",
-                "android": "lusoria-apps#171",
-                "appletv": "lusoria-apps#171",
-                "androidtv": "lusoria-apps#171",
-                "tvweb": "lusoria-apps#171",
-                "windows": "lusoria-apps#171",
-                "xbox": "lusoria-apps#171"
+                "ios": "denlight-apps#171",
+                "android": "denlight-apps#171",
+                "appletv": "denlight-apps#171",
+                "androidtv": "denlight-apps#171",
+                "tvweb": "denlight-apps#171",
+                "windows": "denlight-apps#171",
+                "xbox": "denlight-apps#171"
               }
             },
             {
@@ -236,13 +236,13 @@
               "since": "v0.2.0",
               "apps": {
                 "web": true,
-                "ios": "lusoria-apps#172",
-                "android": "lusoria-apps#172",
-                "appletv": "lusoria-apps#172",
-                "androidtv": "lusoria-apps#172",
-                "tvweb": "lusoria-apps#172",
-                "windows": "lusoria-apps#172",
-                "xbox": "lusoria-apps#172"
+                "ios": "denlight-apps#172",
+                "android": "denlight-apps#172",
+                "appletv": "denlight-apps#172",
+                "androidtv": "denlight-apps#172",
+                "tvweb": "denlight-apps#172",
+                "windows": "denlight-apps#172",
+                "xbox": "denlight-apps#172"
               }
             },
             {
@@ -488,13 +488,13 @@
               "doc": "/docs/watching/discover/",
               "apps": {
                 "web": true,
-                "ios": "lusoria-apps#13",
-                "android": "lusoria-apps#13",
-                "appletv": "lusoria-apps#13",
-                "androidtv": "lusoria-apps#13",
-                "tvweb": "lusoria-apps#13",
-                "windows": "lusoria-apps#13",
-                "xbox": "lusoria-apps#13"
+                "ios": "denlight-apps#13",
+                "android": "denlight-apps#13",
+                "appletv": "denlight-apps#13",
+                "androidtv": "denlight-apps#13",
+                "tvweb": "denlight-apps#13",
+                "windows": "denlight-apps#13",
+                "xbox": "denlight-apps#13"
               }
             },
             {
@@ -686,13 +686,13 @@
               "since": "v0.2.18",
               "apps": {
                 "web": true,
-                "ios": "lusoria-apps#300",
-                "android": "lusoria-apps#300",
-                "appletv": "lusoria-apps#300",
-                "androidtv": "lusoria-apps#300",
-                "tvweb": "lusoria-apps#300",
-                "windows": "lusoria-apps#300",
-                "xbox": "lusoria-apps#300"
+                "ios": "denlight-apps#300",
+                "android": "denlight-apps#300",
+                "appletv": "denlight-apps#300",
+                "androidtv": "denlight-apps#300",
+                "tvweb": "denlight-apps#300",
+                "windows": "denlight-apps#300",
+                "xbox": "denlight-apps#300"
               }
             },
             {
@@ -730,13 +730,13 @@
               "doc": "/docs/apps/phone-and-tv/#chapters",
               "since": "v0.2.4",
               "apps": {
-                "web": "lusoria#347",
-                "ios": "lusoria-apps#184",
-                "android": "lusoria-apps#184",
+                "web": "denlight#347",
+                "ios": "denlight-apps#184",
+                "android": "denlight-apps#184",
                 "appletv": true,
                 "androidtv": true,
                 "tvweb": true,
-                "windows": "lusoria-apps#184",
+                "windows": "denlight-apps#184",
                 "xbox": true
               }
             },
@@ -849,21 +849,21 @@
               "name": "Playback speed for films and shows",
               "doc": "/docs/watching/playing/",
               "apps": {
-                "web": "lusoria#43",
-                "ios": "lusoria-apps#129",
-                "android": "lusoria-apps#129",
-                "appletv": "lusoria-apps#129",
-                "androidtv": "lusoria-apps#129",
-                "tvweb": "lusoria-apps#129",
-                "windows": "lusoria-apps#129",
-                "xbox": "lusoria-apps#129"
+                "web": "denlight#43",
+                "ios": "denlight-apps#129",
+                "android": "denlight-apps#129",
+                "appletv": "denlight-apps#129",
+                "androidtv": "denlight-apps#129",
+                "tvweb": "denlight-apps#129",
+                "windows": "denlight-apps#129",
+                "xbox": "denlight-apps#129"
               }
             },
             {
               "name": "Picture in picture",
               "doc": "/docs/apps/phone-and-tv/",
               "apps": {
-                "web": "lusoria#238",
+                "web": "denlight#238",
                 "ios": true,
                 "android": true,
                 "appletv": {
@@ -883,7 +883,7 @@
               "name": "Cast to a TV (Chromecast and AirPlay)",
               "doc": "/docs/apps/casting/",
               "apps": {
-                "web": "lusoria#15",
+                "web": "denlight#15",
                 "ios": true,
                 "android": true,
                 "appletv": {
@@ -1170,12 +1170,12 @@
               "since": "v0.2.15",
               "apps": {
                 "web": true,
-                "ios": "lusoria-apps#290",
-                "android": "lusoria-apps#290",
+                "ios": "denlight-apps#290",
+                "android": "denlight-apps#290",
                 "appletv": {"na": "A TV is the player music is handed to."},
                 "androidtv": {"na": "A TV is the player music is handed to."},
                 "tvweb": {"na": "A TV is the player music is handed to."},
-                "windows": "lusoria-apps#290",
+                "windows": "denlight-apps#290",
                 "xbox": {"na": "A TV is the player music is handed to."}
               }
             },
@@ -1293,9 +1293,9 @@
                 },
                 "ios": true,
                 "android": true,
-                "appletv": "lusoria#169",
-                "androidtv": "lusoria#169",
-                "tvweb": "lusoria#169",
+                "appletv": "denlight#169",
+                "androidtv": "denlight#169",
+                "tvweb": "denlight#169",
                 "windows": {"na": "Windows and Xbox don't let apps answer by voice."},
                 "xbox": {"na": "Windows and Xbox don't let apps answer by voice."}
               }
@@ -1408,13 +1408,13 @@
               "since": "v0.2.7",
               "apps": {
                 "web": true,
-                "ios": {"na": "Admins move the database in the web app or with the lusoria command."},
-                "android": {"na": "Admins move the database in the web app or with the lusoria command."},
-                "appletv": {"na": "Admins move the database in the web app or with the lusoria command."},
-                "androidtv": {"na": "Admins move the database in the web app or with the lusoria command."},
-                "tvweb": {"na": "Admins move the database in the web app or with the lusoria command."},
-                "windows": {"na": "Admins move the database in the web app or with the lusoria command."},
-                "xbox": {"na": "Admins move the database in the web app or with the lusoria command."}
+                "ios": {"na": "Admins move the database in the web app or with the denlight command."},
+                "android": {"na": "Admins move the database in the web app or with the denlight command."},
+                "appletv": {"na": "Admins move the database in the web app or with the denlight command."},
+                "androidtv": {"na": "Admins move the database in the web app or with the denlight command."},
+                "tvweb": {"na": "Admins move the database in the web app or with the denlight command."},
+                "windows": {"na": "Admins move the database in the web app or with the denlight command."},
+                "xbox": {"na": "Admins move the database in the web app or with the denlight command."}
               }
             },
             {
@@ -1468,13 +1468,13 @@
               "since": "v0.2.18",
               "apps": {
                 "web": true,
-                "ios": "lusoria-apps#300",
-                "android": "lusoria-apps#300",
-                "appletv": "lusoria-apps#300",
-                "androidtv": "lusoria-apps#300",
-                "tvweb": "lusoria-apps#300",
-                "windows": "lusoria-apps#300",
-                "xbox": "lusoria-apps#300"
+                "ios": "denlight-apps#300",
+                "android": "denlight-apps#300",
+                "appletv": "denlight-apps#300",
+                "androidtv": "denlight-apps#300",
+                "tvweb": "denlight-apps#300",
+                "windows": "denlight-apps#300",
+                "xbox": "denlight-apps#300"
               }
             },
             {
@@ -1484,10 +1484,10 @@
               "apps": {
                 "web": true,
                 "ios": true,
-                "android": "lusoria-apps#286",
+                "android": "denlight-apps#286",
                 "appletv": true,
-                "androidtv": "lusoria-apps#286",
-                "tvweb": {"na": "It's up to the TV's built-in browser, which Lusoria can't change."},
+                "androidtv": "denlight-apps#286",
+                "tvweb": {"na": "It's up to the TV's built-in browser, which Denlight can't change."},
                 "windows": true,
                 "xbox": true
               }
@@ -1573,11 +1573,11 @@
               "name": "Radio stations",
               "doc": "/docs/watching/music/#radio-stations",
               "apps": {
-                "carplay": "lusoria-apps#173",
-                "androidauto": "lusoria-apps#173",
-                "automotive": "lusoria-apps#173",
-                "applewatch": "lusoria-apps#173",
-                "wearos": "lusoria-apps#173"
+                "carplay": "denlight-apps#173",
+                "androidauto": "denlight-apps#173",
+                "automotive": "denlight-apps#173",
+                "applewatch": "denlight-apps#173",
+                "wearos": "denlight-apps#173"
               }
             },
             {

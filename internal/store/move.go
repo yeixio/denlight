@@ -16,7 +16,7 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 )
 
-// Moving the database: copying everything in Lusoria's database to another
+// Moving the database: copying everything in Denlight's database to another
 // one (SQLite to PostgreSQL, PostgreSQL to another PostgreSQL server, or
 // back to a SQLite file), checking the copy has every row, and switching
 // over to it. The old database keeps all its data; it only gets a note
@@ -82,10 +82,10 @@ type MoveReport struct {
 // MoveProgress hears how far a move is: rows copied out of all of them.
 type MoveProgress func(table string, done, total int64)
 
-// ErrNotEmpty: the database to move to already has Lusoria's data in it.
-var ErrNotEmpty = errors.New("that database already has Lusoria's data in it; move to an empty database")
+// ErrNotEmpty: the database to move to already has Denlight's data in it.
+var ErrNotEmpty = errors.New("that database already has Denlight's data in it; move to an empty database")
 
-// table is one of Lusoria's tables, as the copy needs to know it.
+// table is one of Denlight's tables, as the copy needs to know it.
 type table struct {
 	name    string
 	columns []column
@@ -104,8 +104,8 @@ type column struct {
 	identity bool // PostgreSQL makes its values; the sequence is moved on after the copy
 }
 
-// CheckMoveTarget says whether dsn is somewhere Lusoria can move this
-// database to: it answers, isn't this database, and has none of Lusoria's
+// CheckMoveTarget says whether dsn is somewhere Denlight can move this
+// database to: it answers, isn't this database, and has none of Denlight's
 // data yet. A SQLite file that doesn't exist yet is fine; it's made.
 func (s *Store) CheckMoveTarget(ctx context.Context, dsn string) error {
 	to, made, err := openTarget(ctx, dsn)
@@ -119,7 +119,7 @@ func (s *Store) CheckMoveTarget(ctx context.Context, dsn string) error {
 
 // MoveTo copies this database to the one at dsn, which must be empty, and
 // checks every table has the same number of rows in both. The tables are
-// made by Lusoria's own schema and migrations, in one transaction with the
+// made by Denlight's own schema and migrations, in one transaction with the
 // copy, so a move that fails leaves nothing behind. This database isn't
 // changed. Nothing else should write to it meanwhile: what's written
 // during the copy isn't in it (the server moves at start, before anything
@@ -232,7 +232,7 @@ func openTarget(ctx context.Context, dsn string) (*Store, bool, error) {
 		return nil, false, errors.New("give a PostgreSQL URL (postgres://…) or the path of a SQLite file")
 	}
 	if !filepath.IsAbs(dsn) {
-		return nil, false, errors.New("give the SQLite file's full path, such as /data/lusoria.db")
+		return nil, false, errors.New("give the SQLite file's full path, such as /data/denlight.db")
 	}
 	made := false
 	if info, err := os.Stat(dsn); errors.Is(err, os.ErrNotExist) {
@@ -243,7 +243,7 @@ func openTarget(ctx context.Context, dsn string) (*Store, bool, error) {
 	} else if err != nil {
 		return nil, false, err
 	} else if info.IsDir() {
-		return nil, false, fmt.Errorf("%s is a folder; give a file in it, such as %s", dsn, filepath.Join(dsn, "lusoria.db"))
+		return nil, false, fmt.Errorf("%s is a folder; give a file in it, such as %s", dsn, filepath.Join(dsn, "denlight.db"))
 	}
 	conn, err := sql.Open("sqlite", "file:"+dsn+"?_pragma=foreign_keys(1)&_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)&_pragma=synchronous(NORMAL)")
 	if err != nil {
@@ -283,7 +283,7 @@ func explainConnect(err error) error {
 		case "28P01", "28000":
 			return fmt.Errorf("PostgreSQL says the user name or password is wrong: %w", err)
 		case "3D000":
-			return fmt.Errorf("that database doesn't exist on the PostgreSQL server yet; make an empty one first (CREATE DATABASE lusoria): %w", err)
+			return fmt.Errorf("that database doesn't exist on the PostgreSQL server yet; make an empty one first (CREATE DATABASE denlight): %w", err)
 		}
 	}
 	return fmt.Errorf("can't reach that PostgreSQL server: %w", err)
@@ -293,12 +293,12 @@ func explainConnect(err error) error {
 // in an order that copies the rows others refer to first.
 func (s *Store) prepareMove(ctx context.Context, to *Store) ([]table, error) {
 	if s.schemaVersion(ctx) != SchemaTarget() {
-		return nil, fmt.Errorf("this database is at schema version %d, but this Lusoria makes version %d; move it with the Lusoria that last used it", s.schemaVersion(ctx), SchemaTarget())
+		return nil, fmt.Errorf("this database is at schema version %d, but this Denlight makes version %d; move it with the Denlight that last used it", s.schemaVersion(ctx), SchemaTarget())
 	}
 	if same, err := sameDatabase(ctx, s, to); err != nil {
 		return nil, err
 	} else if same {
-		return nil, errors.New("that's the database Lusoria is using now")
+		return nil, errors.New("that's the database Denlight is using now")
 	}
 	from, err := s.db.tables(ctx)
 	if err != nil {
@@ -312,10 +312,10 @@ func (s *Store) prepareMove(ctx context.Context, to *Store) ([]table, error) {
 	}
 	defer t.Rollback()
 	if v := versionIn(ctx, t); v != 0 && v != SchemaTarget() {
-		return nil, fmt.Errorf("that database has Lusoria's tables at schema version %d, not %d; move to an empty database", v, SchemaTarget())
+		return nil, fmt.Errorf("that database has Denlight's tables at schema version %d, not %d; move to an empty database", v, SchemaTarget())
 	}
 	if err := migrateIn(ctx, t, to.db.dialect); err != nil {
-		return nil, fmt.Errorf("make Lusoria's tables there: %w", err)
+		return nil, fmt.Errorf("make Denlight's tables there: %w", err)
 	}
 	dest, err := to.db.tablesIn(ctx, t)
 	if err != nil {
@@ -343,7 +343,7 @@ func (s *Store) prepareMove(ctx context.Context, to *Store) ([]table, error) {
 		if len(f.columns) != len(d.columns) {
 			return nil, fmt.Errorf("the table %s has columns that are only in this database", f.name)
 		}
-		// Rows already there (a database another Lusoria used) would be
+		// Rows already there (a database another Denlight used) would be
 		// mixed with these.
 		var n int64
 		if err := t.QueryRowContext(ctx, "SELECT COUNT(*) FROM "+quote(d.name)).Scan(&n); err != nil {
@@ -392,7 +392,7 @@ func sameDatabase(ctx context.Context, a, b *Store) (bool, error) {
 }
 
 // versionIn is the schema version of the database t is in, 0 when it has
-// none of Lusoria's tables.
+// none of Denlight's tables.
 func versionIn(ctx context.Context, t *tx) int {
 	// A failed query spoils a PostgreSQL transaction, so look first.
 	var n int
@@ -456,7 +456,7 @@ func order(tables []table) ([]table, error) {
 	return out, nil
 }
 
-// tables lists Lusoria's tables (not schema_version, which the schema
+// tables lists Denlight's tables (not schema_version, which the schema
 // makes, nor SQLite's search index, which fills itself).
 func (d *db) tables(ctx context.Context) ([]table, error) {
 	t, err := d.BeginTx(ctx)
@@ -706,7 +706,7 @@ func convert(v any, c column, to dialect) any {
 			return string(x)
 		}
 	case bool:
-		return b2i(x) // booleans are 0/1 integers in Lusoria's tables
+		return b2i(x) // booleans are 0/1 integers in Denlight's tables
 	case time.Time:
 		if to == sqlite {
 			return x.UTC().Format(time.RFC3339Nano)
@@ -787,7 +787,7 @@ func MovedTo(ctx context.Context, dsn string, o Options) (string, error) {
 	return to, err
 }
 
-// Follow is the database Lusoria uses when it's set up with dsn: dsn, or
+// Follow is the database Denlight uses when it's set up with dsn: dsn, or
 // where it was moved to (and where that was moved to, and so on).
 func Follow(ctx context.Context, dsn string, o Options) (string, error) {
 	seen := map[string]bool{}
@@ -828,7 +828,7 @@ func (s *Store) FinishMove(ctx context.Context, from, to string, report MoveRepo
 }
 
 // UndoMove takes the note about a move away from the database at dsn, so
-// Lusoria uses it again, as it was before the move.
+// Denlight uses it again, as it was before the move.
 func UndoMove(ctx context.Context, dsn string) error {
 	s, made, err := openTarget(ctx, dsn)
 	if err != nil {

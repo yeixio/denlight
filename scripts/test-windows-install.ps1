@@ -1,21 +1,21 @@
 # Installs a Windows installer from scripts/package-windows.sh on this PC,
-# checks that Lusoria runs from the tray app, and uninstalls it again. CI
+# checks that Denlight runs from the tray app, and uninstalls it again. CI
 # runs it on a fresh Windows runner; don't run it on a PC you use.
-# Usage: scripts/test-windows-install.ps1 -Installer dist\Lusoria-Setup-x64.exe [-Shots dir]
+# Usage: scripts/test-windows-install.ps1 -Installer dist\Denlight-Setup-x64.exe [-Shots dir]
 param(
   [Parameter(Mandatory)] [string] $Installer,
   [string] $Shots = ""
 )
 $ErrorActionPreference = "Stop"
-$dir = Join-Path $env:ProgramFiles "Lusoria"
-$data = Join-Path $env:LOCALAPPDATA "Lusoria"
+$dir = Join-Path $env:ProgramFiles "Denlight"
+$data = Join-Path $env:LOCALAPPDATA "Denlight"
 $base = "http://localhost:7171/api/v1"
 
 function Check($ok, $what) {
   if (-not $ok) {
     # The server's log and what's running say why.
-    Get-Process lusoria, lusoria-tray -ErrorAction SilentlyContinue | Format-Table -AutoSize | Out-String | Write-Host
-    $log = Join-Path $data "Logs\lusoria.log"
+    Get-Process denlight, denlight-tray -ErrorAction SilentlyContinue | Format-Table -AutoSize | Out-String | Write-Host
+    $log = Join-Path $data "Logs\denlight.log"
     if (Test-Path $log) { Write-Host "--- $log"; Get-Content $log -Tail 80 | Write-Host }
     throw "FAILED: $what"
   }
@@ -50,7 +50,7 @@ function Shot($name, $x = 0, $y = 0, $w = 0, $h = 0) {
 # Install the way the tray app updates: silently.
 $p = Start-Process -FilePath $Installer -ArgumentList "/S" -Wait -PassThru
 Check ($p.ExitCode -eq 0) "installer exits 0 (got $($p.ExitCode))"
-foreach ($f in "lusoria.exe", "lusoria-tray.exe", "uninstall.exe", "LICENSE.txt", "ffmpeg\ffmpeg.exe", "ffmpeg\ffprobe.exe", "ffmpeg\LICENSE.txt") {
+foreach ($f in "denlight.exe", "denlight-tray.exe", "uninstall.exe", "LICENSE.txt", "ffmpeg\ffmpeg.exe", "ffmpeg\ffprobe.exe", "ffmpeg\LICENSE.txt") {
   Check (Test-Path (Join-Path $dir $f)) "installed $f"
 }
 # Read all of its output: stopping after the first line would end ffmpeg early.
@@ -59,7 +59,7 @@ Check ($LASTEXITCODE -eq 0) "bundled ffmpeg runs: $($out | Select-Object -First 
 
 # Games: when the installer has them, every emulator must load in the runner
 # on real Windows (an x64 build, so Windows on Arm runs it emulated).
-$runner = Join-Path $dir "games\lusoria-game-runner.exe"
+$runner = Join-Path $dir "games\denlight-game-runner.exe"
 if (Test-Path $runner) {
   $cores = Get-ChildItem (Join-Path $dir "games\cores") -Filter *.so
   foreach ($c in $cores) {
@@ -70,31 +70,31 @@ if (Test-Path $runner) {
 } else {
   Write-Host "::warning::this installer has no games (no Windows emulators published yet)"
 }
-Check (Test-Path "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Lusoria.lnk") "Start menu shortcut"
-$rule = Get-NetFirewallRule -DisplayName "Lusoria" -ErrorAction SilentlyContinue
+Check (Test-Path "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Denlight.lnk") "Start menu shortcut"
+$rule = Get-NetFirewallRule -DisplayName "Denlight" -ErrorAction SilentlyContinue
 Check ($null -ne $rule) "firewall rule"
-Check (($rule | Get-NetFirewallApplicationFilter).Program -eq (Join-Path $dir "lusoria.exe")) "firewall rule is for lusoria.exe"
-$uninst = Get-ItemProperty "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Lusoria"
-Check ($uninst.DisplayName -eq "Lusoria") "listed in Installed apps as $($uninst.DisplayName) $($uninst.DisplayVersion)"
+Check (($rule | Get-NetFirewallApplicationFilter).Program -eq (Join-Path $dir "denlight.exe")) "firewall rule is for denlight.exe"
+$uninst = Get-ItemProperty "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Denlight"
+Check ($uninst.DisplayName -eq "Denlight") "listed in Installed apps as $($uninst.DisplayName) $($uninst.DisplayVersion)"
 
 # The first start: the tray app starts the server, shows its welcome and
 # turns on starting at sign-in.
-Start-Process -FilePath (Join-Path $dir "lusoria-tray.exe")
+Start-Process -FilePath (Join-Path $dir "denlight-tray.exe")
 $health = $null
 foreach ($i in 1..60) {
   try { $health = Invoke-RestMethod "$base/health" -TimeoutSec 2; break } catch { $err = $_; Start-Sleep 1 }
 }
 Check ($health.status -eq "ok") "server answers ($($health.version)$err)"
-Check ((Get-Process lusoria -ErrorAction SilentlyContinue).Count -eq 1) "one server running"
-Check (Test-Path (Join-Path $data "lusoria.db")) "database in $data"
-Check (Test-Path (Join-Path $data "Logs\lusoria.log")) "log in $data\Logs"
-Check (Test-Path (Join-Path $data "lusoria.env")) "settings file"
-$run = (Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" -ErrorAction SilentlyContinue).Lusoria
-Check ($run -like "*lusoria-tray.exe*--background*") "starts at sign-in ($run)"
+Check ((Get-Process denlight -ErrorAction SilentlyContinue).Count -eq 1) "one server running"
+Check (Test-Path (Join-Path $data "denlight.db")) "database in $data"
+Check (Test-Path (Join-Path $data "Logs\denlight.log")) "log in $data\Logs"
+Check (Test-Path (Join-Path $data "denlight.env")) "settings file"
+$run = (Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" -ErrorAction SilentlyContinue).Denlight
+Check ($run -like "*denlight-tray.exe*--background*") "starts at sign-in ($run)"
 
 $welcome = [IntPtr]::Zero
 foreach ($i in 1..60) {
-  $welcome = [Win]::FindWindow("#32770", "Welcome to Lusoria")
+  $welcome = [Win]::FindWindow("#32770", "Welcome to Denlight")
   if ($welcome -ne [IntPtr]::Zero) { break }
   Start-Sleep 1
 }
@@ -106,10 +106,10 @@ Shot "welcome"
 
 # A second start opens the running one rather than starting another server.
 # Windows can list an exiting process for a moment, so allow it a few seconds.
-$second = Start-Process -FilePath (Join-Path $dir "lusoria-tray.exe") -ArgumentList "--background" -PassThru
+$second = Start-Process -FilePath (Join-Path $dir "denlight-tray.exe") -ArgumentList "--background" -PassThru
 $exited = $second.WaitForExit(15000)
 foreach ($i in 1..10) {
-  $trays = @(Get-Process lusoria-tray -ErrorAction SilentlyContinue)
+  $trays = @(Get-Process denlight-tray -ErrorAction SilentlyContinue)
   if ($trays.Count -eq 1) { break }
   Start-Sleep 1
 }
@@ -119,7 +119,7 @@ Check ($exited -and $trays.Count -eq 1) "a second start exits (exited: $exited, 
 # runner the notification area turns down icons (Shell_NotifyIcon fails
 # with E_FAIL even for a blank one), which the tray app logs; there the
 # icon is reported rather than checked, and the x64 run checks it.
-$log = Get-Content (Join-Path $data "Logs\lusoria.log") -Raw
+$log = Get-Content (Join-Path $data "Logs\denlight.log") -Raw
 if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64" -and $log -notmatch "tray: icon ready") {
   Write-Host "::warning::this runner's notification area takes no icons: not checking the tray menu"
   $noIcon = $true
@@ -146,21 +146,21 @@ $c = Invoke-RestMethod "$base/fs?path=C:\" -Headers $auth
 Check ($c.parent -eq "/" -and $c.paths[0] -like "C:\*") "C:\ lists $($c.paths[0]) and goes up to the drives"
 
 # Ending the tray app stops the server too: it sees its stdin close.
-Stop-Process -Name lusoria-tray -Force
+Stop-Process -Name denlight-tray -Force
 $stopped = $false
 foreach ($i in 1..20) {
-  if (-not (Get-Process lusoria -ErrorAction SilentlyContinue)) { $stopped = $true; break }
+  if (-not (Get-Process denlight -ErrorAction SilentlyContinue)) { $stopped = $true; break }
   Start-Sleep 1
 }
 Check $stopped "server stops with the tray app"
-Check ((Get-Content (Join-Path $data "Logs\lusoria.log") -Raw) -match "shutting down") "server shut down cleanly"
+Check ((Get-Content (Join-Path $data "Logs\denlight.log") -Raw) -match "shutting down") "server shut down cleanly"
 
 # Uninstall. _?= keeps the uninstaller from copying itself away, so -Wait waits.
 $p = Start-Process -FilePath (Join-Path $dir "uninstall.exe") -ArgumentList "/S", "_?=$dir" -Wait -PassThru
 Check ($p.ExitCode -eq 0) "uninstaller exits 0"
-Check (-not (Test-Path (Join-Path $dir "lusoria.exe"))) "program removed"
-Check ($null -eq (Get-NetFirewallRule -DisplayName "Lusoria" -ErrorAction SilentlyContinue)) "firewall rule removed"
-Check (-not (Test-Path "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Lusoria")) "uninstall entry removed"
-Check (-not (Test-Path "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Lusoria.lnk")) "shortcut removed"
-Check (Test-Path (Join-Path $data "lusoria.db")) "a quiet uninstall keeps the library"
+Check (-not (Test-Path (Join-Path $dir "denlight.exe"))) "program removed"
+Check ($null -eq (Get-NetFirewallRule -DisplayName "Denlight" -ErrorAction SilentlyContinue)) "firewall rule removed"
+Check (-not (Test-Path "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Denlight")) "uninstall entry removed"
+Check (-not (Test-Path "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Denlight.lnk")) "shortcut removed"
+Check (Test-Path (Join-Path $data "denlight.db")) "a quiet uninstall keeps the library"
 Write-Host "Windows install test passed"

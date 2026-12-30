@@ -10,12 +10,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/remote"
+	"github.com/yeixio/denlight/internal/remote"
 )
 
 // Post-quantum encryption check (Settings → Network → Encryption). It says
 // whether the HTTPS people reach this server through agrees on a
-// post-quantum key exchange. Lusoria's own remote access port does by
+// post-quantum key exchange. Denlight's own remote access port does by
 // itself (internal/remote/keyexchange.go); an address served by a reverse
 // proxy or ingress depends on that proxy, so the server connects to the
 // address the way an up-to-date browser would and looks at what it agreed
@@ -24,8 +24,8 @@ import (
 
 // encryptionCheck is one address that was checked.
 type encryptionCheck struct {
-	// Kind is remote (Lusoria's own remote access port), public (the
-	// address set with LUSORIA_PUBLIC_URL) or current (the HTTPS address
+	// Kind is remote (Denlight's own remote access port), public (the
+	// address set with DENLIGHT_PUBLIC_URL) or current (the HTTPS address
 	// this page was opened through).
 	Kind        string `json:"kind"`
 	URL         string `json:"url,omitempty"`

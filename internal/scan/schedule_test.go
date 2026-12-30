@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/store/storetest"
+	"github.com/yeixio/denlight/internal/store/storetest"
 )
 
 func TestScheduleInterval(t *testing.T) {

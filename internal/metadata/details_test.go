@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/rating"
-	"github.com/yeixio/lusoria/internal/store"
-	"github.com/yeixio/lusoria/internal/store/storetest"
+	"github.com/yeixio/denlight/internal/rating"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/store/storetest"
 )
 
 func person(id int, name, character string, order int) map[string]any {

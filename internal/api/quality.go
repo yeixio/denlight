@@ -7,8 +7,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yeixio/lusoria/internal/store"
-	"github.com/yeixio/lusoria/internal/stream"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/stream"
 )
 
 // Streaming quality (issue #144). With adaptive quality on, a transcode

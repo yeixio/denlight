@@ -14,10 +14,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
-// How often Lusoria goes back to sources and streams.
+// How often Denlight goes back to sources and streams.
 const (
 	refreshEvery = 12 * time.Hour // playlists and guides
 	checkEvery   = 6 * time.Hour  // each channel's stream

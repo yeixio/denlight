@@ -2,15 +2,15 @@ package plugin
 
 import "testing"
 
-// Plugins built with the SDK from before the rename export lusoria_*.
+// Plugins built with the SDK from before the rename export denlight_*.
 func TestABIPrefix(t *testing.T) {
 	for _, c := range []struct {
 		exports []string
 		want    string
 	}{
-		{[]string{"lusoria_malloc", "lusoria_handle"}, "lusoria_"},
-		{[]string{"lusoria_malloc", "lusoria_handle"}, "lusoria_"},
-		{nil, "lusoria_"},
+		{[]string{"denlight_malloc", "denlight_handle"}, "denlight_"},
+		{[]string{"denlight_malloc", "denlight_handle"}, "denlight_"},
+		{nil, "denlight_"},
 	} {
 		got := abiPrefix(func(name string) bool {
 			for _, e := range c.exports {

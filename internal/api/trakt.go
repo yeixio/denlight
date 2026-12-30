@@ -7,13 +7,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/store"
-	"github.com/yeixio/lusoria/internal/trakt"
-	"github.com/yeixio/lusoria/internal/traktsync"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/trakt"
+	"github.com/yeixio/denlight/internal/traktsync"
 )
 
 // Trakt: an admin registers a Trakt app once, under Settings → Add-ons →
-// Trakt (or with LUSORIA_TRAKT_CLIENT_ID and LUSORIA_TRAKT_CLIENT_SECRET),
+// Trakt (or with DENLIGHT_TRAKT_CLIENT_ID and DENLIGHT_TRAKT_CLIENT_SECRET),
 // and then each person connects their own Trakt account under Settings →
 // You → Trakt, with a code entered on trakt.tv. See internal/traktsync for
 // what is synced.

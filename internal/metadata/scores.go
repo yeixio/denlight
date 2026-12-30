@@ -5,7 +5,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // ScoreSource looks up a movie's or show's scores on IMDb, Rotten Tomatoes

@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/store"
-	"github.com/yeixio/lusoria/internal/together"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/together"
 )
 
 func TestWatchTogether(t *testing.T) {

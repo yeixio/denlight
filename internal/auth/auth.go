@@ -10,11 +10,11 @@ import (
 
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 const (
-	CookieName = "lusoria_session"
+	CookieName = "denlight_session"
 	// OldCookieName is the session cookie from before the rename, still
 	// accepted so nobody is signed out by the update.
 	OldCookieName = "matinee_session"

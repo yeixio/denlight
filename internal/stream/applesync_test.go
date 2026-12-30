@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // aacFrame is how many samples one AAC frame holds, and appleRate the

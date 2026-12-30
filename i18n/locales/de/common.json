@@ -266,7 +266,7 @@
       "description": "Warmes Papierweiß mit Koralle, für einen hellen Raum."
     },
     "matinee": {
-      "name": "Lusoria",
+      "name": "Denlight",
       "description": "Warmes Kinodunkel mit Korallenakzent. Der Hauslook."
     },
     "sci-fi": {
@@ -427,7 +427,7 @@
     "instrumental": "Instrumental",
     "lyricsFromLrclib": "Songtext von LRCLIB",
     "gapless": "Ohne Pausen abspielen",
-    "gaplessHeard": "Lusoria hat gehört, dass diese Songs ineinander übergehen, daher laufen sie ohne Pausen.",
+    "gaplessHeard": "Denlight hat gehört, dass diese Songs ineinander übergehen, daher laufen sie ohne Pausen.",
     "gaplessOn": "Läuft ohne Pausen",
     "gaplessOff": "Läuft mit Pausen zwischen den Songs"
   },
@@ -587,7 +587,7 @@
     "intro": "Schau das mit Freunden oder Familie auf anderen Geräten. Abspielen, Pausieren und Springen bleiben für alle im Takt.",
     "start": "Gemeinsam schauen starten",
     "share": "Schick diesen Code oder Link an alle, die mitschauen.",
-    "shareText": "Schau mit mir auf Lusoria, Code {{code}}",
+    "shareText": "Schau mit mir auf Denlight, Code {{code}}",
     "copyLink": "Link kopieren",
     "copied": "Kopiert",
     "watchingWith_one": "Gemeinsam schauen: {{count}} Person",
@@ -679,7 +679,7 @@
   "why": {
     "title": "Warum gepuffert wurde",
     "slowDisk": "Dein Server liest diese Datei gerade langsam (ein Stück dauerte {{seconds}} Sekunden), wie bei einem ausgelasteten Netzlaufwerk. Meist holt er von selbst auf.",
-    "slowConvert": "Dein Server kann dieses Video nicht schnell genug umwandeln, um flüssig zu spielen (er schafft {{speed}}× Tempo). Pausiere eine Minute, damit er Vorsprung bekommt, oder wähle eine niedrigere Qualität. Beim nächsten Mal startet Lusoria leichter.",
+    "slowConvert": "Dein Server kann dieses Video nicht schnell genug umwandeln, um flüssig zu spielen (er schafft {{speed}}× Tempo). Pausiere eine Minute, damit er Vorsprung bekommt, oder wähle eine niedrigere Qualität. Beim nächsten Mal startet Denlight leichter.",
     "slowConnection": "Deine Verbindung zum Server ist gerade zu langsam für dieses Video ({{have}} Mbit/s, es braucht {{need}} Mbit/s). Wähle eine niedrigere Qualität oder geh näher ans WLAN.",
     "unknown": "Server und Verbindung sahen gut aus, das Netz ist wohl kurz ausgefallen. Es sollte von selbst weitergehen.",
     "noSpace": "Deinem Server ist der Platz zum Umwandeln dieses Videos ausgegangen. Bitte die Person, die ihn betreibt, Speicherplatz freizugeben.",

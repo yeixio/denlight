@@ -1,4 +1,4 @@
-// Takes the README's screenshots (docs/images/readme) from a Lusoria server
+// Takes the README's screenshots (docs/images/readme) from a Denlight server
 // running on a library of public-domain and Creative Commons films,
 // cartoons, sheet music and books (public-catalog.mjs), with their artwork
 // from Wikimedia Commons:
@@ -8,11 +8,11 @@
 //
 // Needs Go, FFmpeg and Playwright's Chromium, like pnpm shots. The phone
 // and TV app screenshots also need the apps' web builds: in a checkout of
-// yeixio/lusoria-apps next to this one, run `pnpm build:web --clear` and
-// `pnpm build:tv-web --clear` in mobile/ first, or set LUSORIA_APPS to
+// yeixio/denlight-apps next to this one, run `pnpm build:web --clear` and
+// `pnpm build:tv-web --clear` in mobile/ first, or set DENLIGHT_APPS to
 // that mobile folder. Without them, those screenshots are skipped.
 
-process.env.LUSORIA_DEMO_LIBRARY = 'public'
+process.env.DENLIGHT_DEMO_LIBRARY = 'public'
 
 import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
@@ -94,7 +94,7 @@ try {
   }
 
   // The phone and TV apps, from their web builds, signed in to this server.
-  const apps = process.env.LUSORIA_APPS ?? path.resolve(import.meta.dirname, '../../../lusoria-apps/mobile')
+  const apps = process.env.DENLIGHT_APPS ?? path.resolve(import.meta.dirname, '../../../denlight-apps/mobile')
   const builds = [['dist-web', 8491], ['dist-tv', 8492]]
   if (!builds.every(([b]) => existsSync(path.join(apps, b, 'index.html')))) {
     console.log(`No app web builds in ${apps}; skipping the app screenshots.`)
@@ -105,7 +105,7 @@ try {
     const app = async (port, options) => {
       const ctx = await browser.newContext({ ...options, colorScheme: 'dark', locale: 'en-US', reducedMotion: 'reduce' })
       await ctx.addInitScript(([server, token, user]) => {
-        localStorage.setItem('lusoria.session', JSON.stringify({ current: server, servers: [{ url: server, name: 'Home theater', token, user }] }))
+        localStorage.setItem('denlight.session', JSON.stringify({ current: server, servers: [{ url: server, name: 'Home theater', token, user }] }))
       }, [origin, token, { id: me.id, username: me.username, isAdmin: true }])
       const page = await ctx.newPage()
       const go = async (p) => {

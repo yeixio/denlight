@@ -1,0 +1,17 @@
+{{- $p := .Values.plugins.persistence }}
+{{- if and $p.enabled (not $p.existingClaim) }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "denlight.fullname" . }}-plugins
+  labels:
+    {{- include "denlight.labels" . | nindent 4 }}
+spec:
+  accessModes: [ReadWriteOnce]
+  {{- with $p.storageClass }}
+  storageClassName: {{ . | quote }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ include "denlight.pvcSize" (dict "ctx" $ "name" (printf "%s-plugins" (include "denlight.fullname" .)) "size" $p.size) }}
+{{- end }}

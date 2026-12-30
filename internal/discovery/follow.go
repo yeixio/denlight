@@ -10,7 +10,7 @@ import (
 )
 
 // Follow announces a only while serving reports that this host serves
-// Lusoria, asking again every interval. The Helm chart runs an announcer
+// Denlight, asking again every interval. The Helm chart runs an announcer
 // like this on every node, so only the node the server is on answers the
 // apps. When Kubernetes moves the server to another node, the old node
 // stops announcing and the new one starts, and the apps aren't sent to an
@@ -48,7 +48,7 @@ func Follow(ctx context.Context, a Announcement, log *slog.Logger, serving func(
 	}
 }
 
-// HomeServing reports whether Lusoria answers its health check on port at
+// HomeServing reports whether Denlight answers its health check on port at
 // one of this host's home network addresses, which is where the apps
 // connect when they're told this host serves the home network.
 func HomeServing(port int) func(context.Context) bool {

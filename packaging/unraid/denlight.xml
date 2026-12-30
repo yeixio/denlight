@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!-- Unraid template for Denlight. Unraid users can add it with
+     https://raw.githubusercontent.com/yeixio/denlight/main/packaging/unraid/denlight.xml
+     and it's what Community Applications lists. -->
+<Container version="2">
+  <Name>Denlight</Name>
+  <Repository>ghcr.io/yeixio/denlight:latest</Repository>
+  <Registry>https://github.com/yeixio/denlight/pkgs/container/denlight</Registry>
+  <Network>host</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/yeixio/denlight/issues</Support>
+  <Project>https://denlight.yeix.io</Project>
+  <Overview>Denlight is a free and open source media server for your movies, TV shows and music. It finds posters, descriptions, cast and trailers for everything in your shares, then streams to any web browser and to the Denlight apps for iPhone, iPad, Android, Apple TV and Android TV. It transcodes with your GPU when there is one, gives everyone in the house their own profile with a kids mode, and keeps your place across devices.&#xD;
+&#xD;
+Open the WebUI to create the admin account, then add libraries from /media. Pass /dev/dri for an Intel or AMD GPU. The guide is at https://denlight.yeix.io/docs/getting-started/nas/</Overview>
+  <Category>MediaServer:Video MediaServer:Music</Category>
+  <WebUI>http://[IP]:[PORT:7171]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/yeixio/denlight/main/packaging/unraid/denlight.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/yeixio/denlight/main/packaging/unraid/denlight.png</Icon>
+  <!-- Root in the container, so Denlight can write to the appdata folder Unraid
+       creates and use /dev/dri without extra groups. -->
+  <ExtraParams>--user 0:0</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText>Denlight is free. Donations help pay for a shared posters-and-details key.</DonateText>
+  <DonateLink>https://yeix.io/denlight/donate</DonateLink>
+  <Requires/>
+  <Config Name="Web UI port" Target="7171" Default="7171" Mode="tcp" Description="The port Denlight answers on. With host networking this is the port on your server. Change it with DENLIGHT_ADDR below." Type="Port" Display="always" Required="true" Mask="false">7171</Config>
+  <Config Name="Appdata" Target="/data" Default="/mnt/user/appdata/denlight" Mode="rw" Description="Denlight's database, image cache and scratch space for converting video. Keep it on the cache drive." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/denlight</Config>
+  <Config Name="Media" Target="/media" Default="/mnt/user/" Mode="ro" Description="Your media shares, read-only. Denlight's library picker starts here." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/</Config>
+  <Config Name="GPU (Intel or AMD)" Target="/dev/dri" Default="/dev/dri" Mode="" Description="Hardware transcoding. Remove this if your server has no GPU. For NVIDIA, add --runtime=nvidia to Extra Parameters and NVIDIA_VISIBLE_DEVICES below." Type="Device" Display="always" Required="false" Mask="false">/dev/dri</Config>
+  <Config Name="DENLIGHT_ADDR" Target="DENLIGHT_ADDR" Default=":7171" Mode="" Description="Listen address and port." Type="Variable" Display="advanced" Required="false" Mask="false">:7171</Config>
+  <Config Name="DENLIGHT_MEDIA_ROOT" Target="DENLIGHT_MEDIA_ROOT" Default="/media" Mode="" Description="Folder the library picker starts in." Type="Variable" Display="advanced" Required="false" Mask="false">/media</Config>
+  <Config Name="DENLIGHT_TMDB_KEY" Target="DENLIGHT_TMDB_KEY" Default="" Mode="" Description="Optional themoviedb.org key for posters and details. You can also add it later in Settings." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="DENLIGHT_OMDB_KEY" Target="DENLIGHT_OMDB_KEY" Default="" Mode="" Description="Optional omdbapi.com key for IMDb, Rotten Tomatoes and Metacritic scores. You can also add it later in Settings." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="DENLIGHT_TRAKT_CLIENT_ID" Target="DENLIGHT_TRAKT_CLIENT_ID" Default="" Mode="" Description="Optional client ID of a Trakt app, so people can connect their Trakt accounts. You can also add it later in Settings." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="DENLIGHT_TRAKT_CLIENT_SECRET" Target="DENLIGHT_TRAKT_CLIENT_SECRET" Default="" Mode="" Description="Client secret of that Trakt app." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="DENLIGHT_SERVER_NAME" Target="DENLIGHT_SERVER_NAME" Default="Denlight" Mode="" Description="The name the phone and TV apps show for this server." Type="Variable" Display="advanced" Required="false" Mask="false">Denlight</Config>
+  <Config Name="NVIDIA_VISIBLE_DEVICES" Target="NVIDIA_VISIBLE_DEVICES" Default="" Mode="" Description="For an NVIDIA GPU with the Nvidia Driver plugin: all, or the GPU's UUID. Leave empty otherwise." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>

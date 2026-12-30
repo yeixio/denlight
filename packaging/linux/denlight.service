@@ -1,0 +1,26 @@
+[Unit]
+Description=Denlight media server
+Documentation=https://github.com/yeixio/denlight
+After=network-online.target remote-fs.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=denlight
+Group=denlight
+Environment=DENLIGHT_DATA_DIR=/var/lib/denlight
+# apt or dnf updates Denlight (Settings → Server health → Updates says so).
+Environment=DENLIGHT_INSTALL=package
+# Settings such as DENLIGHT_TMDB_KEY. Edit it, then: systemctl restart denlight
+EnvironmentFile=-/etc/denlight/denlight.env
+ExecStart=/usr/bin/denlight
+Restart=on-failure
+RestartSec=5
+# Media can live anywhere, so the service may read the whole system; it
+# writes only to its data directory.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

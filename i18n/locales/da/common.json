@@ -266,7 +266,7 @@
       "description": "Varmt papirhvidt med koral, til et lyst rum."
     },
     "matinee": {
-      "name": "Lusoria",
+      "name": "Denlight",
       "description": "Varmt biografmørke med en koralaccent. Husets eget look."
     },
     "sci-fi": {
@@ -427,7 +427,7 @@
     "instrumental": "Instrumental",
     "lyricsFromLrclib": "Sangtekst fra LRCLIB",
     "gapless": "Afspil uden pauser",
-    "gaplessHeard": "Lusoria hørte, at disse sange glider over i hinanden, så de afspilles uden pauser.",
+    "gaplessHeard": "Denlight hørte, at disse sange glider over i hinanden, så de afspilles uden pauser.",
     "gaplessOn": "Afspilles uden pauser",
     "gaplessOff": "Afspilles med pauser mellem sangene"
   },
@@ -587,7 +587,7 @@
     "intro": "Se det her med venner eller familie på andre enheder. Afspilning, pause og spring holdes i takt for alle.",
     "start": "Start Se sammen",
     "share": "Send denne kode eller dette link til dem, der skal være med.",
-    "shareText": "Se med mig på Lusoria med koden {{code}}",
+    "shareText": "Se med mig på Denlight med koden {{code}}",
     "copyLink": "Kopiér link",
     "copied": "Kopieret",
     "watchingWith_one": "Ser sammen: {{count}} person",
@@ -679,7 +679,7 @@
   "why": {
     "title": "Hvorfor den bufferede",
     "slowDisk": "Din server læser filen langsomt lige nu (et stykke tog {{seconds}} sekunder), som med et travlt netværksdrev. Den indhenter som regel selv.",
-    "slowConvert": "Din server kan ikke konvertere videoen hurtigt nok til jævn afspilning (den klarer {{speed}}× hastighed). Sæt på pause et minut, så den kommer foran, eller vælg en lavere kvalitet. Næste gang starter Lusoria lettere.",
+    "slowConvert": "Din server kan ikke konvertere videoen hurtigt nok til jævn afspilning (den klarer {{speed}}× hastighed). Sæt på pause et minut, så den kommer foran, eller vælg en lavere kvalitet. Næste gang starter Denlight lettere.",
     "slowConnection": "Din forbindelse til serveren er for langsom til videoen lige nu ({{have}} Mbps, og den kræver {{need}} Mbps). Vælg en lavere kvalitet, eller gå tættere på wi-fi’en.",
     "unknown": "Server og forbindelse så fine ud, så netværket faldt nok ud et øjeblik. Det burde fortsætte af sig selv.",
     "noSpace": "Din server løb tør for plads til at konvertere videoen. Bed den, der driver den, om at frigøre diskplads.",

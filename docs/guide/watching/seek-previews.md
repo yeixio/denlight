@@ -18,15 +18,15 @@ Move the mouse over the seek bar, or drag it, and a small picture of that moment
 
 ## Chapters on the bar
 
-From Lusoria 0.2.3, a movie or episode whose file has its own chapters (most Blu-ray and DVD rips do) shows a small notch in the seek bar where each chapter starts. Point at the bar, or drag it, and the chapter's name shows above the time, so you can find the start of a scene by its name.
+From Denlight 0.2.3, a movie or episode whose file has its own chapters (most Blu-ray and DVD rips do) shows a small notch in the seek bar where each chapter starts. Point at the bar, or drag it, and the chapter's name shows above the time, so you can find the start of a scene by its name.
 
 ![Chapter notches on the seek bar, with the chapter's name above the preview time](../images/seek-chapters.webp)
 
-Chapters come from the file itself, so there's nothing to set up. Lusoria reads them when it [analyzes](/docs/server/media-analysis/) the file. After the update to 0.2.3 it reads every file once more in the background to pick them up, which only looks at each file's description and is quick. A file with no chapters, or just one, has a plain bar.
+Chapters come from the file itself, so there's nothing to set up. Denlight reads them when it [analyzes](/docs/server/media-analysis/) the file. After the update to 0.2.3 it reads every file once more in the background to pick them up, which only looks at each file's description and is quick. A file with no chapters, or just one, has a plain bar.
 
 ## Jumping far
 
-When a video is being [converted](/docs/server/transcoding/) as it plays, a jump past what's ready has to start the conversion again from the new spot, which takes a moment. From Lusoria 0.2.3, instead of going black, the player keeps a picture on screen with a spinner over it until the video carries on: the preview picture of where you're going, or the last frame that was showing when the video has no previews yet.
+When a video is being [converted](/docs/server/transcoding/) as it plays, a jump past what's ready has to start the conversion again from the new spot, which takes a moment. From Denlight 0.2.3, instead of going black, the player keeps a picture on screen with a spinner over it until the video carries on: the preview picture of where you're going, or the last frame that was showing when the video has no previews yet.
 
 ![The picture of where you jumped to, held with a spinner while the video starts again](../images/seek-held-frame.webp)
 
@@ -45,11 +45,11 @@ From app version 1.0.34 the TV apps also list the chapters with a picture of eac
 
 ## Where the pictures come from
 
-Lusoria makes the pictures itself, a small frame every few seconds of each movie and episode (every 10 seconds for anything over half an hour). It does that in the background once every file is [analyzed](/docs/server/media-analysis/), at the same gentle pace and lowest priority, and only once per file. A replaced file gets new pictures. HDR videos get pictures in their true colours rather than washed out.
+Denlight makes the pictures itself, a small frame every few seconds of each movie and episode (every 10 seconds for anything over half an hour). It does that in the background once every file is [analyzed](/docs/server/media-analysis/), at the same gentle pace and lowest priority, and only once per file. A replaced file gets new pictures. HDR videos get pictures in their true colours rather than washed out.
 
 A video someone plays before its turn comes gets its pictures right away, so they're ready a minute or two in, or the next time it plays. Until a video has them, the bar shows just the time.
 
-The pictures take about 4 MB per movie, in the server's data folder (under `thumbnails`). On [Kubernetes](/docs/server/kubernetes/) they go on their own volume, so a restart doesn't make Lusoria start over.
+The pictures take about 4 MB per movie, in the server's data folder (under `thumbnails`). On [Kubernetes](/docs/server/kubernetes/) they go on their own volume, so a restart doesn't make Denlight start over.
 
 ## Turning them off or down
 
@@ -63,4 +63,4 @@ Admins choose under **Settings → Libraries → Media analysis**, on the **Seek
 
 ![The Seek bar previews setting](../images/seek-preview-settings.webp)
 
-If a video's pictures look wrong, an admin can open its **File details** and choose **Analyze again**: Lusoria reads the file once more and makes new ones.
+If a video's pictures look wrong, an admin can open its **File details** and choose **Analyze again**: Denlight reads the file once more and makes new ones.

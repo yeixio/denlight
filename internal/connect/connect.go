@@ -24,8 +24,8 @@ import (
 	"strings"
 )
 
-// DefaultURL is the service Yeix hosts for every Lusoria server.
-const DefaultURL = "https://connect.lusoria.yeix.io"
+// DefaultURL is the service Yeix hosts for every Denlight server.
+const DefaultURL = "https://connect.denlight.yeix.io"
 
 // ID is the server id for public key pub: 24 characters of base32, 120
 // bits of the key's SHA-256.

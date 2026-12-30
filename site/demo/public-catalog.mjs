@@ -2,7 +2,7 @@
 // cartoons, sheet music and books, with artwork from Wikimedia Commons (the
 // same art Box Office's README uses; credits in docs/images/readme/CREDITS.md).
 // catalog.mjs swaps these in for its made-up titles when
-// LUSORIA_DEMO_LIBRARY=public, which `pnpm shots:readme` sets.
+// DENLIGHT_DEMO_LIBRARY=public, which `pnpm shots:readme` sets.
 //
 // art: the file's name on Wikimedia Commons.
 

@@ -27,7 +27,7 @@ type router interface {
 	Unmap(ctx context.Context, internal, ext int) error
 }
 
-const mappingName = "Lusoria"
+const mappingName = "Denlight"
 
 // findRouter asks the network's router for port forwarding, NAT-PMP first
 // since it's quick to answer or fail, then UPnP.

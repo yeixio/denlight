@@ -7,7 +7,7 @@ import { Artwork } from '../components/Artwork'
 import { songTime, useAudio } from './AudioPlayer'
 import * as L from './levels'
 
-const styleKey = 'lusoria.visualizer'
+const styleKey = 'denlight.visualizer'
 
 function savedStyle(): L.Style {
   try {

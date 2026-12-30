@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/yeixio/lusoria/internal/lyrics"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/lyrics"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Lyrics: a song's words, timed when they can be, so players can show

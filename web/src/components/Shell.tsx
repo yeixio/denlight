@@ -22,7 +22,7 @@ export function LibraryIcon({ kind, className = 'size-5' }: { kind: string; clas
 
 const ticket = 'M12 14H52a6 6 0 0 1 6 6v6a6 6 0 0 0 0 12v6a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6v-6a6 6 0 0 0 0-12v-6a6 6 0 0 1 6-6Z'
 
-// The mark is a ticket stub: a lusoria is the afternoon showing.
+// The mark is a ticket stub: a denlight is the afternoon showing.
 export function Logo({ className = '' }: { className?: string }) {
   return (
     <span className={`flex items-center gap-2 font-display text-xl font-semibold tracking-tight ${className}`}>
@@ -33,7 +33,7 @@ export function Logo({ className = '' }: { className?: string }) {
           <path d="M21 24.5v15l12-7.5Z" className="fill-ink" />
         </g>
       </svg>
-      lusoria
+      denlight
     </span>
   )
 }

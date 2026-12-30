@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // A transcode plays the audio stream the app picked: a movie whose first

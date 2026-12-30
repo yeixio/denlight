@@ -1,11 +1,11 @@
 ---
 title: The phone and TV apps
-description: The Lusoria apps for iPhone, iPad, Android, Apple TV, Android TV and Google TV, how they find your server, and what they can do.
+description: The Denlight apps for iPhone, iPad, Android, Apple TV, Android TV and Google TV, how they find your server, and what they can do.
 sidebar:
   order: 1
 ---
 
-The Lusoria apps bring your library to phones, tablets and TVs, with the device's own video player so most files play exactly as they are.
+The Denlight apps bring your library to phones, tablets and TVs, with the device's own video player so most files play exactly as they are.
 
 <div class="pair">
 
@@ -17,8 +17,8 @@ The Lusoria apps bring your library to phones, tablets and TVs, with the device'
 
 | App | Runs on |
 | --- | --- |
-| Lusoria for phones and tablets | iPhone, iPad, Android phones and tablets |
-| Lusoria for TV | Apple TV, Android TV and Google TV |
+| Denlight for phones and tablets | iPhone, iPad, Android phones and tablets |
+| Denlight for TV | Apple TV, Android TV and Google TV |
 
 <!-- since: v0.1.1 -->
 On any other TV with AirPlay or Chromecast, [cast from your phone](/docs/apps/casting/).
@@ -32,9 +32,9 @@ The apps are a one-time purchase in the App Store and Google Play. The server st
 
 ## Connecting to your server
 
-On your home network, open the app and it finds Lusoria by itself: the server announces itself on the network, so nobody needs to know its address. With one server, the app goes straight to it. With several, it lists them.
+On your home network, open the app and it finds Denlight by itself: the server announces itself on the network, so nobody needs to know its address. With one server, the app goes straight to it. With several, it lists them.
 
-If the app doesn't find it (for example, Lusoria runs in Docker without host networking), type the address, such as `192.168.1.20:7171` or `https://lusoria.example.com`. [Your home network](/docs/server/home-network/) explains discovery.
+If the app doesn't find it (for example, Denlight runs in Docker without host networking), type the address, such as `192.168.1.20:7171` or `https://denlight.example.com`. [Your home network](/docs/server/home-network/) explains discovery.
 
 ## At home and away
 
@@ -63,7 +63,7 @@ On a TV, sign-in starts with a code instead of a password: see [Signing in a dev
 - **Downloads** on phones and tablets, to [watch offline](/docs/apps/downloads/).
 <!-- since: v0.1.5 -->
 - **Android Auto**: music and audiobooks in the car, from the car's screen, its buttons or by voice. See [Android Auto](/docs/apps/android-auto/).
-- **Wear OS watches**: a remote on your wrist for whatever Lusoria plays on your phone, TV or computer, with a tile and a complication. See [Wear OS watches](/docs/apps/wear-os/).
+- **Wear OS watches**: a remote on your wrist for whatever Denlight plays on your phone, TV or computer, with a tile and a complication. See [Wear OS watches](/docs/apps/wear-os/).
 <!-- /since -->
 <!-- since: v0.1.6 -->
 - **Apple Watch**: the same remote on your wrist, with a complication for your watch face. See [Apple Watch](/docs/apps/apple-watch/).
@@ -71,7 +71,7 @@ On a TV, sign-in starts with a code instead of a password: see [Signing in a dev
 <!-- since: v0.1.7 -->
 - **CarPlay**: music and audiobooks in the car, from the car's screen and its buttons. See [CarPlay](/docs/apps/carplay/).
 - **Podcasts** on phones and TVs: follow shows, add new ones, and listen in the audiobook player with show notes. See [Podcasts](/docs/watching/podcasts/#in-the-apps).
-- **Siri and Google Assistant**: "play … on Lusoria" for music, audiobooks and playlists, with the app closed. See [Siri and Google Assistant](/docs/apps/voice/).
+- **Siri and Google Assistant**: "play … on Denlight" for music, audiobooks and playlists, with the app closed. See [Siri and Google Assistant](/docs/apps/voice/).
 <!-- /since -->
 <!-- since: v0.1.9 -->
 - **Your star ratings** on phones and TVs, from app version 1.0.21: rate titles, albums, artists, audiobooks and podcasts, and sort a library by **My rating**. See [Your ratings](/docs/watching/title-pages/#your-ratings).
@@ -101,7 +101,7 @@ The TV app has a layout made for the couch and a remote: tabs along the top, big
 
 ![A movie's page in the TV app](../images/app-tv-details.webp)
 
-On Apple TV, the **top shelf** (the banner above Lusoria's icon on the home screen) shows your Continue watching, watch list and Recently added. Select one to open it, or press Play to start it.
+On Apple TV, the **top shelf** (the banner above Denlight's icon on the home screen) shows your Continue watching, watch list and Recently added. Select one to open it, or press Play to start it.
 
 Android TV and Google TV install the same app as Android phones, from Google Play.
 
@@ -121,7 +121,7 @@ Back (Menu on older Siri Remotes) always takes the same steps, in this order:
 
 1. **On a screen you opened**, such as a library, a movie, a row's See more or your watch list, Back goes straight to the screen before it, however far down you are.
 2. **On any tab** (Home, Libraries, Search, Discover or Settings), Back goes back to the top and puts you on the top bar.
-3. **From the top bar**, Back leaves Lusoria.
+3. **From the top bar**, Back leaves Denlight.
 
 From version 1.0.44 a screen you opened always goes straight back. Before that, Back far down a library first jumped to the top, and on Apple TV it could show the screen before for a moment and then return to the library. Back on Libraries now comes up to the top bar too, and Back from the top bar of any tab leaves the app rather than going to Home first.
 

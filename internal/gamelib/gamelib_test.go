@@ -16,8 +16,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/scan"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/scan"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 func write(t *testing.T, p string, data []byte) {
@@ -256,7 +256,7 @@ func TestArcade(t *testing.T) {
 // set, a console game's regions under the USA or World release.
 func TestFinishScanGroupsVersions(t *testing.T) {
 	ctx := context.Background()
-	st, err := store.Open(filepath.Join(t.TempDir(), "lusoria.db"))
+	st, err := store.Open(filepath.Join(t.TempDir(), "denlight.db"))
 	if err != nil {
 		t.Fatal(err)
 	}

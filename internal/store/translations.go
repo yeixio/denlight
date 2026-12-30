@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yeixio/lusoria/i18n"
+	"github.com/yeixio/denlight/i18n"
 )
 
 // Titles, descriptions and taglines in other languages come from the online

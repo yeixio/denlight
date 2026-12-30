@@ -10,7 +10,7 @@ import { GamePlayer } from "./GamePlayer";
  * PlayStation Remote Play (preview): an admin signs in to PlayStation once
  * (for the account ID pairing needs), pairs a PS5 or PS4 on the home network
  * with the code it shows, then plays it like any game. Hidden when the
- * server can't (no lusoria-psremote) or for someone who isn't an admin.
+ * server can't (no denlight-psremote) or for someone who isn't an admin.
  */
 export function PlayStation() {
   const { t } = useTranslation();

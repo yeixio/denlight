@@ -7,8 +7,8 @@ import (
 	"sort"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/rating"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/rating"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 func TestProfilesAndKidsMode(t *testing.T) {

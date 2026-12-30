@@ -5,7 +5,7 @@ import { api, type UpdateChannel, type UpdateSettings as Settings, type Updates 
 import i18n from '../i18n'
 import { Button } from './ui'
 
-// Settings → Server health → Updates: newer versions of Lusoria
+// Settings → Server health → Updates: newer versions of Denlight
 // (internal/update), from tagged releases or, as a beta, from main, installed
 // automatically or when an admin presses Update, where the server can.
 

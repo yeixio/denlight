@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/connect"
+	"github.com/yeixio/denlight/internal/connect"
 )
 
-// TestSubscription buys Lusoria Connect through pretend billing and
+// TestSubscription buys Denlight Connect through pretend billing and
 // Stripe: the checkout is unpaid at first, then paid, and the server gets
 // a pass the service accepts.
 func TestSubscription(t *testing.T) {

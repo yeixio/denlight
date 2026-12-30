@@ -1,12 +1,12 @@
 ---
 title: Games
-description: Play games on your Lusoria server and stream them to a player with a controller. A Games library with box art for everyone, built-in emulators or your own, and a lag test.
+description: Play games on your Denlight server and stream them to a player with a controller. A Games library with box art for everyone, built-in emulators or your own, and a lag test.
 since: v0.2.4
 sidebar:
   order: 11
 ---
 
-Lusoria can play games for you on the server and stream them to your screen, the same way it streams a film. You connect a controller, pick a game and play: the emulator, its settings and the video all stay on the server, so there's nothing to install or set up on the device you play on.
+Denlight can play games for you on the server and stream them to your screen, the same way it streams a film. You connect a controller, pick a game and play: the emulator, its settings and the video all stay on the server, so there's nothing to install or set up on the device you play on.
 
 This is a **preview**. You play in the web player and in the phone and TV apps ([below](#in-the-apps)).
 
@@ -42,14 +42,14 @@ From 0.2.7 it also plays:
 | ZX Spectrum | `.tzx`, `.z80`, `.sna` | Fuse |
 | DOS PCs | a zip of the game's folder | DOSBox Pure |
 
-ColecoVision and Intellivision games need the console's own BIOS: put yours in `games/system` in Lusoria's data folder (`colecovision.rom` for the ColecoVision, `exec.bin` and `grom.bin` for the Intellivision). The Amiga plays best with your own Kickstart ROM there too (`kick34005.A500` and the like). A DOS game is played from the zip in a folder named for it, such as `pc` or `dos`. The arcade, Atari Jaguar, Commodore 64, Amiga and DOS emulators aren't in the image for 32-bit ARM boards.
+ColecoVision and Intellivision games need the console's own BIOS: put yours in `games/system` in Denlight's data folder (`colecovision.rom` for the ColecoVision, `exec.bin` and `grom.bin` for the Intellivision). The Amiga plays best with your own Kickstart ROM there too (`kick34005.A500` and the like). A DOS game is played from the zip in a folder named for it, such as `pc` or `dos`. The arcade, Atari Jaguar, Commodore 64, Amiga and DOS emulators aren't in the image for 32-bit ARM boards.
 <!-- /since -->
 
-A zip or 7z holding one of these works too, including a zip of a PlayStation disc's `.cue` and `.bin` files. When an archive holds several dumps of a game, as GoodTools sets do, Lusoria plays the verified good one (`[!]`), preferring the US or European release, over bad dumps, overdumps, hacks, translations and betas. Lusoria plays only the games you already have: it never looks for, links to or downloads games. You can add emulators for other systems yourself (see [Adding your own emulator](#adding-your-own-emulator)).
+A zip or 7z holding one of these works too, including a zip of a PlayStation disc's `.cue` and `.bin` files. When an archive holds several dumps of a game, as GoodTools sets do, Denlight plays the verified good one (`[!]`), preferring the US or European release, over bad dumps, overdumps, hacks, translations and betas. Denlight plays only the games you already have: it never looks for, links to or downloads games. You can add emulators for other systems yourself (see [Adding your own emulator](#adding-your-own-emulator)).
 
 None of these needs a graphics card in the server: the N64 picture is drawn in software, which wants a recent CPU with a few cores to spare. The Super Nintendo and N64 emulators aren't in the image for 32-bit ARM boards, which are too slow for them.
 
-The PlayStation emulator doesn't need the console's BIOS, but plays more games, more faithfully, with one: put your own BIOS file (such as `scph5501.bin`) in `games/system` in Lusoria's data folder.
+The PlayStation emulator doesn't need the console's BIOS, but plays more games, more faithfully, with one: put your own BIOS file (such as `scph5501.bin`) in `games/system` in Denlight's data folder.
 
 Games with a battery save, such as RPGs, keep their saves on the server, one for each person, and pick up where you saved next time.
 
@@ -58,16 +58,16 @@ Games with a battery save, such as RPGs, keep their saves on the server, one for
 Add your games as a library and everyone you share it with can browse them with box art and play them, like films.
 
 1. In **Settings → Libraries** press **Add library**, pick **Games** and add the folder your games are in.
-2. Lusoria finds each game and fills in its name, year, system, region, publisher, number of players and genre, and its box art.
+2. Denlight finds each game and fills in its name, year, system, region, publisher, number of players and genre, and its box art.
 
-Games can be named and sorted any way you like. Lusoria tells the system by the folder a game is in when the folder is named for it (`Game Boy`, `gba`, `snes`, `Mega Drive`, `PlayStation` and so on), otherwise by what's in a zip or the file's ending. It then recognizes the game by its contents, so even `tetris copy.gb` is found as Tetris (World) (Rev 1), and falls back to the file's name for games it doesn't know, such as homebrew.
+Games can be named and sorted any way you like. Denlight tells the system by the folder a game is in when the folder is named for it (`Game Boy`, `gba`, `snes`, `Mega Drive`, `PlayStation` and so on), otherwise by what's in a zip or the file's ending. It then recognizes the game by its contents, so even `tetris copy.gb` is found as Tetris (World) (Rev 1), and falls back to the file's name for games it doesn't know, such as homebrew.
 
 For PlayStation games of more than one disc, keep an `.m3u` list beside the discs: the game shows once, and you change discs in the game.
 
 <!-- since: v0.2.7 -->
 Arcade sets go in the same library, in a folder such as `mame` or `arcade`: see [Arcade games](/docs/server/arcade/).
 
-**Every game shows**, even one for a system Lusoria has no emulator for yet, such as the Nintendo Switch, GameCube or PlayStation 2. Its page says so instead of offering **Play**, with a link for admins to [add an emulator](#adding-your-own-emulator) for it.
+**Every game shows**, even one for a system Denlight has no emulator for yet, such as the Nintendo Switch, GameCube or PlayStation 2. Its page says so instead of offering **Play**, with a link for admins to [add an emulator](#adding-your-own-emulator) for it.
 
 **A game shows once.** The same game for another region or a later revision, such as `Super Game (Europe)` next to `Super Game (USA)`, is a version of it, like a film's versions: the page shows the release most likely wanted (the USA's or the world's, then Europe's), and an arcade game's clones sit under it the same way.
 
@@ -77,24 +77,24 @@ If a file doesn't show up, open the Games library: admins see a note at the top 
 <!-- since: v0.2.7 -->
 ### Details
 
-Each game gets a page like a film's: its box art, a screenshot behind it, the year, who made it, how many play, and a summary from the start of its [Wikipedia](https://en.wikipedia.org) article, with its genres from Wikidata. Set `LUSORIA_WIKIPEDIA=false` to skip the summaries.
+Each game gets a page like a film's: its box art, a screenshot behind it, the year, who made it, how many play, and a summary from the start of its [Wikipedia](https://en.wikipedia.org) article, with its genres from Wikidata. Set `DENLIGHT_WIKIPEDIA=false` to skip the summaries.
 <!-- /since -->
 
-To recognize games Lusoria downloads the [libretro database](https://github.com/libretro/libretro-database)'s lists for each system once and keeps them for a month, in `games/lists` in Lusoria's data folder; box art comes from [libretro's thumbnails](https://thumbnails.libretro.com). Without internet, games are named by their files and have no box art. Nothing about your games is sent anywhere.
+To recognize games Denlight downloads the [libretro database](https://github.com/libretro/libretro-database)'s lists for each system once and keeps them for a month, in `games/lists` in Denlight's data folder; box art comes from [libretro's thumbnails](https://thumbnails.libretro.com). Without internet, games are named by their files and have no box art. Nothing about your games is sent anywhere.
 
 <!-- since: v0.2.6 -->
 ### Box art
 
-Lusoria tries hard to find a picture for every game, in this order:
+Denlight tries hard to find a picture for every game, in this order:
 
 1. **Your own picture.** An image named like the game beside it, such as `Tetris (World).png` next to `Tetris (World).gb`, or in a folder other game apps and scrapers keep pictures in: `boxart`, `covers`, `images`, `media/box2dfront`, `downloaded_media/covers` and the like. Names ending in `-image`, `-boxart` or `-cover` count too.
 2. **libretro's box art** for the game, or the same game's from another region (the USA's, then the world's, Europe's and Japan's) when yours has none. Names that differ only by a "The", an "&" or punctuation still match.
 3. **libretro's title screen**, or failing that a screenshot, when there's no box art at all.
 
-To pick from what libretro has, Lusoria keeps its list of pictures for each system for a month, in `games/lists/art`.
+To pick from what libretro has, Denlight keeps its list of pictures for each system for a month, in `games/lists/art`.
 
 <!-- since: v0.2.11 -->
-When libretro's thumbnail site is down or stops serving pictures, Lusoria gets the same pictures, and the lists of them, from [libretro's copy on GitHub](https://github.com/libretro-thumbnails) instead. Pictures are kept on the server once they've been shown, so art you've already seen stays when both are out of reach.
+When libretro's thumbnail site is down or stops serving pictures, Denlight gets the same pictures, and the lists of them, from [libretro's copy on GitHub](https://github.com/libretro-thumbnails) instead. Pictures are kept on the server once they've been shown, so art you've already seen stays when both are out of reach.
 <!-- /since -->
 
 ### Picking a system
@@ -155,15 +155,15 @@ Games stream over **UDP port 7173**, separately from the web player's port. On t
 
 | Environment variable | Default | What it's for |
 | --- | --- | --- |
-| `LUSORIA_GAMES_PORT` | `7173` | The UDP port games stream through. `0` picks ports at random. |
-| `LUSORIA_GAMES_PUBLIC_IP` | | The addresses players reach that port at, comma separated, when the server can't see its own, such as in a container that isn't on the host network. The Helm chart sets it to the node's address. |
-| `LUSORIA_GAMES_DIR` | `/usr/lib/lusoria/games` | Where the game runner and emulators are. `off` turns games off. |
+| `DENLIGHT_GAMES_PORT` | `7173` | The UDP port games stream through. `0` picks ports at random. |
+| `DENLIGHT_GAMES_PUBLIC_IP` | | The addresses players reach that port at, comma separated, when the server can't see its own, such as in a container that isn't on the host network. The Helm chart sets it to the node's address. |
+| `DENLIGHT_GAMES_DIR` | `/usr/lib/denlight/games` | Where the game runner and emulators are. `off` turns games off. |
 
-The Docker image, the Helm chart and, from 0.2.7, the apt and dnf packages, Lusoria Server.app on Macs with Apple silicon and the Windows installer (on Intel, AMD and Arm PCs alike) include the game runner and the emulators, so there's nothing to install. Homebrew doesn't have emulators yet: its Games library shows your games, and **Settings → Streaming → Games** says this server can't play them.
+The Docker image, the Helm chart and, from 0.2.7, the apt and dnf packages, Denlight Server.app on Macs with Apple silicon and the Windows installer (on Intel, AMD and Arm PCs alike) include the game runner and the emulators, so there's nothing to install. Homebrew doesn't have emulators yet: its Games library shows your games, and **Settings → Streaming → Games** says this server can't play them.
 
 ## The emulators
 
-Lusoria plays games with free, open-source emulators, each in its own process so a game that crashes can't take the server with it: [Gambatte](https://github.com/libretro/gambatte-libretro) for the Game Boy, [mGBA](https://mgba.io) for the Game Boy Advance, [FCEUmm](https://github.com/libretro/libretro-fceumm) for the NES, [bsnes](https://github.com/libretro/bsnes-libretro) for the Super Nintendo, [clownmdemu](https://github.com/Clownacy/clownmdemu-libretro) for the Genesis, [ParaLLEl N64](https://github.com/libretro/parallel-n64) for the N64 and [PCSX ReARMed](https://github.com/libretro/pcsx_rearmed) for the PlayStation. Their licences are in `/usr/lib/lusoria/games/licenses` in the image.
+Denlight plays games with free, open-source emulators, each in its own process so a game that crashes can't take the server with it: [Gambatte](https://github.com/libretro/gambatte-libretro) for the Game Boy, [mGBA](https://mgba.io) for the Game Boy Advance, [FCEUmm](https://github.com/libretro/libretro-fceumm) for the NES, [bsnes](https://github.com/libretro/bsnes-libretro) for the Super Nintendo, [clownmdemu](https://github.com/Clownacy/clownmdemu-libretro) for the Genesis, [ParaLLEl N64](https://github.com/libretro/parallel-n64) for the N64 and [PCSX ReARMed](https://github.com/libretro/pcsx_rearmed) for the PlayStation. Their licences are in `/usr/lib/denlight/games/licenses` in the image.
 
 <!-- since: v0.2.7 -->
 From 0.2.7 there are also [MAME](https://www.mamedev.org) for arcade games, and [Stella](https://stella-emu.github.io), a5200, ProSystem, Beetle (from [Mednafen](https://mednafen.github.io)), Virtual Jaguar, [Gearsystem](https://github.com/drhelius/Gearsystem), [Gearcoleco](https://github.com/drhelius/Gearcoleco), FreeIntv, [VICE](https://vice-emu.sourceforge.io), PUAE, [Fuse](https://fuse-emulator.sourceforge.net) and [DOSBox Pure](https://github.com/schellingb/dosbox-pure) for the systems in the table above.
@@ -171,54 +171,54 @@ From 0.2.7 there are also [MAME](https://www.mamedev.org) for arcade games, and 
 
 ## Adding your own emulator
 
-You can add any emulator that's a **libretro core**, for a system Lusoria doesn't play yet, or to play a system with a different emulator than the built-in one.
+You can add any emulator that's a **libretro core**, for a system Denlight doesn't play yet, or to play a system with a different emulator than the built-in one.
 
 1. Get the core built for your server: a file ending in `_libretro.so` for Linux, `_libretro.dll` for Windows or `_libretro.dylib` for a Mac, for the server's kind of CPU. **Settings → Streaming → Games** says which one you need, such as **Linux x86_64** for most Linux PCs, **Linux aarch64** for a Raspberry Pi 4 or 5, **Windows x86_64** or **macOS arm64**. The libretro project's [nightly builds](https://buildbot.libretro.com/nightly/) have most cores, zipped.
 2. Unzip it, and in **Settings → Streaming → Games → Emulators** press **Add an emulator** and pick the file.
-3. Lusoria loads it to ask which files it plays. If that works it's added, listed with the files it plays, and those games play with it from then on, ahead of a built-in emulator for the same files. If it doesn't, Lusoria says why (built for another kind of computer, say) and doesn't keep it.
+3. Denlight loads it to ask which files it plays. If that works it's added, listed with the files it plays, and those games play with it from then on, ahead of a built-in emulator for the same files. If it doesn't, Denlight says why (built for another kind of computer, say) and doesn't keep it.
 
 <!-- since: v0.2.7 -->
-You can also add one straight from a game's page: a game Lusoria can't play yet says so, and admins get an **Add an emulator** button right there. Once the emulator is added, the game's **Play** button appears.
+You can also add one straight from a game's page: a game Denlight can't play yet says so, and admins get an **Add an emulator** button right there. Once the emulator is added, the game's **Play** button appears.
 <!-- /since -->
 
 An emulator is a program that runs on your server, so add only ones you trust, such as libretro's own builds. Each runs in its own process like the built-in ones.
 
-You can also copy cores into `games/cores` in Lusoria's data folder by hand; Lusoria picks them up the next time it lists games. To remove one, press the bin next to it, or delete the file.
+You can also copy cores into `games/cores` in Denlight's data folder by hand; Denlight picks them up the next time it lists games. To remove one, press the bin next to it, or delete the file.
 
-Some emulators need a BIOS file from the console. Put it in `games/system` in Lusoria's data folder, named as the emulator's own documentation says. Emulators that draw with a graphics card (OpenGL or Vulkan) can't run on the server yet. An arcade emulator that plays zips is given the zip as it is, so the zip has to be the set of game files that emulator's version expects.
+Some emulators need a BIOS file from the console. Put it in `games/system` in Denlight's data folder, named as the emulator's own documentation says. Emulators that draw with a graphics card (OpenGL or Vulkan) can't run on the server yet. An arcade emulator that plays zips is given the zip as it is, so the zip has to be the set of game files that emulator's version expects.
 
 <!-- since: v0.2.6 -->
 ## PC games from Steam (preview)
 
-Lusoria can also stream PC games from Steam. The games don't run on the Lusoria server: they run on a **game host**, a Linux computer with a graphics card and Steam on it, such as a gaming PC.
+Denlight can also stream PC games from Steam. The games don't run on the Denlight server: they run on a **game host**, a Linux computer with a graphics card and Steam on it, such as a gaming PC.
 
 <!-- since: v0.2.11 -->
 There are two ways to set it up, and **Games → Steam** in the web app shows both side by side, with the one the Steam button uses now:
 
 - **On a PC you already play Steam on**, with Sunshine, a free streaming app for Windows, Linux and Mac. Nothing to install on the server, and you pair it from the web app: see [Steam on a PC you already have](#steam-on-a-pc-you-already-have-preview). Start here if you have a gaming PC.
-- **In a Steam container on your server**, beside Lusoria, for a home server with a graphics card of its own. It's set up on the server, as the rest of this section shows.
+- **In a Steam container on your server**, beside Denlight, for a home server with a graphics card of its own. It's set up on the server, as the rest of this section shows.
 
 If both are set up, the Steam button plays the PC.
-<!-- /since --> The game host plays the game, records its picture and sound on its graphics card, and sends them to Lusoria, which streams them to your player the same way it streams console games. Your controller works as a controller plugged into the game host.
+<!-- /since --> The game host plays the game, records its picture and sound on its graphics card, and sends them to Denlight, which streams them to your player the same way it streams console games. Your controller works as a controller plugged into the game host.
 
-Only the games you own and have installed in Steam on the game host are listed. Lusoria never downloads games.
+Only the games you own and have installed in Steam on the game host are listed. Denlight never downloads games.
 
-This is an early preview, played by an admin from **Games** in the web app, or from a Games library in the web app and the Lusoria apps:
+This is an early preview, played by an admin from **Games** in the web app, or from a Games library in the web app and the Denlight apps:
 
 1. On the game host, sign in to Steam and install the games you want to play.
-2. Run `lusoria-gamehost` on the game host, as the user Steam runs as, with a secret token of your own:
+2. Run `denlight-gamehost` on the game host, as the user Steam runs as, with a secret token of your own:
 
    ```sh
-   LUSORIA_GAMEHOST_TOKEN=pick-a-long-secret lusoria-gamehost
+   DENLIGHT_GAMEHOST_TOKEN=pick-a-long-secret denlight-gamehost
    ```
 
-   It listens on port `7174`. It needs FFmpeg, a desktop session for the game to draw on (it uses `DISPLAY`, `:0` if unset), PulseAudio or PipeWire for the sound, and write access to `/dev/uinput` for the controllers. For now, build it from Lusoria's source with `go build ./cmd/lusoria-gamehost`.
-3. Tell the Lusoria server where it is:
+   It listens on port `7174`. It needs FFmpeg, a desktop session for the game to draw on (it uses `DISPLAY`, `:0` if unset), PulseAudio or PipeWire for the sound, and write access to `/dev/uinput` for the controllers. For now, build it from Denlight's source with `go build ./cmd/denlight-gamehost`.
+3. Tell the Denlight server where it is:
 
    | Setting | What it's for |
    | --- | --- |
-   | `LUSORIA_GAME_HOST` | The game host's address, such as `http://gaming-pc:7174`. |
-   | `LUSORIA_GAME_HOST_TOKEN` | The same token as the game host's. |
+   | `DENLIGHT_GAME_HOST` | The game host's address, such as `http://gaming-pc:7174`. |
+   | `DENLIGHT_GAME_HOST_TOKEN` | The same token as the game host's. |
 
 4. Open **Games** in the web app. Under **PC games**, **Steam** opens Steam's Big Picture full screen, where you pick, play and quit games with your controller, as on a TV console.
 
@@ -233,7 +233,7 @@ In the web app, your keyboard and mouse control PC games and Steam as they are, 
 <!-- /since -->
 
 <!-- since: v0.2.7 -->
-The Lusoria apps play PC games too, from app 1.0.42: on a TV, phone or tablet, **PC games** sits at the top of each Games library for admins, with **Steam**. Play with a controller.
+The Denlight apps play PC games too, from app 1.0.42: on a TV, phone or tablet, **PC games** sits at the top of each Games library for admins, with **Steam**. Play with a controller.
 <!-- /since -->
 
 <!-- since: v0.2.9 -->
@@ -249,69 +249,69 @@ For example, to sign in to Steam: use the controller as a mouse to click the acc
 <!-- /since -->
 
 <!-- since: v0.2.7 -->
-**PC games** also sits at the top of each Games library, above the console games. If the game host is set up but isn't answering, PC games says why instead of disappearing, such as when the game host computer is off or `lusoria-gamehost` isn't running.
+**PC games** also sits at the top of each Games library, above the console games. If the game host is set up but isn't answering, PC games says why instead of disappearing, such as when the game host computer is off or `denlight-gamehost` isn't running.
 <!-- /since -->
 
-### Signing in to Steam from Lusoria
+### Signing in to Steam from Denlight
 
-If the game host's computer has no screen of its own, such as Steam in a container, give the game host the address of a web page that shows its screen (`LUSORIA_GAMEHOST_DESKTOP`, such as the noVNC page a Steam container serves). **Games → PC games → Steam desktop** then opens that screen in your browser, through Lusoria, so you can sign in to Steam and install games without opening another port. Only admins can open it: it controls the whole computer.
+If the game host's computer has no screen of its own, such as Steam in a container, give the game host the address of a web page that shows its screen (`DENLIGHT_GAMEHOST_DESKTOP`, such as the noVNC page a Steam container serves). **Games → PC games → Steam desktop** then opens that screen in your browser, through Denlight, so you can sign in to Steam and install games without opening another port. Only admins can open it: it controls the whole computer.
 
 | Game host setting | Default | What it's for |
 | --- | --- | --- |
-| `LUSORIA_GAMEHOST_LISTEN` | `:7174` | The address it listens on. |
-| `LUSORIA_GAMEHOST_TOKEN` | | The token Lusoria must send. Required. |
-| `LUSORIA_GAMEHOST_HOME` | your home folder | Where to look for Steam. |
-| `LUSORIA_GAMEHOST_VAAPI` | `/dev/dri/renderD128` | The graphics card to encode on. Without one, it encodes on the CPU, which is slower. |
-| `LUSORIA_GAMEHOST_AUDIO` | the default output | The PulseAudio source to record the sound from. |
-| `LUSORIA_GAMEHOST_BITRATE` | `20` | The video bitrate in megabits per second. |
-| `LUSORIA_GAMEHOST_DESKTOP` | | The address of a web page showing the game host's screen, such as `http://127.0.0.1:8083`, opened by **Steam desktop**. |
+| `DENLIGHT_GAMEHOST_LISTEN` | `:7174` | The address it listens on. |
+| `DENLIGHT_GAMEHOST_TOKEN` | | The token Denlight must send. Required. |
+| `DENLIGHT_GAMEHOST_HOME` | your home folder | Where to look for Steam. |
+| `DENLIGHT_GAMEHOST_VAAPI` | `/dev/dri/renderD128` | The graphics card to encode on. Without one, it encodes on the CPU, which is slower. |
+| `DENLIGHT_GAMEHOST_AUDIO` | the default output | The PulseAudio source to record the sound from. |
+| `DENLIGHT_GAMEHOST_BITRATE` | `20` | The video bitrate in megabits per second. |
+| `DENLIGHT_GAMEHOST_DESKTOP` | | The address of a web page showing the game host's screen, such as `http://127.0.0.1:8083`, opened by **Steam desktop**. |
 <!-- /since -->
 
 <!-- since: v0.2.9 -->
 ### TV mode for a Steam-only computer
 
-If the game host's computer only runs Steam, such as a Steam container, set `LUSORIA_GAMEHOST_TV_MODE=true` and start Steam with `-gamepadui`. Steam then always shows Big Picture, its TV and controller screen, and stays there when a player leaves instead of going back to a desktop. Leave TV mode off on a computer you also use as a desktop, so Big Picture closes after you play.
+If the game host's computer only runs Steam, such as a Steam container, set `DENLIGHT_GAMEHOST_TV_MODE=true` and start Steam with `-gamepadui`. Steam then always shows Big Picture, its TV and controller screen, and stays there when a player leaves instead of going back to a desktop. Leave TV mode off on a computer you also use as a desktop, so Big Picture closes after you play.
 
 | Game host setting | Default | What it's for |
 | --- | --- | --- |
-| `LUSORIA_GAMEHOST_TV_MODE` | `false` | Keep Steam in Big Picture when a player leaves. |
+| `DENLIGHT_GAMEHOST_TV_MODE` | `false` | Keep Steam in Big Picture when a player leaves. |
 <!-- /since -->
 
 <!-- since: v0.2.11 -->
 ## Steam on a PC you already have (preview)
 
-If you already play Steam on a gaming PC, Lusoria can play it from there. The PC runs [Sunshine](https://app.lizardbyte.dev/Sunshine/), a free, open-source game streaming app for Windows, Linux and Mac. Lusoria connects to it as the Moonlight apps do, starts Steam's Big Picture on the PC, and streams it to your player like any other game. Your controller works as an Xbox controller plugged into the PC, and in the web app your keyboard and mouse work too. Everything stays on your home network.
+If you already play Steam on a gaming PC, Denlight can play it from there. The PC runs [Sunshine](https://app.lizardbyte.dev/Sunshine/), a free, open-source game streaming app for Windows, Linux and Mac. Denlight connects to it as the Moonlight apps do, starts Steam's Big Picture on the PC, and streams it to your player like any other game. Your controller works as an Xbox controller plugged into the PC, and in the web app your keyboard and mouse work too. Everything stays on your home network.
 
-Steam's own Remote Play only streams to Valve's Steam Link app, so Lusoria can't receive it: that's what Sunshine is for. Lusoria's side is built on [moonlight-common-c](https://github.com/moonlight-stream/moonlight-common-c). The Lusoria server image has it built in. Other installs don't have it yet.
+Steam's own Remote Play only streams to Valve's Steam Link app, so Denlight can't receive it: that's what Sunshine is for. Denlight's side is built on [moonlight-common-c](https://github.com/moonlight-stream/moonlight-common-c). The Denlight server image has it built in. Other installs don't have it yet.
 
 ### Setting it up
 
 1. **On the PC**, install Sunshine from [its download page](https://app.lizardbyte.dev/Sunshine/) and start it. Open its page in a browser on the PC, at `https://localhost:47990`, and pick a username and password. Sunshine adds **Steam Big Picture** to its applications on its own; if it's missing, add an application that runs `steam://open/bigpicture` (on Windows) or `steam steam://open/bigpicture` (on Linux) and name it "Steam Big Picture".
-2. Make sure Steam is installed and signed in on the PC, with the games you want installed. Give the PC a fixed IP address in your router, so Lusoria always finds it.
-3. **In Lusoria**, as an admin in the web app, open your Games library: until Steam is set up, the **Steam** setup is at its top. It's also on the **Games** page, from **Settings → Streaming → Games → Open games**. Under **Steam**, in **On a PC you already play Steam on**, enter the PC's address (such as `192.168.1.30`, or `192.168.1.30:48989` if you changed Sunshine's port) and choose **Pair**.
-4. Lusoria shows a 4-digit PIN. On the PC, in Sunshine's page, open **PIN**, type that PIN and a name such as "Lusoria", and send it. **Open Sunshine's PIN page** opens it for you from a computer that can reach the PC. Lusoria waits up to 3 minutes, then shows the PC as paired.
+2. Make sure Steam is installed and signed in on the PC, with the games you want installed. Give the PC a fixed IP address in your router, so Denlight always finds it.
+3. **In Denlight**, as an admin in the web app, open your Games library: until Steam is set up, the **Steam** setup is at its top. It's also on the **Games** page, from **Settings → Streaming → Games → Open games**. Under **Steam**, in **On a PC you already play Steam on**, enter the PC's address (such as `192.168.1.30`, or `192.168.1.30:48989` if you changed Sunshine's port) and choose **Pair**.
+4. Denlight shows a 4-digit PIN. On the PC, in Sunshine's page, open **PIN**, type that PIN and a name such as "Denlight", and send it. **Open Sunshine's PIN page** opens it for you from a computer that can reach the PC. Denlight waits up to 3 minutes, then shows the PC as paired.
 
 ![Steam on the Games page: pairing with a PC, showing the PIN to type into Sunshine, beside the Steam container way](../images/steam-pc.webp)
 
-The PC's firewall has to let Sunshine's ports through from the Lusoria server: TCP 47984, 47989, 47990 and 48010, and UDP 47998 to 48010. Sunshine's installer opens them on Windows. The Lusoria server has to reach the PC directly, so both need to be on the same home network. If Lusoria runs in Kubernetes or Docker, it reaches the PC through its computer's network, as it reaches the internet.
+The PC's firewall has to let Sunshine's ports through from the Denlight server: TCP 47984, 47989, 47990 and 48010, and UDP 47998 to 48010. Sunshine's installer opens them on Windows. The Denlight server has to reach the PC directly, so both need to be on the same home network. If Denlight runs in Kubernetes or Docker, it reaches the PC through its computer's network, as it reaches the internet.
 
 ### Playing
 
-Choose **Steam** under **PC games**, in the web app or at the top of a Games library in the Lusoria apps, as with a Steam container. Steam's Big Picture opens on the PC, at 1080p and 60 frames a second, and streams to you; pick and play games with your controller. **Select** and **Start** together press the Xbox button, which opens Steam's menu. Closing the player closes Big Picture on the PC.
+Choose **Steam** under **PC games**, in the web app or at the top of a Games library in the Denlight apps, as with a Steam container. Steam's Big Picture opens on the PC, at 1080p and 60 frames a second, and streams to you; pick and play games with your controller. **Select** and **Start** together press the Xbox button, which opens Steam's menu. Closing the player closes Big Picture on the PC.
 
-The PC plays one game for one person at a time, and not while someone else streams from it with Moonlight. While you play, the game shows on the PC's own screen too, as Sunshine streams what's on it. To stop playing on the PC, remove it under **Steam**: Lusoria asks the PC to forget it too.
+The PC plays one game for one person at a time, and not while someone else streams from it with Moonlight. While you play, the game shows on the PC's own screen too, as Sunshine streams what's on it. To stop playing on the PC, remove it under **Steam**: Denlight asks the PC to forget it too.
 
 | Server setting | Default | What it's for |
 | --- | --- | --- |
-| `LUSORIA_PCREMOTE` | `/usr/lib/lusoria/pcremote/lusoria-pcremote` in the image | Where the bridge to Sunshine is; `off` to not offer Steam on a PC. |
+| `DENLIGHT_PCREMOTE` | `/usr/lib/denlight/pcremote/denlight-pcremote` in the image | Where the bridge to Sunshine is; `off` to not offer Steam on a PC. |
 <!-- /since -->
 
 <!-- since: v0.2.11 -->
 ## PlayStation Remote Play (preview)
 
-Lusoria can also play your own PS5 or PS4 on your home network, with Remote Play, the way Sony's Remote Play app does. The game runs on the console. Lusoria receives its picture and sound and streams them to your player like any other game, and your controller works as the console's controller. The stream goes from the console to the Lusoria server to your player, all on your home network, and never through Sony's servers or anyone else's.
+Denlight can also play your own PS5 or PS4 on your home network, with Remote Play, the way Sony's Remote Play app does. The game runs on the console. Denlight receives its picture and sound and streams them to your player like any other game, and your controller works as the console's controller. The stream goes from the console to the Denlight server to your player, all on your home network, and never through Sony's servers or anyone else's.
 
-It's built on [chiaki-ng](https://github.com/streetpea/chiaki-ng), the open-source Remote Play client, and isn't made or endorsed by Sony. The Lusoria server image has it built in. Other installs don't have it yet.
+It's built on [chiaki-ng](https://github.com/streetpea/chiaki-ng), the open-source Remote Play client, and isn't made or endorsed by Sony. The Denlight server image has it built in. Other installs don't have it yet.
 
 ### Setting it up
 
@@ -319,52 +319,52 @@ An admin does this once, from **Games** in the web app, under **PlayStation**:
 
 ![PlayStation on the Games page: two paired consoles, one on and one in rest mode, and the form to pair another](../images/playstation.webp)
 
-1. **Sign in to PlayStation.** Pairing needs your PSN account ID, which Sony doesn't show anywhere. Choose **Open PlayStation sign-in**, sign in on Sony's own page, and when the page shows the word "redirect", copy the address from your browser's address bar and paste it into Lusoria. Lusoria asks Sony for your account ID once and keeps only the ID: never your password, and not the sign-in. If you already know your account ID (12 letters and numbers ending in `=`), choose **I have my account ID** and paste it instead.
-2. **Pair the console.** On a PS5, open **Settings → System → Remote Play** and turn on **Enable Remote Play**, then choose **Pair Device**: the console shows an 8-digit code. On a PS4, open **Settings → Remote Play Connection Settings**, turn on **Enable Remote Play**, then choose **Add Device**. In Lusoria, enter the console's IP address (on the console under **Settings → Network → Connection Status**), pick PS5 or PS4, type the code and choose **Pair**.
-3. To have Lusoria turn the console on from rest mode, set the console's rest mode to stay connected to the internet and to allow turning it on from the network (on a PS5: **Settings → System → Power Saving → Features Available in Rest Mode**).
+1. **Sign in to PlayStation.** Pairing needs your PSN account ID, which Sony doesn't show anywhere. Choose **Open PlayStation sign-in**, sign in on Sony's own page, and when the page shows the word "redirect", copy the address from your browser's address bar and paste it into Denlight. Denlight asks Sony for your account ID once and keeps only the ID: never your password, and not the sign-in. If you already know your account ID (12 letters and numbers ending in `=`), choose **I have my account ID** and paste it instead.
+2. **Pair the console.** On a PS5, open **Settings → System → Remote Play** and turn on **Enable Remote Play**, then choose **Pair Device**: the console shows an 8-digit code. On a PS4, open **Settings → Remote Play Connection Settings**, turn on **Enable Remote Play**, then choose **Add Device**. In Denlight, enter the console's IP address (on the console under **Settings → Network → Connection Status**), pick PS5 or PS4, type the code and choose **Pair**.
+3. To have Denlight turn the console on from rest mode, set the console's rest mode to stay connected to the internet and to allow turning it on from the network (on a PS5: **Settings → System → Power Saving → Features Available in Rest Mode**).
 
-Give the console a fixed IP address in your router, so it keeps the address you paired it at. The Lusoria server has to reach the console directly, so both need to be on the same home network. If Lusoria runs in Kubernetes or Docker, the server reaches the console through its computer's network, as it reaches the internet.
+Give the console a fixed IP address in your router, so it keeps the address you paired it at. The Denlight server has to reach the console directly, so both need to be on the same home network. If Denlight runs in Kubernetes or Docker, the server reaches the console through its computer's network, as it reaches the internet.
 
 ### Playing
 
-Choose **Play** next to the console. If it's in rest mode, Lusoria wakes it first, which takes a PS5 about 20 seconds. The PlayStation is shown at up to 1080p and 60 frames a second (720p from a PS4 that isn't a Pro).
+Choose **Play** next to the console. If it's in rest mode, Denlight wakes it first, which takes a PS5 about 20 seconds. The PlayStation is shown at up to 1080p and 60 frames a second (720p from a PS4 that isn't a Pro).
 
 Your controller's buttons are where they are on a PlayStation controller: the bottom face button is Cross, the right one Circle. **Select** presses the touchpad, and **Select** and **Start** together press the **PS** button. With a keyboard, the keys stand in for a controller as they do for console games.
 
 Only one person can play a console at a time, and not while Sony's own Remote Play app is using it. If the console asks for a login passcode, turn the passcode off for that user on the console. Closing the player ends Remote Play; the game keeps running on the console.
 
-If starting says Microsoft can't reach the console (**WaitingForServerToRegister**), the Xbox hasn't checked in with Microsoft's servers. Lusoria asks again for about half a minute, since a console that just woke can take that long. If it still fails, restart the Xbox from **Settings → General → Power options → Restart now**, wait until it's signed in, and check that **Enable remote features** is still on. **Test remote play** on that settings page checks the console's side.
+If starting says Microsoft can't reach the console (**WaitingForServerToRegister**), the Xbox hasn't checked in with Microsoft's servers. Denlight asks again for about half a minute, since a console that just woke can take that long. If it still fails, restart the Xbox from **Settings → General → Power options → Restart now**, wait until it's signed in, and check that **Enable remote features** is still on. **Test remote play** on that settings page checks the console's side.
 
-From app 1.0.50, the iPhone, iPad and Android apps, Apple TV, Android TV, Fire TV, and Samsung and LG TVs play your paired consoles too: they're at the top of each Games library, under **PlayStation**, beside PC games. Choose a console to play it; Lusoria wakes it first if it's resting, which can take a minute. As in the web app, only admins see them. Signing in to PlayStation and pairing stay in the web app.
+From app 1.0.50, the iPhone, iPad and Android apps, Apple TV, Android TV, Fire TV, and Samsung and LG TVs play your paired consoles too: they're at the top of each Games library, under **PlayStation**, beside PC games. Choose a console to play it; Denlight wakes it first if it's resting, which can take a minute. As in the web app, only admins see them. Signing in to PlayStation and pairing stay in the web app.
 
 Server 0.2.10 left the PlayStation bridge out of its builds by mistake, so PlayStation needs a server from 0.2.11 on.
 
 | Server setting | Default | What it's for |
 | --- | --- | --- |
-| `LUSORIA_PSREMOTE` | `/usr/lib/lusoria/psremote/lusoria-psremote` in the image | Where the PlayStation bridge is; `off` to not offer PlayStation. |
+| `DENLIGHT_PSREMOTE` | `/usr/lib/denlight/psremote/denlight-psremote` in the image | Where the PlayStation bridge is; `off` to not offer PlayStation. |
 <!-- /since -->
 
 <!-- since: v0.2.11 -->
 ## Xbox remote play (preview)
 
-Lusoria can also play your own Xbox Series X|S or Xbox One, with the console's remote play, the way the Xbox app does. The game runs on the console. Lusoria receives its picture and sound and streams them to your player like any other game, and your controller works as the console's controller.
+Denlight can also play your own Xbox Series X|S or Xbox One, with the console's remote play, the way the Xbox app does. The game runs on the console. Denlight receives its picture and sound and streams them to your player like any other game, and your controller works as the console's controller.
 
-Microsoft's servers start each session and tell the console and the Lusoria server how to reach each other, as they do for the Xbox app. The picture and sound then come straight from the console to the Lusoria server on your home network, and on to your player. Lusoria talks to the remote play servers the way xbox.com's own player does; it isn't made or endorsed by Microsoft. It needs nothing else installed: every Lusoria server has it.
+Microsoft's servers start each session and tell the console and the Denlight server how to reach each other, as they do for the Xbox app. The picture and sound then come straight from the console to the Denlight server on your home network, and on to your player. Denlight talks to the remote play servers the way xbox.com's own player does; it isn't made or endorsed by Microsoft. It needs nothing else installed: every Denlight server has it.
 
 ### Setting it up
 
 1. On the Xbox, open **Settings → Devices & connections → Remote features** and turn on **Enable remote features**. Under **Power options**, choose **Sleep**, so remote play can turn the console on. Stay signed in on the console with the account you'll use.
-2. An admin signs Lusoria in once, from **Games** in the web app, under **Xbox**: choose **Sign in**, then open [microsoft.com/link](https://www.microsoft.com/link) on any phone or computer, type the code Lusoria shows and sign in with the Microsoft account your Xbox uses. Lusoria keeps the sign-in on your server so it can start remote play later; it never sees your password. **Sign out of Xbox** forgets it.
+2. An admin signs Denlight in once, from **Games** in the web app, under **Xbox**: choose **Sign in**, then open [microsoft.com/link](https://www.microsoft.com/link) on any phone or computer, type the code Denlight shows and sign in with the Microsoft account your Xbox uses. Denlight keeps the sign-in on your server so it can start remote play later; it never sees your password. **Sign out of Xbox** forgets it.
 
 The account's consoles that have remote features on then show under **Xbox**, with whether each is on, asleep or off.
 
 ### Playing
 
-Choose **Play** next to the console. Lusoria turns it on first, as the Xbox app's **Turn on** does, so starting can take up to a minute. That needs the console in **Sleep**: one set to **Shutdown (energy saving)** shows as off and has to be turned on by hand. The Xbox streams at 1080p and 60 frames a second.
+Choose **Play** next to the console. Denlight turns it on first, as the Xbox app's **Turn on** does, so starting can take up to a minute. That needs the console in **Sleep**: one set to **Shutdown (energy saving)** shows as off and has to be turned on by hand. The Xbox streams at 1080p and 60 frames a second.
 
 Your controller's buttons are where they are on an Xbox controller: the bottom face button is A, the right one B. **Select** is **View**, **Start** is **Menu**, and **Select** and **Start** together press the **Xbox** button. In the apps, the controller's own Xbox or home button does too. With a keyboard, the keys stand in for a controller as they do for console games.
 
-Only one person can play a console at a time, and not while the Xbox app or xbox.com is streaming from it. The Lusoria server has to reach the console directly, so both need to be on the same home network. Closing the player ends remote play; the game keeps running on the console.
+Only one person can play a console at a time, and not while the Xbox app or xbox.com is streaming from it. The Denlight server has to reach the console directly, so both need to be on the same home network. Closing the player ends remote play; the game keeps running on the console.
 
 From app 1.0.50, the iPhone, iPad and Android apps, Apple TV, Android TV, Fire TV, and Samsung and LG TVs play the account's consoles too: they're at the top of each Games library, under **Xbox**, beside PC games and PlayStation. As in the web app, only admins see them. Signing in stays in the web app.
 <!-- /since -->

@@ -52,7 +52,7 @@ export function Integrations() {
 }
 
 // Box Office finds and downloads movies and shows, and answers as Radarr and
-// Sonarr, so connecting it points both of those at it. Lusoria looks for it
+// Sonarr, so connecting it points both of those at it. Denlight looks for it
 // on its own, also on the home network, and fills in its address; only the
 // API key has to be typed, and the steps say where it is.
 function BoxOfficeCard({ saved }: { saved: BoxOfficeConnection }) {
@@ -68,7 +68,7 @@ function BoxOfficeCard({ saved }: { saved: BoxOfficeConnection }) {
   const refresh = () => {
     for (const key of ['boxoffice', 'integrations', 'requestOptions', 'upcoming', 'notification-settings']) qc.invalidateQueries({ queryKey: [key] })
   }
-  // Until it's connected, Lusoria looks for Box Office as soon as Settings
+  // Until it's connected, Denlight looks for Box Office as soon as Settings
   // opens, on the usual addresses and the home network, and fills in what
   // it finds. The admin can still change it.
   const find = useQuery({ queryKey: ['boxoffice-find'], queryFn: api.findBoxOffice, enabled: !linked, staleTime: 5 * 60_000, retry: false })
@@ -649,7 +649,7 @@ function BoxOfficeNotifications() {
   const { data } = useQuery({
     queryKey: ['notification-settings'],
     queryFn: api.notificationSettings,
-    // Lusoria checks within half a minute of a connection changing.
+    // Denlight checks within half a minute of a connection changing.
     refetchInterval: (q) => (q.state.data?.boxOffice.length ? false : 15_000),
   })
   const save = useMutation({

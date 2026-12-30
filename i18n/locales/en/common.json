@@ -266,7 +266,7 @@
       "description": "Warm paper white with coral, for a bright room."
     },
     "matinee": {
-      "name": "Lusoria",
+      "name": "Denlight",
       "description": "Warm theatre dark with a coral accent. The house look."
     },
     "sci-fi": {
@@ -427,7 +427,7 @@
     "instrumental": "Instrumental",
     "lyricsFromLrclib": "Lyrics from LRCLIB",
     "gapless": "Play without gaps",
-    "gaplessHeard": "Lusoria heard these songs run into each other, so they play without gaps.",
+    "gaplessHeard": "Denlight heard these songs run into each other, so they play without gaps.",
     "gaplessOn": "Plays without gaps",
     "gaplessOff": "Plays with gaps between songs"
   },
@@ -587,7 +587,7 @@
     "intro": "Watch this with friends or family on other devices. Play, pause and skipping stay in step for everyone.",
     "start": "Start Watch together",
     "share": "Send this code or link to whoever's joining.",
-    "shareText": "Join me on Lusoria with code {{code}}",
+    "shareText": "Join me on Denlight with code {{code}}",
     "copyLink": "Copy link",
     "copied": "Copied",
     "watchingWith_one": "Watching together: {{count}} person",
@@ -679,7 +679,7 @@
   "why": {
     "title": "Why it buffered",
     "slowDisk": "Your server is slow to read this file right now (one piece took {{seconds}} seconds), as happens with a busy network drive. It usually catches up by itself.",
-    "slowConvert": "Your server can’t convert this video fast enough to play smoothly (it manages {{speed}}× speed). Pause for a minute to let it get ahead, or pick a lower quality. Next time Lusoria starts it lighter.",
+    "slowConvert": "Your server can’t convert this video fast enough to play smoothly (it manages {{speed}}× speed). Pause for a minute to let it get ahead, or pick a lower quality. Next time Denlight starts it lighter.",
     "slowConnection": "Your connection to the server is too slow for this video right now ({{have}} Mbps, and it needs {{need}} Mbps). Pick a lower quality, or move closer to the Wi-Fi.",
     "unknown": "Your server and connection looked fine, so the network probably dropped for a moment. It should carry on by itself.",
     "noSpace": "Your server ran out of room to convert this video. Ask whoever runs it to free up some disk space.",

@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/store"
-	"github.com/yeixio/lusoria/internal/stream"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/stream"
 )
 
 // GET /items/{id}/audio sends a song as an endless 16-bit 44.1 kHz stereo

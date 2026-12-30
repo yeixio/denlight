@@ -15,12 +15,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/mediabridge"
+	"github.com/yeixio/denlight/internal/mediabridge"
 )
 
-// Bridge runs lusoria-pcremote.
+// Bridge runs denlight-pcremote.
 type Bridge struct {
-	// Path is lusoria-pcremote's.
+	// Path is denlight-pcremote's.
 	Path string
 }
 
@@ -91,9 +91,9 @@ func (b *Bridge) Play(ctx context.Context, c *Client, pc PC, app int, set Settin
 	}
 	cmd := exec.Command(b.Path, "play", pc.Host, strconv.Itoa(set.Width), strconv.Itoa(set.Height), strconv.Itoa(set.FPS), strconv.Itoa(set.Bitrate))
 	cmd.Env = append(os.Environ(),
-		"LUSORIA_PC_APPVERSION="+info.AppVersion, "LUSORIA_PC_GFEVERSION="+info.GfeVersion,
-		"LUSORIA_PC_RTSP="+rtsp, "LUSORIA_PC_CODECS="+strconv.Itoa(info.Codecs),
-		"LUSORIA_PC_RIKEY="+hex.EncodeToString(key), "LUSORIA_PC_RIKEYID="+strconv.FormatUint(uint64(keyID), 10))
+		"DENLIGHT_PC_APPVERSION="+info.AppVersion, "DENLIGHT_PC_GFEVERSION="+info.GfeVersion,
+		"DENLIGHT_PC_RTSP="+rtsp, "DENLIGHT_PC_CODECS="+strconv.Itoa(info.Codecs),
+		"DENLIGHT_PC_RIKEY="+hex.EncodeToString(key), "DENLIGHT_PC_RIKEYID="+strconv.FormatUint(uint64(keyID), 10))
 	quit := func() {
 		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()

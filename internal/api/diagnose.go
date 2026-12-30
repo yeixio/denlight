@@ -7,9 +7,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/diagnose"
-	"github.com/yeixio/lusoria/internal/store"
-	"github.com/yeixio/lusoria/internal/stream"
+	"github.com/yeixio/denlight/internal/diagnose"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/stream"
 )
 
 // Why playback buffers (see internal/diagnose): players report a stall

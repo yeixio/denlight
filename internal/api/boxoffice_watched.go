@@ -7,28 +7,28 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/arr"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/arr"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Box Office can clear out titles that have been watched (its clean-up
-// rules), and only Lusoria knows what has been. So when Radarr or Sonarr
-// goes to a Box Office that says it takes the report ("watched"), Lusoria
+// rules), and only Denlight knows what has been. So when Radarr or Sonarr
+// goes to a Box Office that says it takes the report ("watched"), Denlight
 // tells it, for each movie or show, how many people have played it, how
 // many have finished it, and when, and how far into a show anyone has got
 // (so Box Office can fetch the next episodes as they're watched): counts,
-// never who. Lusoria deletes
+// never who. Denlight deletes
 // nothing itself, and real Radarr and Sonarr are told nothing.
 
 const (
-	// watchedLook is how often Lusoria works out what has been watched.
+	// watchedLook is how often Denlight works out what has been watched.
 	watchedLook = 15 * time.Minute
 	// watchedResend is how often it reports even when nothing has changed,
 	// so Box Office knows the report is current.
 	watchedResend = 6 * time.Hour
 )
 
-// watchReports is what Lusoria last told each Box Office.
+// watchReports is what Denlight last told each Box Office.
 type watchReports struct {
 	mu     sync.Mutex
 	looked time.Time

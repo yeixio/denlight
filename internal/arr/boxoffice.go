@@ -9,7 +9,7 @@ import (
 )
 
 // Box Office (github.com/yeixio/boxoffice) answers as Radarr and Sonarr,
-// and adds a feed of what happens to its downloads, so Lusoria can tell
+// and adds a feed of what happens to its downloads, so Denlight can tell
 // people when what they asked for is on its way or ready.
 
 // BoxOfficeNotification is one entry in Box Office's feed.
@@ -55,7 +55,7 @@ func (c *Client) BoxOfficeNotifications(ctx context.Context, after int64) (BoxOf
 	return f, err
 }
 
-// Box Office's Discover rows, which Lusoria's Discover tab shows in place
+// Box Office's Discover rows, which Denlight's Discover tab shows in place
 // of Overseerr's when Box Office is connected: what's trending, popular and
 // coming soon on TMDB, and titles like a given one. Its status says
 // "discover" when it has them.
@@ -135,8 +135,8 @@ type BoxOfficeRequest struct {
 }
 
 // BoxOfficeAsk files a request on Box Office's Requests page for the
-// Lusoria account named user. approved says it's to be added at once
-// (Lusoria lets this person add titles); profile is a quality profile, or
+// Denlight account named user. approved says it's to be added at once
+// (Denlight lets this person add titles); profile is a quality profile, or
 // 0. Box Office's rules, such as weekly limits, come back as an *Error
 // with Status 422 and the words for the person in Reason.
 func (c *Client) BoxOfficeAsk(ctx context.Context, user string, tmdbID int, approved bool, profile int) (BoxOfficeRequest, error) {
@@ -179,7 +179,7 @@ func (c *Client) BoxOfficeWithdraw(ctx context.Context, id int64) error {
 }
 
 // Box Office's clean-up rules go by what has been watched, which only
-// Lusoria knows. Its status says "watched" when it takes the report.
+// Denlight knows. Its status says "watched" when it takes the report.
 
 // BoxOfficeWatched is how much one title has been watched, by everyone
 // together: counts of people, never who.

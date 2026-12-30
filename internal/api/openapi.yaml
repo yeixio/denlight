@@ -1,11 +1,11 @@
 openapi: 3.1.0
 info:
-  title: Lusoria API
+  title: Denlight API
   version: "1"
-  summary: The HTTP API that the web player and Lusoria's apps use.
+  summary: The HTTP API that the web player and Denlight's apps use.
   description: |
-    Every path here is under `/api/v1` on a Lusoria server, for example
-    `https://lusoria.example.com/api/v1/home`.
+    Every path here is under `/api/v1` on a Denlight server, for example
+    `https://denlight.example.com/api/v1/home`.
 
     **Compatibility.** Within v1, changes only add things: new endpoints, new
     optional request fields and new response fields. Clients ignore response
@@ -28,7 +28,7 @@ info:
 
     **Languages.** Titles, descriptions and taglines come in the language the
     current profile picked (`PUT /me/language`) or, until it picks one, the
-    first of the device's languages in `Accept-Language` that Lusoria has
+    first of the device's languages in `Accept-Language` that Denlight has
     (`GET /languages`), where TMDB has a translation; otherwise as they are.
 
     **Errors** are JSON `{"error": "message", "code": "message_code"}`, with
@@ -50,7 +50,7 @@ paths:
       description: |
         Players ask this when playback breaks off. `state` is `restarting`
         while the server shuts down for an update or a restart (every answer
-        then also has the header `Lusoria-Restarting: 1`). `bootId` changes
+        then also has the header `Denlight-Restarting: 1`). `bootId` changes
         each time the server starts: the same one as before means only the
         connection dropped, a new one that the server restarted, and a new
         `version` besides that it was updated.
@@ -74,7 +74,7 @@ paths:
       description: |
         For an app that found an address through the connect service. Send a
         random nonce (16 to 64 bytes); the server signs
-        `"lusoria-server-proof v1\n" + host + "\n" + nonce` with its key,
+        `"denlight-server-proof v1\n" + host + "\n" + nonce` with its key,
         where host is the address the request was made to, without `:443`.
         Check that the key's id (connect.ID) is the `serverId` you saved and
         that the signature checks out before sending a token. The server only
@@ -106,7 +106,7 @@ paths:
   /server:
     get:
       summary: What this server is
-      description: Apps call this first to check that an address is a Lusoria server and which API it speaks.
+      description: Apps call this first to check that an address is a Denlight server and which API it speaks.
       security: []
       responses:
         "200":
@@ -215,8 +215,8 @@ paths:
                 properties:
                   deviceCode: { type: string, description: Secret. Keep it on the device and send it when polling. }
                   userCode: { type: string, example: WXYZ-2345, description: What the person types. }
-                  verificationUrl: { type: string, example: https://lusoria.example.com/link }
-                  verificationUrlComplete: { type: string, example: "https://lusoria.example.com/link?code=WXYZ2345" }
+                  verificationUrl: { type: string, example: https://denlight.example.com/link }
+                  verificationUrlComplete: { type: string, example: "https://denlight.example.com/link?code=WXYZ2345" }
                   expiresIn: { type: integer, description: Seconds until the code expires. }
                   interval: { type: integer, description: Seconds to wait between polls. }
   /auth/device/token:
@@ -586,7 +586,7 @@ paths:
                 type: object
                 required: [default, themes]
                 properties:
-                  default: { type: string, example: lusoria, description: What people see until they pick their own. }
+                  default: { type: string, example: denlight, description: What people see until they pick their own. }
                   themes:
                     type: array
                     items: { $ref: "#/components/schemas/Theme" }
@@ -776,7 +776,7 @@ paths:
     post:
       summary: Put the server's settings back to their defaults (admins only)
       description: |
-        Resets how Lusoria behaves: streaming and transcoding, content
+        Resets how Denlight behaves: streaming and transcoding, content
         options, Box Office options, the default theme, library watching
         and rescans, media analysis and alert rules. Keeps libraries,
         accounts, keys, connections, alert email and webhooks, remote
@@ -797,9 +797,9 @@ paths:
 
   /settings/connect/plans:
     get:
-      summary: What Lusoria Connect costs (admins only)
+      summary: What Denlight Connect costs (admins only)
       description: |
-        Lusoria Connect is the paid service that lets the apps find this
+        Denlight Connect is the paid service that lets the apps find this
         server after its public address changes (docs/connect.md). 404 when
         the server uses a service that needs no subscription.
       responses:
@@ -820,7 +820,7 @@ paths:
                         interval: { type: string, enum: [month, year] }
   /settings/connect/subscribe:
     post:
-      summary: Start buying Lusoria Connect for this server (admins only)
+      summary: Start buying Denlight Connect for this server (admins only)
       description: Opens a checkout; open `url` for the person to pay. `remote.connect` in the settings says when it's active.
       requestBody:
         required: true
@@ -838,7 +838,7 @@ paths:
               schema: { type: object, properties: { url: { type: string } } }
   /settings/connect/manage:
     post:
-      summary: Change the card or cancel Lusoria Connect (admins only)
+      summary: Change the card or cancel Denlight Connect (admins only)
       responses:
         "200":
           description: The billing page to open.
@@ -1362,7 +1362,7 @@ paths:
     post:
       summary: Add an emulator of your own, a libretro core (admins only)
       description: >-
-        The body is the core file itself, a Linux .so built for this server's kind of computer. Lusoria
+        The body is the core file itself, a Linux .so built for this server's kind of computer. Denlight
         loads it to ask which games it plays, and keeps it only if that works. It then plays those
         games, ahead of the built-in emulators. One with the same file name is replaced.
       parameters:
@@ -1407,8 +1407,8 @@ paths:
     get:
       summary: The PC games installed on the game host (admins only, preview)
       description: >-
-        A game host (lusoria-gamehost) runs beside Steam and plays its games for Lusoria, which streams
-        them like emulated games. Set it up with LUSORIA_GAME_HOST and LUSORIA_GAME_HOST_TOKEN.
+        A game host (denlight-gamehost) runs beside Steam and plays its games for Denlight, which streams
+        them like emulated games. Set it up with DENLIGHT_GAME_HOST and DENLIGHT_GAME_HOST_TOKEN.
       responses:
         "200":
           description: The games, by name.
@@ -1441,7 +1441,7 @@ paths:
     get:
       summary: PlayStation Remote Play, the paired consoles and whether each is on (admins only, preview)
       description: >-
-        Lusoria plays a PS4 or PS5 on the home network with Remote Play (lusoria-psremote, built on chiaki-ng)
+        Denlight plays a PS4 or PS5 on the home network with Remote Play (denlight-psremote, built on chiaki-ng)
         and streams it like any game: start it with POST /games/play and playstation set to a console's id.
         The console's stream stays on the home network. Not made or endorsed by Sony.
       responses:
@@ -1522,7 +1522,7 @@ paths:
     get:
       summary: Xbox remote play, the signed-in account's consoles and whether each is on (admins only, preview)
       description: >-
-        Lusoria plays an Xbox Series X|S or Xbox One that has remote play on and streams it like any game: start it
+        Denlight plays an Xbox Series X|S or Xbox One that has remote play on and streams it like any game: start it
         with POST /games/play and xbox set to a console's id. Microsoft's servers start the session; the picture then
         comes straight from the console. Not made or endorsed by Microsoft.
       responses:
@@ -1534,7 +1534,7 @@ paths:
                 type: object
                 properties:
                   available: { type: boolean, description: Whether this server can play an Xbox. }
-                  signedIn: { type: boolean, description: Whether Lusoria is signed in to an Xbox account. }
+                  signedIn: { type: boolean, description: Whether Denlight is signed in to an Xbox account. }
                   gamertag: { type: string }
                   signIn:
                     type: object
@@ -1557,22 +1557,22 @@ paths:
   /games/xbox/signin:
     post:
       summary: Start signing in to Xbox (admins only, preview)
-      description: Returns a code for the admin to type at microsoft.com/link. Lusoria waits for them and keeps only the sign-in's refresh token, on the server.
+      description: Returns a code for the admin to type at microsoft.com/link. Denlight waits for them and keeps only the sign-in's refresh token, on the server.
       responses:
         "200": { description: "The code, as signIn in GET /games/xbox." }
         "502": { description: "Microsoft didn't answer." }
   /games/xbox/account:
     delete:
-      summary: Sign Lusoria out of Xbox (admins only)
+      summary: Sign Denlight out of Xbox (admins only)
       responses:
         "204": { description: Signed out. }
   /games/steampc:
     get:
       summary: Steam on a PC you already have, through Sunshine (admins only, preview)
       description: >-
-        Lusoria plays Steam's Big Picture on a gaming PC running Sunshine on the home network, as Moonlight does
-        (lusoria-pcremote, built on moonlight-common-c), and streams it like any game: steam on POST /games/play
-        plays it once a PC is paired. When both a Steam PC and a game host (LUSORIA_GAME_HOST) are set up, the PC
+        Denlight plays Steam's Big Picture on a gaming PC running Sunshine on the home network, as Moonlight does
+        (denlight-pcremote, built on moonlight-common-c), and streams it like any game: steam on POST /games/play
+        plays it once a PC is paired. When both a Steam PC and a game host (DENLIGHT_GAME_HOST) are set up, the PC
         is played.
       responses:
         "200":
@@ -1591,7 +1591,7 @@ paths:
                       name: { type: string }
                       host: { type: string }
                       port: { type: integer, description: "Sunshine's port, 47989 unless changed." }
-                      state: { type: string, enum: [ready, busy, "off", unpaired], description: "Ready, streaming to someone, not answering, or no longer knows Lusoria." }
+                      state: { type: string, enum: [ready, busy, "off", unpaired], description: "Ready, streaming to someone, not answering, or no longer knows Denlight." }
                       error: { type: string }
                   pairing:
                     type: object
@@ -1603,7 +1603,7 @@ paths:
                       state: { type: string, enum: [waiting, paired, failed] }
                       error: { type: string }
     delete:
-      summary: Forget the paired Steam PC, and have it forget Lusoria if it answers (admins only)
+      summary: Forget the paired Steam PC, and have it forget Denlight if it answers (admins only)
       responses:
         "204": { description: Forgotten. }
   /games/steampc/find:
@@ -1787,9 +1787,9 @@ paths:
     post:
       summary: What an import would bring over (admins only)
       description: >
-        Reads the other server's data and matches its files to Lusoria's by
+        Reads the other server's data and matches its files to Denlight's by
         path, after the path changes given. Suggests path changes that would
-        match more files, and the Lusoria account or profile each of its
+        match more files, and the Denlight account or profile each of its
         accounts most likely is.
       requestBody:
         content:
@@ -1814,8 +1814,8 @@ paths:
                         watched: { type: integer }
                         inProgress: { type: integer }
                         rated: { type: integer }
-                        found: { type: integer, description: How many of those Lusoria has. }
-                        suggested: { type: integer, description: "A Lusoria account or profile id, or 0." }
+                        found: { type: integer, description: How many of those Denlight has. }
+                        suggested: { type: integer, description: "A Denlight account or profile id, or 0." }
                   viewers:
                     type: array
                     items:
@@ -1826,7 +1826,7 @@ paths:
                         profileOf: { type: string }
                   files: { type: integer }
                   matched: { type: integer }
-                  unmatched: { type: array, items: { type: string }, description: A few files Lusoria doesn't have. }
+                  unmatched: { type: array, items: { type: string }, description: A few files Denlight doesn't have. }
                   suggested: { type: array, items: { $ref: "#/components/schemas/PathChange" } }
                   collections: { type: integer }
                   posters: { type: integer }
@@ -1836,7 +1836,7 @@ paths:
       summary: Start an import (admins only)
       description: >
         Runs in the background; GET /import follows it. Watched marks and
-        places only replace Lusoria's when the other server's are newer, and
+        places only replace Denlight's when the other server's are newer, and
         collections are added to rather than made twice, so it's safe to run
         again.
       requestBody:
@@ -1886,7 +1886,7 @@ paths:
       summary: Whether this server's HTTPS uses post-quantum encryption (admins only)
       description: >
         Checks the remote access port with an in-memory handshake, and
-        connects to the address set with LUSORIA_PUBLIC_URL and to the HTTPS
+        connects to the address set with DENLIGHT_PUBLIC_URL and to the HTTPS
         address the request came through (X-Forwarded-Proto/Host) the way an
         up-to-date browser would, then reports the key exchange each agreed
         on. Only the handshake happens. Results are kept for two minutes.
@@ -2080,7 +2080,7 @@ paths:
     post:
       summary: Restore a backup at the next start (admins only)
       description: |
-        The backup replaces the database the next time Lusoria starts. The
+        The backup replaces the database the next time Denlight starts. The
         database as it was then is kept as a backup first.
       responses:
         "200":
@@ -2088,11 +2088,11 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Backups" }
-        "400": { description: The file isn't a Lusoria database. }
+        "400": { description: The file isn't a Denlight database. }
         "404": { description: No such backup. }
   /admin/database:
     get:
-      summary: Which database Lusoria uses, and any move (admins only)
+      summary: Which database Denlight uses, and any move (admins only)
       description: |
         The database in use (a PostgreSQL URL without its password, or a
         SQLite file), where it was moved from, a move waiting for the next
@@ -2106,10 +2106,10 @@ paths:
               schema: { $ref: "#/components/schemas/Database" }
   /admin/database/check:
     post:
-      summary: Check a database Lusoria could move to (admins only)
+      summary: Check a database Denlight could move to (admins only)
       description: |
         Connects to it and checks it isn't the one in use and has none of
-        Lusoria's data yet. Nothing is moved or changed.
+        Denlight's data yet. Nothing is moved or changed.
       requestBody:
         required: true
         content:
@@ -2117,7 +2117,7 @@ paths:
             schema: { $ref: "#/components/schemas/DatabaseMove" }
       responses:
         "200":
-          description: Lusoria can move there.
+          description: Denlight can move there.
           content:
             application/json:
               schema: { type: object, properties: { where: { type: string } } }
@@ -2128,7 +2128,7 @@ paths:
       description: |
         Checks the database as `/admin/database/check` does, then moves to
         it the next time the server starts, before anything else uses the
-        database: everything is copied through Lusoria's own schema, every
+        database: everything is copied through Denlight's own schema, every
         table's rows are counted in both, and the server switches over. The
         old database keeps its data. When the server can restart itself, it
         does so now (`restarting`, with the `bootId` of the run that stops).
@@ -2574,7 +2574,7 @@ paths:
     get:
       summary: The one thing to play for what someone asked for out loud
       description: |
-        For voice requests ("play Abbey Road on Lusoria") from Siri, Google
+        For voice requests ("play Abbey Road on Denlight") from Siri, Google
         Assistant and Android Auto. q is what was said, such as "Yesterday
         by the Beatles", "the album Thriller" or "The Hobbit audiobook", or
         just the title when the phone already split it up into kind,
@@ -4554,7 +4554,7 @@ paths:
       description: |
         Checks the app answers before saving. Leave `apiKey` out to keep the
         saved key; that only works for the saved address. Without
-        `qualityProfileId` or `rootFolder`, titles added from Lusoria get the
+        `qualityProfileId` or `rootFolder`, titles added from Denlight get the
         app's first profile and root folder.
       requestBody:
         required: true
@@ -4635,7 +4635,7 @@ paths:
         "502": { $ref: "#/components/responses/Error" }
     delete:
       summary: Forget the saved OMDb key (admins only)
-      description: Goes back to LUSORIA_OMDB_KEY, if it's set.
+      description: Goes back to DENLIGHT_OMDB_KEY, if it's set.
       responses:
         "200":
           description: Forgotten.
@@ -4675,7 +4675,7 @@ paths:
         "502": { $ref: "#/components/responses/Error" }
     delete:
       summary: Forget the saved Trakt app (admins only)
-      description: Goes back to LUSORIA_TRAKT_CLIENT_ID and LUSORIA_TRAKT_CLIENT_SECRET, if they're set.
+      description: Goes back to DENLIGHT_TRAKT_CLIENT_ID and DENLIGHT_TRAKT_CLIENT_SECRET, if they're set.
       responses:
         "200":
           description: Forgotten.
@@ -4824,7 +4824,7 @@ paths:
       description: |
         Asks the usual places whether Box Office is there, without a key: where
         Radarr or Sonarr already go, `boxoffice:7272` (its name in Kubernetes
-        or Docker Compose), this machine, and `boxoffice.` beside Lusoria's
+        or Docker Compose), this machine, and `boxoffice.` beside Denlight's
         own domain. Box Office says who it is at `GET /api/v1/status`.
       responses:
         "200":
@@ -5462,7 +5462,7 @@ paths:
     post:
       summary: Install or update a plugin (admins only)
       description: |
-        Send a `.lusoria-plugin` file as the body, or JSON with the `url` to
+        Send a `.denlight-plugin` file as the body, or JSON with the `url` to
         download it from. A new plugin is installed turned off. An update
         keeps the plugin on, unless it asks to reach hosts the admin didn't
         allow yet.
@@ -5486,7 +5486,7 @@ paths:
   /plugins/catalog:
     get:
       summary: The official plugins (admins only)
-      description: Fetched from the Lusoria website and kept for an hour.
+      description: Fetched from the Denlight website and kept for an hour.
       responses:
         "200":
           description: Official plugins.
@@ -5965,7 +5965,7 @@ components:
         version: { type: string }
         systems: { type: array, items: { type: string }, description: A built-in emulator's systems. }
         extensions: { type: array, items: { type: string }, example: [.sfc, .smc] }
-        builtIn: { type: boolean, description: It came with Lusoria and can't be removed. }
+        builtIn: { type: boolean, description: It came with Denlight and can't be removed. }
         error: { type: string, description: "Why an added emulator can't be used." }
     BackupSettings:
       type: object
@@ -5993,7 +5993,7 @@ components:
       type: object
       required: [to]
       properties:
-        to: { type: string, description: "A PostgreSQL URL (postgres://user:password@host:5432/lusoria) or a SQLite file's full path." }
+        to: { type: string, description: "A PostgreSQL URL (postgres://user:password@host:5432/denlight) or a SQLite file's full path." }
     Backups:
       type: object
       properties:
@@ -6192,7 +6192,7 @@ components:
         rules: { $ref: "#/components/schemas/AlertRules" }
         firing: { type: array, items: { $ref: "#/components/schemas/Alert" } }
         history: { type: array, items: { $ref: "#/components/schemas/Alert" }, description: The latest 50, newest first. }
-        links: { type: boolean, description: Alerts link to Server health (LUSORIA_PUBLIC_URL is set). }
+        links: { type: boolean, description: Alerts link to Server health (DENLIGHT_PUBLIC_URL is set). }
     MetricsSettings:
       type: object
       properties:
@@ -6201,7 +6201,7 @@ components:
         path: { type: string, example: /metrics }
     PathChange:
       type: object
-      description: Turns the start of the other server's paths into Lusoria's.
+      description: Turns the start of the other server's paths into Denlight's.
       properties:
         from: { type: string, example: /data }
         to: { type: string, example: /mnt/media }
@@ -6211,7 +6211,7 @@ components:
       properties:
         path: { type: string, description: "The other server's data folder, a folder above it, or its database, on this server. Empty uses the uploaded database." }
         changes: { type: array, items: { $ref: "#/components/schemas/PathChange" } }
-        accounts: { type: object, additionalProperties: { type: integer }, description: "For running: the other server's account ids mapped to Lusoria account or profile ids. Accounts left out are skipped." }
+        accounts: { type: object, additionalProperties: { type: integer }, description: "For running: the other server's account ids mapped to Denlight account or profile ids. Accounts left out are skipped." }
         watched: { type: boolean, description: Bring over watched marks and places to resume from. }
         collections: { type: boolean, description: Bring over collections, as shared collections. }
         posters: { type: boolean, description: Bring over posters someone uploaded there. }
@@ -6221,7 +6221,7 @@ components:
       properties:
         watched: { type: integer }
         inProgress: { type: integer }
-        kept: { type: integer, description: Left alone because they were watched more recently on Lusoria. }
+        kept: { type: integer, description: Left alone because they were watched more recently on Denlight. }
         collections: { type: integer }
         collectionItems: { type: integer }
         posters: { type: integer }
@@ -6366,7 +6366,7 @@ components:
       type: object
       properties:
         uuid: { type: string, description: "This server's own id, which never changes. Home Assistant tells servers apart by it." }
-        product: { type: string, const: lusoria }
+        product: { type: string, const: denlight }
         version: { type: string }
         apiVersion: { type: integer }
         needsSetup: { type: boolean }
@@ -6378,7 +6378,7 @@ components:
           type: string
           description: |
             Where the apps reach this server away from home: the address set
-            with `LUSORIA_PUBLIC_URL`, or the one remote access set up
+            with `DENLIGHT_PUBLIC_URL`, or the one remote access set up
             (`https://<public IP>:<port>`, with a certificate browsers and
             phones trust). Empty when there is none. Apps should remember it
             while at home and try it when the home address doesn't answer.
@@ -6470,7 +6470,7 @@ components:
           description: The best quality step Auto picks on mobile data away from home (players send network=cellular), or none. 720p by default. Since v0.2.14.
         theme:
           type: string
-          description: The theme everyone sees until they pick their own. `lusoria` by default.
+          description: The theme everyone sees until they pick their own. `denlight` by default.
         themeProblems:
           type: array
           readOnly: true
@@ -6492,7 +6492,7 @@ components:
         remote:
           type: object
           readOnly: true
-          description: How remote access is doing. Missing when the server can't offer it (`LUSORIA_REMOTE_ADDR=off`). Ignored in a `PUT`.
+          description: How remote access is doing. Missing when the server can't offer it (`DENLIGHT_REMOTE_ADDR=off`). Ignored in a `PUT`.
           properties:
             enabled: { type: boolean }
             state: { type: string, enum: [off, working, ready, failed] }
@@ -6508,7 +6508,7 @@ components:
             findable: { type: boolean, description: The connect service knows the current address, so apps away from home find the server after it changes. }
             connect:
               type: object
-              description: The Lusoria Connect subscription that pays for being findable. Missing when the server uses a service that needs none.
+              description: The Denlight Connect subscription that pays for being findable. Missing when the server uses a service that needs none.
               properties:
                 state: { type: string, enum: [none, checkout, active, ended], description: "`checkout`: a checkout is open, waiting for payment." }
                 until: { type: string, format: date-time, description: Paid up until, renewals included as they're paid. }
@@ -6528,7 +6528,7 @@ components:
         publicURL:
           type: string
           readOnly: true
-          description: The address set with `LUSORIA_PUBLIC_URL`, which apps use away from home. Ignored in a `PUT`.
+          description: The address set with `DENLIGHT_PUBLIC_URL`, which apps use away from home. Ignored in a `PUT`.
         publicURLHomeOnly:
           type: boolean
           readOnly: true
@@ -6544,11 +6544,11 @@ components:
         watchPollSeconds:
           type: integer
           readOnly: true
-          description: How often polled folders are checked (LUSORIA_WATCH_POLL_INTERVAL). Ignored in a `PUT`.
+          description: How often polled folders are checked (DENLIGHT_WATCH_POLL_INTERVAL). Ignored in a `PUT`.
         scanIntervalSeconds:
           type: integer
           readOnly: true
-          description: How often every library is rescanned in full, 0 for never (LUSORIA_SCAN_INTERVAL). Ignored in a `PUT`.
+          description: How often every library is rescanned in full, 0 for never (DENLIGHT_SCAN_INTERVAL). Ignored in a `PUT`.
         tmdb:
           type: object
           readOnly: true
@@ -6557,7 +6557,7 @@ components:
             source:
               type: string
               enum: [settings, environment, built-in, none]
-              description: Saved with `tmdbKey`, from `LUSORIA_TMDB_KEY`, built into the server, or no key at all.
+              description: Saved with `tmdbKey`, from `DENLIGHT_TMDB_KEY`, built into the server, or no key at all.
             hint: { type: string, description: The key's last four characters. }
         tmdbKey:
           type: string
@@ -6565,7 +6565,7 @@ components:
           description: |
             A TMDB API key or API Read Access Token to use from now on. It's
             checked with TMDB first (400 when TMDB turns it down, 502 when
-            TMDB can't be reached), then replaces `LUSORIA_TMDB_KEY` and any
+            TMDB can't be reached), then replaces `DENLIGHT_TMDB_KEY` and any
             built-in key, and every library is scanned to fill in what's
             missing. An empty string removes the saved key and goes back to
             those.
@@ -6699,7 +6699,7 @@ components:
         description: { type: string }
         author: { type: string }
         scheme: { type: string, enum: [dark, light], description: What the system's own controls should match. }
-        builtIn: { type: boolean, description: Ships with Lusoria, rather than a file an admin added. }
+        builtIn: { type: boolean, description: Ships with Denlight, rather than a file an admin added. }
         fonts:
           type: object
           properties:
@@ -6745,20 +6745,20 @@ components:
         shows: { type: boolean, description: Sonarr goes to Box Office. }
         url: { type: string }
         hasApiKey: { type: boolean }
-        id: { type: string, description: Box Office's id, from Lusoria's last check (every half a minute). }
+        id: { type: string, description: Box Office's id, from Denlight's last check (every half a minute). }
         error: { type: string, description: What went wrong at the last check. }
     BoxOfficeConfig:
       type: object
       properties:
         url: { type: string, description: "Box Office's address, such as http://boxoffice:7272." }
-        apiKey: { type: string, description: Under Box Office → Settings → Connect Lusoria. }
+        apiKey: { type: string, description: Under Box Office → Settings → Connect Denlight. }
     Integration:
       type: object
       properties:
         connected: { type: boolean }
         url: { type: string }
         hasApiKey: { type: boolean }
-        qualityProfileId: { type: integer, description: What titles added from Lusoria get by default. }
+        qualityProfileId: { type: integer, description: What titles added from Denlight get by default. }
         rootFolder: { type: string }
     IntegrationConfig:
       type: object
@@ -6862,7 +6862,7 @@ components:
         reason: { type: string, description: Why the copy there is bad. }
         seasonNumber: { type: integer, description: The episode a better or replacement copy is for. }
         episodeNumber: { type: integer }
-        boxOfficeId: { type: integer, description: "Its id on Box Office's Requests page, for a request filed with a Box Office that takes requests; Box Office decides it, and Lusoria passes on approvals, declines and deletes." }
+        boxOfficeId: { type: integer, description: "Its id on Box Office's Requests page, for a request filed with a Box Office that takes requests; Box Office decides it, and Denlight passes on approvals, declines and deletes." }
     Issue:
       type: object
       properties:
@@ -7036,7 +7036,7 @@ components:
           items:
             type: object
             properties:
-              reason: { type: string, description: 'Why, such as "arcade" (an arcade set, for an Arcade library) or "unknown" (not a game for a system Lusoria knows).' }
+              reason: { type: string, description: 'Why, such as "arcade" (an arcade set, for an Arcade library) or "unknown" (not a game for a system Denlight knows).' }
               group: { type: string, description: The folder under the library's that the files are in. }
               count: { type: integer }
               example: { type: string, description: One of the files, by name. }
@@ -7635,7 +7635,7 @@ components:
       properties:
         name: { type: string, examples: [Living room TV] }
         platform: { type: string, examples: [tvos] }
-        app: { type: string, examples: [Lusoria] }
+        app: { type: string, examples: [Denlight] }
         version: { type: string }
         commands: { type: array, items: { $ref: "#/components/schemas/CommandType" }, description: The commands this player takes; empty for none. }
         notifications: { type: boolean, description: "It shows notifications (GET /notifications), so the server pushes new ones to it as notify commands." }

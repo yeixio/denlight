@@ -4,7 +4,7 @@ package plugin
 
 import "errors"
 
-// Outside Lusoria (in a plugin's own tests, say) there's no server to ask.
+// Outside Denlight (in a plugin's own tests, say) there's no server to ask.
 // Package plugintest sets these to answer fetches and collect log lines.
 var (
 	TestFetch func(Request) (*Response, error)
@@ -21,5 +21,5 @@ func fetch(req Request) (*Response, error) {
 	if TestFetch != nil {
 		return TestFetch(req)
 	}
-	return nil, errors.New("Fetch only works inside Lusoria; in tests, answer it with plugintest.Network")
+	return nil, errors.New("Fetch only works inside Denlight; in tests, answer it with plugintest.Network")
 }

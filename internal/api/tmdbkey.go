@@ -6,19 +6,19 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/yeixio/lusoria/internal/metadata"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/metadata"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // SettingTMDBKey holds a TMDB key an admin entered in Settings. It wins over
-// LUSORIA_TMDB_KEY and a key built into the server; clearing it goes back to
+// DENLIGHT_TMDB_KEY and a key built into the server; clearing it goes back to
 // those.
 const SettingTMDBKey = "tmdb_api_key"
 
 // Where the TMDB key in use comes from (tmdbStatus.Source).
 const (
 	TMDBKeyFromSettings    = "settings"
-	TMDBKeyFromEnvironment = "environment" // LUSORIA_TMDB_KEY or --tmdb-key
+	TMDBKeyFromEnvironment = "environment" // DENLIGHT_TMDB_KEY or --tmdb-key
 	TMDBKeyBuiltIn         = "built-in"
 	TMDBKeyNone            = "none"
 )

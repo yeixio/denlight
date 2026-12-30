@@ -4,12 +4,12 @@ import (
 	"context"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/arr"
-	"github.com/yeixio/lusoria/internal/arr/arrtest"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/arr"
+	"github.com/yeixio/denlight/internal/arr/arrtest"
+	"github.com/yeixio/denlight/internal/store"
 )
 
-// Lusoria tells a Box Office that takes it what has been watched, as counts
+// Denlight tells a Box Office that takes it what has been watched, as counts
 // of people: movies to it as Radarr, shows as Sonarr. It says so again only
 // when something has changed.
 func TestWatchedReportedToBoxOffice(t *testing.T) {

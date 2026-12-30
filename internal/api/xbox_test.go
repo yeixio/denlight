@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/gamestream"
-	"github.com/yeixio/lusoria/internal/xboxremote"
+	"github.com/yeixio/denlight/internal/gamestream"
+	"github.com/yeixio/denlight/internal/xboxremote"
 )
 
 // fakeMicrosoft signs in and lists one console.

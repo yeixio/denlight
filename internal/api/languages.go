@@ -4,11 +4,11 @@ import (
 	"net/http"
 	"sync"
 
-	"github.com/yeixio/lusoria/i18n"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/i18n"
+	"github.com/yeixio/denlight/internal/store"
 )
 
-// Each profile can pick the language Lusoria shows it in, which follows it to
+// Each profile can pick the language Denlight shows it in, which follows it to
 // every device; until it does, each device uses its own (the browser's or
 // the phone's), sent as Accept-Language. Titles and descriptions from the
 // online match come in that language where TMDB has them (see

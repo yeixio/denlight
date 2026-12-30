@@ -140,7 +140,7 @@ func keyboardSpec() deviceSpec {
 	}
 	keys = append(keys, mouseButtons...)
 	return deviceSpec{
-		Name: "Lusoria Keyboard and Mouse",
+		Name: "Denlight Keyboard and Mouse",
 		// USB, a made-up vendor of our own.
 		Bus: 0x03, Vendor: 0x1209, Product: 0x4d4b, Version: 1,
 		Keys: keys,
@@ -154,7 +154,7 @@ func keyboardSpec() deviceSpec {
 // same pointer), but makes the desktop treat it as a pointer.
 func pointerSpec() deviceSpec {
 	return deviceSpec{
-		Name: "Lusoria Pointer",
+		Name: "Denlight Pointer",
 		Bus:  0x03, Vendor: 0x1209, Product: 0x4d50, Version: 1,
 		Keys: []uint16{btnLeft},
 		Abs:  []axisRange{{absX, 0, pointerMax, 0}, {absY, 0, pointerMax, 0}},

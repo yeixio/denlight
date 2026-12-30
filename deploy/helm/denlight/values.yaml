@@ -1,0 +1,316 @@
+# Upgrading an install made with the chart from before the project was
+# renamed (oci://ghcr.io/yeixio/charts/matinee)? Set these, so its resources,
+# volumes and bundled database keep their names and nothing is replaced:
+#   nameOverride: matinee
+#   postgresql:
+#     auth:
+#       username: matinee
+#       database: matinee
+nameOverride: ""
+
+image:
+  repository: ghcr.io/yeixio/denlight
+  # Defaults to the chart's appVersion.
+  tag: ""
+  pullPolicy: IfNotPresent
+
+# Keep 1 for now: active transcodes live in the pod that started them.
+# Several replicas need sticky sessions (see service.sessionAffinity).
+replicaCount: 1
+
+# How an upgrade replaces the pod. Recreate (the default) stops the old pod
+# before starting the new one: players show that the server is restarting
+# and pick up where they were once it's back. RollingUpdate starts the new
+# pod first, so the break is only a few seconds, but only works when two pods
+# can run at once: discovery.homePort 0, remoteAccess off (both take ports on
+# the node), and volumes the new pod can mount next to the old one.
+#   strategy: {type: RollingUpdate, rollingUpdate: {maxSurge: 1, maxUnavailable: 0}}
+strategy:
+  type: Recreate
+
+# On shutdown Denlight tells players it's restarting at once, waits
+# drainDelaySeconds so the Service stops sending it requests (empty: 5 with
+# RollingUpdate, 0 with Recreate, where no other pod could take them), then
+# gives requests in flight up to timeoutSeconds to finish (a film playing
+# straight from its file is one long request, so keep this short).
+shutdown:
+  drainDelaySeconds: ""
+  timeoutSeconds: 10
+
+service:
+  type: ClusterIP
+  port: 7171
+  # ClientIP keeps a viewer on one pod when replicaCount > 1.
+  sessionAffinity: None
+
+# Prometheus Operator (kube-prometheus-stack): scrape /metrics and alert
+# when playback gets slow or the server leaks. Turn metrics on in Denlight
+# (Settings → Server health → Alerts) and put the token in a Secret:
+#   kubectl create secret generic denlight-metrics --from-literal=token=<token>
+metrics:
+  tokenSecret:
+    name: ""
+    key: token
+  serviceMonitor:
+    enabled: false
+    interval: 30s
+    scrapeTimeout: 10s
+    # Labels your Prometheus selects ServiceMonitors by, such as
+    # {release: kube-prometheus-stack}.
+    labels: {}
+  prometheusRule:
+    enabled: false
+    labels: {}
+    # DenlightSlowStarts: 9 in 10 starts should take less than this.
+    slowStartSeconds: 8
+    maxGoroutines: 5000
+    maxOpenFiles: 4000
+    maxHeapBytes: 1073741824
+    extraRules: []
+  # A Grafana dashboard: start times, buffering, FFmpeg, memory and CPU.
+  grafanaDashboard:
+    enabled: false
+    # Where Grafana's sidecar looks, such as monitoring; empty is the release's.
+    namespace: ""
+    labels:
+      grafana_dashboard: "1"
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: denlight.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+# Optional themoviedb.org key for posters and descriptions.
+tmdb:
+  apiKey: ""
+  # Or read it from an existing secret's "tmdb-api-key" key.
+  existingSecret: ""
+
+# Your media, mounted read-only. Any volume source works: nfs, persistentVolumeClaim, csi (SMB), hostPath...
+# After install, add libraries in Settings: the folder picker opens at mediaRoot.
+mediaRoot: /media
+media: []
+#  - name: movies
+#    mountPath: /media/movies
+#    volume:
+#      nfs:
+#        server: nas.local
+#        path: /export/movies
+#  - name: tv
+#    mountPath: /media/tv
+#    volume:
+#      persistentVolumeClaim:
+#        claimName: tv-library
+#    subPath: "TV Shows"  # optional: mount one folder of the volume
+
+# Transcode segments and the image cache. Rebuilt on demand, so emptyDir is fine.
+# Use a fast local disk; network storage slows transcoding down. Denlight keeps
+# transcodes within sizeLimit: a video bigger than the room left keeps only the
+# minutes around where it plays, so 50Gi plays any film (more room just keeps
+# more of it for seeking back).
+cache:
+  sizeLimit: 50Gi
+  medium: ""  # "Memory" puts it in RAM (counts against the memory limit)
+
+# Installed plugins (docs/guide/server/plugins.md) and what they keep. Admins
+# install them in Settings, so they go on a volume that survives restarts;
+# set enabled: false to keep them in the cache above (they're gone after a
+# restart).
+plugins:
+  persistence:
+    enabled: true
+    size: 5Gi
+    storageClass: ""
+    # Or use a claim you made yourself.
+    existingClaim: ""
+
+# Files converted for offline downloads. They take a while to make, so they
+# go on a volume that survives restarts; set enabled: false to keep them in
+# the cache above (they're remade after a restart if a device still needs one).
+downloads:
+  persistence:
+    enabled: true
+    size: 50Gi
+    storageClass: ""
+    # Or use a claim you made yourself.
+    existingClaim: ""
+
+# The seek bar's preview pictures of each video (docs/guide/watching/playing.md).
+# Making them reads every video, so they go on a volume that survives
+# restarts; about 4 MB per movie. Set enabled: false to keep them in the
+# cache above (they're made again after a restart).
+thumbnails:
+  persistence:
+    enabled: true
+    size: 20Gi
+    storageClass: ""
+    # Or use a claim you made yourself.
+    existingClaim: ""
+
+# Each run's log, crash included (Settings → Server health → Log), so what
+# happened before a crash or a restart can still be read from the next pod.
+# The last 10 runs are kept, at most 32 MB each. Set enabled: false to keep
+# them in the cache above (they still survive a crash, but not a new pod).
+logs:
+  persistence:
+    enabled: true
+    size: 1Gi
+    storageClass: ""
+    # Or use a claim you made yourself.
+    existingClaim: ""
+
+database:
+  # Use an existing PostgreSQL instead of the bundled one (set postgresql.enabled=false):
+  # either a full URL here...
+  url: ""
+  # ...or an existing secret holding it under the "database-url" key.
+  # With the bundled PostgreSQL, the secret also needs "postgres-password", and database-url must use it:
+  #   postgres://denlight:<password>@<release>-postgresql:5432/denlight?sslmode=disable
+  existingSecret: ""
+
+# Bundled PostgreSQL, so `helm install` works out of the box.
+postgresql:
+  enabled: true
+  image:
+    repository: postgres
+    tag: "17-alpine"
+  auth:
+    username: denlight
+    database: denlight
+    # When empty, an install hook generates one into the <release>-db secret on first
+    # install and keeps it from then on (works with Argo CD and Flux too). The secret
+    # outlives `helm uninstall`, like the database volume, so a reinstall still matches.
+    password: ""
+  persistence:
+    size: 8Gi
+    storageClass: ""
+  resources: {}
+
+# Lets the apps find this server on your home network by themselves, so nobody
+# has to type an address (they still can). A pod can't reach the home network,
+# so a small announcer runs on a node's host network and points the apps at
+# your server's address. With homePort it runs on every node (a few MB each)
+# and only the node Denlight is on answers, so the apps follow the server when
+# Kubernetes moves it. Set enabled: false to keep the server unlisted.
+discovery:
+  enabled: true
+  # The address the apps should connect to. Defaults to the first ingress host
+  # above; set it when your ingress is managed outside this chart.
+  url: ""
+  # The name the apps show for this server.
+  name: Denlight
+  # A port on the server's node that serves the home network directly. Behind
+  # an ingress the server can't tell home from the internet, so devices at
+  # home use this port instead and can watch without signing in (an admin
+  # can still require it in Settings). Don't forward it from your router.
+  # 0 turns it off; then everyone signs in.
+  homePort: 7172
+  resources: {}
+
+# Watching away from home without an ingress the internet can reach
+# (docs/guide/server/remote-access.md). Denlight asks the home router for a
+# port and gets its own certificate, which it can only do from the node's
+# network, so this runs the pod on the host network of its node: its ports
+# (7171, the home port, remoteAccess.port and the port after it, where the
+# certificate check comes in when it renews) are opened on that node.
+# Leave it off when your ingress is already reachable from the internet.
+remoteAccess:
+  enabled: false
+  # The port on the node that the router forwards to.
+  port: 7443
+  # The server's key, certificate and Denlight Connect subscription. The key
+  # is the server's identity to the apps and to Denlight Connect, so it's
+  # kept on a volume that survives restarts.
+  persistence:
+    size: 64Mi
+    storageClass: ""
+    existingClaim: ""
+
+# Games played on the server and streamed to players with a controller (a
+# preview: Settings → Streaming → Games). Pictures, sound and buttons go over
+# one UDP port on the node, like the home port, so players at home reach it
+# directly. 0 turns games off.
+games:
+  port: 7173
+
+# Hardware transcoding. Denlight tests the GPUs it can see at startup and uses
+# the best one that works (Settings → Transcoding shows which, and lets an
+# admin pick another or turn it off). These values give the pod a GPU. To run
+# Denlight on the node that has the GPU, set nodeSelector or affinity below,
+# for example nodeSelector: {kubernetes.io/hostname: gpu-node}.
+gpu:
+  # none, vaapi (AMD or Intel GPUs, through /dev/dri) or nvidia.
+  type: none
+  vaapi:
+    # A device plugin resource that hands the pod the GPU, such as
+    # amd.com/gpu (AMD's plugin) or gpu.intel.com/i915 (Intel's).
+    # Leave it empty when no plugin is installed: the container then runs
+    # privileged, the only way Kubernetes lets it open the node's /dev/dri
+    # without one.
+    resource: ""
+    # The groups allowed to open /dev/dri/renderD* on the node, so Denlight's
+    # non-root user can (run `getent group render` on the node; the number is
+    # often 104 to 110, or 989 to 993). If it's wrong, Settings → Transcoding
+    # says which number it needs.
+    groups: []
+    # The render node to use when a node has several GPUs. Empty tries each.
+    device: ""
+  nvidia:
+    # The RuntimeClass of NVIDIA's container runtime (the GPU Operator and
+    # k3s both name it nvidia). Empty uses the node's default runtime.
+    runtimeClassName: nvidia
+    count: 1
+
+# Settings → Server health → Updates. Denlight looks for newer versions on
+# its own; to install them itself, it moves the Argo CD Application it's
+# installed from to the new version, and Argo CD rolls it out. Name that
+# Application here, and the chart lets Denlight read and change it (only
+# it). Have whatever manages the Application ignore its
+# spec.source.targetRevision and spec.source.helm.parameters, or it puts
+# them back: see the Kubernetes guide.
+updates:
+  argoCD:
+    # The Application's name, such as denlight. Empty: Denlight only says
+    # what's new, and helm upgrade installs it.
+    application: ""
+    # Where Argo CD keeps its Applications.
+    namespace: argocd
+
+env: []
+#  - name: DENLIGHT_SCAN_INTERVAL
+#    value: 12h
+#  - name: DENLIGHT_WATCH_POLL_INTERVAL   # how often SMB/NFS folders are checked for new files
+#    value: 5m
+
+resources: {}
+#  requests: {cpu: 500m, memory: 512Mi}
+#  limits: {memory: 4Gi}
+
+podSecurityContext:
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+  runAsNonRoot: true
+
+# The AppArmor profile for every Denlight pod (server, discovery and the
+# bundled PostgreSQL). Empty keeps the node's default. Set
+# {type: Unconfined} on a node whose kernel and default profile stop
+# programs in a container from signalling each other (PostgreSQL then fails
+# with "could not signal for checkpoint: Permission denied").
+appArmorProfile: {}
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: [ALL]
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

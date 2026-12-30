@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/analyze"
-	"github.com/yeixio/lusoria/internal/credits"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/analyze"
+	"github.com/yeixio/denlight/internal/credits"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // After the analysis, the server finds where episodes' end credits start

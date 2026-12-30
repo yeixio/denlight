@@ -50,7 +50,7 @@ The letters follow your filters: with only unwatched titles showing, they jump b
 | Collection | box sets, such as a trilogy |
 | Director, Cast and crew | anyone who worked on it |
 
-Pick as many as you like; **Show results** applies them. The filters in use show as chips above the posters, each with an **×** to take it off. Lusoria remembers each library's filters, and they're part of the page's address, so you can bookmark or share a filtered view.
+Pick as many as you like; **Show results** applies them. The filters in use show as chips above the posters, each with an **×** to take it off. Denlight remembers each library's filters, and they're part of the page's address, so you can bookmark or share a filtered view.
 
 <!-- since: v0.2.9 -->
 On a TV, from app version 1.0.44, **Filter & sort** fits on one screen: each kind of filter is a tile that says what's picked, three across. Press select on a tile to open its choices in a line under it, pick with left, right and select, then press back (or select on the tile again) to close it. Up from any tile goes to **Show titles**.
@@ -88,4 +88,4 @@ The web player works on phones and tablets too. On a narrow screen it's laid out
 
 ![A movie's page on a phone (phone)](../images/phone-movie.webp)
 
-For the best experience on a phone or TV, get the [Lusoria apps](/docs/apps/phone-and-tv/).
+For the best experience on a phone or TV, get the [Denlight apps](/docs/apps/phone-and-tv/).

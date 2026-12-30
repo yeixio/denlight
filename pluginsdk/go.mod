@@ -1,3 +1,3 @@
-module github.com/yeixio/lusoria/pluginsdk
+module github.com/yeixio/denlight/pluginsdk
 
 go 1.24

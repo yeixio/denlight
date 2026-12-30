@@ -11,10 +11,10 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/yeixio/lusoria/internal/metadata"
-	"github.com/yeixio/lusoria/internal/probe"
-	"github.com/yeixio/lusoria/internal/scan"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/metadata"
+	"github.com/yeixio/denlight/internal/probe"
+	"github.com/yeixio/denlight/internal/scan"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // libraryKind is a library kind a plugin adds. Each scan gets its own
@@ -183,7 +183,7 @@ func (k *libraryKind) Index(ctx context.Context, st *store.Store, f scan.File) (
 	return it, nil
 }
 
-// checkItem refuses an item a plugin filed that Lusoria can't keep: one of
+// checkItem refuses an item a plugin filed that Denlight can't keep: one of
 // a kind its library kind doesn't have, in containers that aren't the
 // plugin's, or with too much data.
 func checkItem(w *wireItem, k LibraryKind, own []string) error {
@@ -204,7 +204,7 @@ func checkItem(w *wireItem, k LibraryKind, own []string) error {
 	return nil
 }
 
-// art turns a picture the plugin named into one Lusoria can show: a file
+// art turns a picture the plugin named into one Denlight can show: a file
 // in a folder the plugin sees, or an https URL.
 func (in *instance) art(s string) string {
 	switch {

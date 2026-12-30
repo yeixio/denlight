@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/live"
-	"github.com/yeixio/lusoria/internal/scan"
-	"github.com/yeixio/lusoria/internal/store"
-	"github.com/yeixio/lusoria/internal/store/storetest"
+	"github.com/yeixio/denlight/internal/live"
+	"github.com/yeixio/denlight/internal/scan"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/store/storetest"
 )
 
 func TestRemoteControl(t *testing.T) {

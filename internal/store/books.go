@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"sort"
 
-	"github.com/yeixio/lusoria/internal/probe"
+	"github.com/yeixio/denlight/internal/probe"
 )
 
 // Audiobooks: an author holds books, and a book holds its parts, the files

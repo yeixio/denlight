@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Makes a small fake library (movies, TV, music) with artwork for trying Lusoria
+# Makes a small fake library (movies, TV, music) with artwork for trying Denlight
 # out or taking screenshots. Needs ffmpeg.  Usage: scripts/demo-library.sh [dir]
 set -euo pipefail
 root=${1:-./demo-media}

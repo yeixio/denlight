@@ -1,5 +1,5 @@
 // Package envvar reads the server's settings from the environment under
-// either of the project's names: LUSORIA_* first, then the older MATINEE_*.
+// either of the project's names: DENLIGHT_* first, then the older MATINEE_*.
 // Installs set up before the rename keep their settings without changes.
 package envvar
 
@@ -12,7 +12,7 @@ import (
 
 const (
 	// Prefix is the current name settings are read under.
-	Prefix = "LUSORIA_"
+	Prefix = "DENLIGHT_"
 	// OldPrefix is the name settings had before the rename. It's still
 	// read, after Prefix.
 	OldPrefix = "MATINEE_"
@@ -24,7 +24,7 @@ var (
 )
 
 // Names is the setting's name under the current prefix, then the old one.
-// key is either name, such as LUSORIA_ADDR or MATINEE_ADDR; any other key
+// key is either name, such as DENLIGHT_ADDR or MATINEE_ADDR; any other key
 // is returned alone.
 func Names(key string) []string {
 	suffix, ok := strings.CutPrefix(key, Prefix)

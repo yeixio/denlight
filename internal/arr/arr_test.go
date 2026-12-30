@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/arr"
-	"github.com/yeixio/lusoria/internal/arr/arrtest"
+	"github.com/yeixio/denlight/internal/arr"
+	"github.com/yeixio/denlight/internal/arr/arrtest"
 )
 
 func TestNormalizeURL(t *testing.T) {

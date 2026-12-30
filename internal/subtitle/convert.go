@@ -16,7 +16,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/yeixio/lusoria/internal/subsync"
+	"github.com/yeixio/denlight/internal/subsync"
 )
 
 // Reading embedded subtitles means reading the whole video, which can be

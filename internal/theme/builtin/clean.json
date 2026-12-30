@@ -2,7 +2,7 @@
   "id": "clean",
   "name": "Clean",
   "description": "Plain white, one blue, no serifs. Nothing but the posters.",
-  "author": "Lusoria",
+  "author": "Denlight",
   "scheme": "light",
   "fonts": { "display": "inter", "body": "inter" },
   "colors": {

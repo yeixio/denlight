@@ -5,7 +5,7 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // A voice request plays the one thing that fits best: of the kind asked

@@ -1,5 +1,5 @@
 ---
-// Lusoria next to Plex and Jellyfin, for people choosing a media server.
+// Denlight next to Plex and Jellyfin, for people choosing a media server.
 // What it says about the other two comes from their own announcements, linked
 // under the table; check those again before changing a row. Keep it fair: the
 // page says where the others are the better choice.
@@ -9,11 +9,11 @@ import '../styles/site.css'
 import SiteNav from '../components/SiteNav.astro'
 
 const base = import.meta.env.BASE_URL
-const github = 'https://github.com/yeixio/lusoria'
+const github = 'https://github.com/yeixio/denlight'
 // Every release's build has this page; only the one at the root is for search.
 const url = new URL('/compare/', Astro.site).href
 const description =
-  'How Lusoria compares with Plex and Jellyfin: cost, accounts, watching away from home, apps, and which media server fits which household.'
+  'How Denlight compares with Plex and Jellyfin: cost, accounts, watching away from home, apps, and which media server fits which household.'
 const checked = 'December 2026'
 
 const rows = [
@@ -22,7 +22,7 @@ const rows = [
   ['Account with the maker', 'None. Accounts live on your server.', 'A Plex account', 'None. Accounts live on your server.'],
   [
     'Watching away from home',
-    'Free. Lusoria Connect, a paid extra, keeps the apps able to find a server whose address changes.',
+    'Free. Denlight Connect, a paid extra, keeps the apps able to find a server whose address changes.',
     'Needs a Plex Pass, or a Remote Watch Pass for the person watching',
     'Free. You set up the way in yourself.',
   ],
@@ -32,7 +32,7 @@ const rows = [
 
 const fits = [
   {
-    name: 'Lusoria fits when',
+    name: 'Denlight fits when',
     points: [
       'You want a server that is free and open source, and still looks and feels finished out of the box.',
       'You’d rather not make an account on someone else’s service to watch your own files.',
@@ -43,7 +43,7 @@ const fits = [
   {
     name: 'Plex fits when',
     points: [
-      'You need an app on a device Lusoria doesn’t have one for yet, such as Roku or a games console.',
+      'You need an app on a device Denlight doesn’t have one for yet, such as Roku or a games console.',
       'You want free, ad-supported films and live channels beside your own library.',
       'You want the longest track record and don’t mind the account or the subscription.',
     ],
@@ -61,7 +61,7 @@ const fits = [
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: 'Lusoria, Plex and Jellyfin compared',
+  headline: 'Denlight, Plex and Jellyfin compared',
   description,
   url,
   publisher: { '@type': 'Organization', name: 'Yeix.io LLC', url: 'https://yeix.io' },
@@ -73,13 +73,13 @@ const structuredData = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Lusoria vs Plex vs Jellyfin: which media server fits you | Lusoria</title>
+    <title>Denlight vs Plex vs Jellyfin: which media server fits you | Denlight</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
     {base !== '/' && <meta name="robots" content="noindex, follow" />}
     <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Lusoria" />
-    <meta property="og:title" content="Lusoria, Plex and Jellyfin compared" />
+    <meta property="og:site_name" content="Denlight" />
+    <meta property="og:title" content="Denlight, Plex and Jellyfin compared" />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     <meta name="theme-color" content="#100d12" />
@@ -92,10 +92,10 @@ const structuredData = {
     <main>
       <section class="hero compare-hero">
         <p class="eyebrow">Choosing a media server</p>
-        <h1>Lusoria, Plex and Jellyfin compared</h1>
+        <h1>Denlight, Plex and Jellyfin compared</h1>
         <p class="lede">
           All three turn the folders on your own server into a library you can watch on any screen. They differ in what
-          they cost, whose account you sign in with, and how much is ready on day one. We make Lusoria, so read this as
+          they cost, whose account you sign in with, and how much is ready on day one. We make Denlight, so read this as
           our view, and we've tried to be fair about where the others are the better choice.
         </p>
       </section>
@@ -106,7 +106,7 @@ const structuredData = {
             <thead>
               <tr>
                 <th scope="col"><span class="sr-only">What</span></th>
-                <th scope="col">Lusoria</th>
+                <th scope="col">Denlight</th>
                 <th scope="col">Plex</th>
                 <th scope="col">Jellyfin</th>
               </tr>
@@ -130,7 +130,7 @@ const structuredData = {
           <a href="https://www.plex.tv/blog/important-2025-plex-updates/">Plex's own announcement</a>, and Jellyfin's
           state is from <a href="https://jellyfin.org/posts/state-of-the-fin-2026-01-06">the Jellyfin project's update</a>.
           Prices and plans change, so check each project's site before you decide. Plex and Jellyfin are trademarks of
-          their owners, who have nothing to do with Lusoria.
+          their owners, who have nothing to do with Denlight.
         </p>
       </section>
 
@@ -152,20 +152,20 @@ const structuredData = {
       <section class="moving">
         <h2>Moving from Plex</h2>
         <p>
-          You don't have to start again. Lusoria reads the other server's data folder and
+          You don't have to start again. Denlight reads the other server's data folder and
           {' '}<a href={`${base}docs/getting-started/switching/`}>brings your history over</a>: watched marks, places to
           resume from, ratings, collections and the posters you uploaded. Your files stay where they are, and the other
           server isn't changed, so you can run both while you decide.
         </p>
         <div class="ctas">
-          <a class="button primary" href={`${base}download/`}>Download Lusoria</a>
+          <a class="button primary" href={`${base}download/`}>Download Denlight</a>
           <a class="button" href={`${base}docs/`}>Read the guide</a>
         </div>
       </section>
     </main>
 
     <footer>
-      <span>Lusoria is free software under the AGPL 3.0 or later.</span>
+      <span>Denlight is free software under the AGPL 3.0 or later.</span>
       <span>Made by <a href="https://yeix.io">Yeix</a> in Juneau, Alaska.</span>
       <span>
         <a href={`${base}docs/`}>Guide</a> · <a href={`${base}download/`}>Download</a> · <a href={`${github}/releases`}>Releases</a> · <a href={`${github}/issues`}>Issues</a>

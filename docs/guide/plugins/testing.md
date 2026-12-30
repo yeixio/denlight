@@ -6,14 +6,14 @@ sidebar:
   order: 6
 ---
 
-You can test most of a plugin without a Lusoria server: the server part with `go test` and `lusoria-plugin`, and the player with `lusoria-plugin try`. Install it in a Lusoria server for a last look.
+You can test most of a plugin without a Denlight server: the server part with `go test` and `denlight-plugin`, and the player with `denlight-plugin try`. Install it in a Denlight server for a last look.
 
 ## Unit tests
 
-Handlers are plain Go functions, so `go test` calls them directly. Package [`plugintest`](https://github.com/yeixio/lusoria/tree/main/pluginsdk/plugintest) fills in what Lusoria would provide:
+Handlers are plain Go functions, so `go test` calls them directly. Package [`plugintest`](https://github.com/yeixio/denlight/tree/main/pluginsdk/plugintest) fills in what Denlight would provide:
 
 ```go
-import "github.com/yeixio/lusoria/pluginsdk/plugintest"
+import "github.com/yeixio/denlight/pluginsdk/plugintest"
 
 func TestLookup(t *testing.T) {
 	// Answer the plugin's fetches, as if this handler were the internet.
@@ -31,79 +31,79 @@ func TestLookup(t *testing.T) {
 }
 ```
 
-Like Lusoria, `plugintest.Network` refuses URLs that aren't https, and hosts your `plugin.json` doesn't list under `permissions.network`. Keep a folder of sample files in `testdata/` to index in tests. The [Stories tests](https://github.com/yeixio/lusoria/blob/main/pluginsdk/examples/stories/main_test.go) show the idea.
+Like Denlight, `plugintest.Network` refuses URLs that aren't https, and hosts your `plugin.json` doesn't list under `permissions.network`. Keep a folder of sample files in `testdata/` to index in tests. The [Stories tests](https://github.com/yeixio/denlight/blob/main/pluginsdk/examples/stories/main_test.go) show the idea.
 
-## The lusoria-plugin tool
+## The denlight-plugin tool
 
 ```sh
-go install github.com/yeixio/lusoria/cmd/lusoria-plugin@latest
+go install github.com/yeixio/denlight/cmd/denlight-plugin@latest
 ```
 
-Every command works on the plugin in the current folder, or the one you name first. Commands that run the server part run the built `server.wasm` in the same sandbox Lusoria uses, so run `lusoria-plugin build` after changing the code.
+Every command works on the plugin in the current folder, or the one you name first. Commands that run the server part run the built `server.wasm` in the same sandbox Denlight uses, so run `denlight-plugin build` after changing the code.
 
 | Command | |
 | --- | --- |
 | `new <id>` | Start a plugin from a template: `-name`, `-ext .zip,.7z`, `-item game`, `-kind` |
-| `check` | Check `plugin.json` and the files it names, the way Lusoria does when installing |
-| `build` | Build `server.wasm` with Go, check, and write `<id>.lusoria-plugin`; `-include` adds files the plugin reads from its package, `-o` names the package |
+| `check` | Check `plugin.json` and the files it names, the way Denlight does when installing |
+| `build` | Build `server.wasm` with Go, check, and write `<id>.denlight-plugin`; `-include` adds files the plugin reads from its package, `-o` names the package |
 | `scan <folder>` | What the plugin makes of each file in a folder |
 | `lookup -title <title>` | Look up details for a title |
 | `event <event.json>` | Send the plugin an event |
 | `try <folder>` | Browse a folder and play it in a browser, as the web player would |
 
-Commands that run the server part take `-set key=value` for each of the plugin's settings, and `-v` to show its debug lines. The plugin's `DataDir` is `.lusoria-dev/data` in its folder.
+Commands that run the server part take `-set key=value` for each of the plugin's settings, and `-v` to show its debug lines. The plugin's `DataDir` is `.denlight-dev/data` in its folder.
 
 ### Scan a folder
 
 ```sh
-lusoria-plugin scan ~/Stories
-lusoria-plugin scan -lookup ~/Games      # and look each one up
-lusoria-plugin scan -json ~/Games > scan.json
+denlight-plugin scan ~/Stories
+denlight-plugin scan -lookup ~/Games      # and look each one up
+denlight-plugin scan -json ~/Games > scan.json
 ```
 
-For each file, `scan` prints what the plugin filed, or `skipped` or its error. Under each item are the problems Lusoria would have with it: a kind that isn't the library kind's, a poster it can't find, facts it would leave out.
+For each file, `scan` prints what the plugin filed, or `skipped` or its error. Under each item are the problems Denlight would have with it: a kind that isn't the library kind's, a poster it can't find, facts it would leave out.
 
 ### Look up and send events
 
 ```sh
-lusoria-plugin lookup -title "Pac-Man" -year 1980 -set apiKey=abc123
-echo '{"type": "playback.stopped", "item": {"id": 1, "title": "Pac-Man"}, "user": {"id": 1, "name": "Sam"}, "played": {"positionMs": 600000, "finished": true}}' | lusoria-plugin event -
+denlight-plugin lookup -title "Pac-Man" -year 1980 -set apiKey=abc123
+echo '{"type": "playback.stopped", "item": {"id": 1, "title": "Pac-Man"}, "user": {"id": 1, "name": "Sam"}, "played": {"positionMs": 600000, "finished": true}}' | denlight-plugin event -
 ```
 
 ### Try the player
 
 ```sh
-lusoria-plugin try ~/Stories
+denlight-plugin try ~/Stories
 ```
 
 `try` serves a page at `http://127.0.0.1:7390` that lists what the plugin makes of the folder. Click a title to play it with your player, in the same sandboxed frame and with the same headers as the web player. The page answers the player's requests the way the web player does:
 
 - `file` and `libraryFile` come from the folder, with the same rules.
-- Storage is kept in `.lusoria-dev/storage`, one file per key, with the same key rules and limits. Delete the folder to start over.
+- Storage is kept in `.denlight-dev/storage`, one file per key, with the same key rules and limits. Delete the folder to start over.
 - **Requests** shows each request and its answer, and the terminal prints them too.
 
 The page rescans the folder and reloads the player's files every time, so change the player and reload, or rebuild the server part and click **Rescan**.
 
-![The lusoria-plugin try page playing a story, with the player's requests shown below it](../images/plugin-try-play.webp)
+![The denlight-plugin try page playing a story, with the player's requests shown below it](../images/plugin-try-play.webp)
 
-## In a Lusoria server
+## In a Denlight server
 
 Build the package and install it with **Settings → Add-ons → Plugins → Add plugin → From a file**. Installing a new build replaces the old one and keeps it on.
 
-Lusoria logs what plugins do with `plugin=<id>`. That includes your `plugin.Info` lines, what the plugin prints, and its errors:
+Denlight logs what plugins do with `plugin=<id>`. That includes your `plugin.Info` lines, what the plugin prints, and its errors:
 
 ```sh
-docker logs lusoria 2>&1 | grep plugin=stories
-journalctl -u lusoria | grep plugin=stories
+docker logs denlight 2>&1 | grep plugin=stories
+journalctl -u denlight | grep plugin=stories
 ```
 
-Start Lusoria with `LUSORIA_DEBUG=1` to see `plugin.Debug` lines.
+Start Denlight with `DENLIGHT_DEBUG=1` to see `plugin.Debug` lines.
 
 ## When something's wrong
 
-**Lusoria says the server module doesn't export `lusoria_handle`.** Build it as a reactor with the SDK: `-buildmode=c-shared` and `GOOS=wasip1 GOARCH=wasm`, which `lusoria-plugin build` does. A plain `go build` makes a program with a `main` to run, and that won't work.
+**Denlight says the server module doesn't export `denlight_handle`.** Build it as a reactor with the SDK: `-buildmode=c-shared` and `GOOS=wasip1 GOARCH=wasm`, which `denlight-plugin build` does. A plain `go build` makes a program with a `main` to run, and that won't work.
 
-**A file isn't in the library.** Its extension isn't in the library kind's `extensions`, it's empty, its name starts with `.`, or `Index` skipped it or failed. `lusoria-plugin scan` shows which.
+**A file isn't in the library.** Its extension isn't in the library kind's `extensions`, it's empty, its name starts with `.`, or `Index` skipped it or failed. `denlight-plugin scan` shows which.
 
 **A poster doesn't show.** It must be an `https://` URL, or a file in the library's folders, the plugin's package or its data folder. A file outside those, even one that exists, isn't shown. `scan` flags it.
 

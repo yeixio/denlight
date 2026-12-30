@@ -23,13 +23,13 @@ var (
 	// ErrNotAudio means the address answered with something that isn't a
 	// stream, such as a web page.
 	ErrNotAudio = errors.New("that address isn't a radio stream")
-	// ErrHLS means the station streams in pieces (HLS), which Lusoria
+	// ErrHLS means the station streams in pieces (HLS), which Denlight
 	// can't relay yet.
 	ErrHLS = errors.New("that station streams as HLS, which isn't supported yet. Look for its MP3 or AAC stream")
 )
 
 // UserAgent is sent to stations, which count listeners by it.
-const UserAgent = "Lusoria/1.0 (+https://lusoria.yeix.io)"
+const UserAgent = "Denlight/1.0 (+https://denlight.yeix.io)"
 
 // Info is what a station says about itself when asked for its stream.
 type Info struct {

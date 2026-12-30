@@ -1,4 +1,4 @@
-// Package theme holds Lusoria's colour themes: the ones built in, and ones
+// Package theme holds Denlight's colour themes: the ones built in, and ones
 // an admin adds by putting a theme file in the data directory's themes folder.
 //
 // A theme is a small JSON file of colours and font names, never code, so it
@@ -43,7 +43,7 @@ type Theme struct {
 	Scheme string `json:"scheme"`
 	Fonts  Fonts  `json:"fonts"`
 	Colors Colors `json:"colors"`
-	// BuiltIn is set by the server for the themes that ship with Lusoria.
+	// BuiltIn is set by the server for the themes that ship with Denlight.
 	BuiltIn bool `json:"builtIn"`
 }
 
@@ -86,7 +86,7 @@ type Colors struct {
 	Veil         string `json:"veil"`         // tints a backdrop towards the page
 }
 
-// Builtin returns the themes that ship with Lusoria, Default first.
+// Builtin returns the themes that ship with Denlight, Default first.
 func Builtin() []Theme {
 	entries, _ := fs.ReadDir(builtinFS, "builtin")
 	var out []Theme

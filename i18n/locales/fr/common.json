@@ -291,7 +291,7 @@
       "description": "Blanc papier chaleureux et corail, pour une pièce lumineuse."
     },
     "matinee": {
-      "name": "Lusoria",
+      "name": "Denlight",
       "description": "La pénombre chaleureuse d’une salle de cinéma, avec une touche de corail. Le style maison."
     },
     "sci-fi": {
@@ -455,7 +455,7 @@
     "instrumental": "Instrumental",
     "lyricsFromLrclib": "Paroles de LRCLIB",
     "gapless": "Lire sans blancs",
-    "gaplessHeard": "Lusoria a entendu que ces morceaux s’enchaînent, ils sont donc lus sans blancs.",
+    "gaplessHeard": "Denlight a entendu que ces morceaux s’enchaînent, ils sont donc lus sans blancs.",
     "gaplessOn": "Lecture sans blancs",
     "gaplessOff": "Lecture avec blancs entre les morceaux"
   },
@@ -617,7 +617,7 @@
     "intro": "Regardez ceci avec vos amis ou votre famille sur d'autres appareils. Lecture, pause et sauts restent synchronisés pour tout le monde.",
     "start": "Lancer Regarder ensemble",
     "share": "Envoyez ce code ou ce lien aux personnes qui vous rejoignent.",
-    "shareText": "Rejoins-moi sur Lusoria avec le code {{code}}",
+    "shareText": "Rejoins-moi sur Denlight avec le code {{code}}",
     "copyLink": "Copier le lien",
     "copied": "Copié",
     "watchingWith_one": "Regarder ensemble : {{count}} personne",
@@ -711,7 +711,7 @@
   "why": {
     "title": "Pourquoi la lecture a chargé",
     "slowDisk": "Votre serveur lit ce fichier lentement en ce moment (un morceau a pris {{seconds}} secondes), comme avec un disque réseau occupé. Il rattrape généralement son retard tout seul.",
-    "slowConvert": "Votre serveur ne convertit pas cette vidéo assez vite pour une lecture fluide (il atteint {{speed}}× la vitesse). Mettez en pause une minute pour qu’il prenne de l’avance, ou choisissez une qualité plus basse. La prochaine fois, Lusoria démarrera plus léger.",
+    "slowConvert": "Votre serveur ne convertit pas cette vidéo assez vite pour une lecture fluide (il atteint {{speed}}× la vitesse). Mettez en pause une minute pour qu’il prenne de l’avance, ou choisissez une qualité plus basse. La prochaine fois, Denlight démarrera plus léger.",
     "slowConnection": "Votre connexion au serveur est trop lente pour cette vidéo en ce moment ({{have}} Mbit/s, il en faut {{need}}). Choisissez une qualité plus basse ou rapprochez-vous du Wi-Fi.",
     "unknown": "Le serveur et la connexion semblaient bien, le réseau a sans doute coupé un instant. La lecture devrait reprendre d’elle-même.",
     "noSpace": "Votre serveur n’a plus de place pour convertir cette vidéo. Demandez à la personne qui le gère de libérer de l’espace disque.",

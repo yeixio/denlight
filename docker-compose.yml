@@ -1,10 +1,10 @@
 # Single machine: SQLite in ./data, nothing else to run.
 #   docker compose up -d
 # With PostgreSQL instead: docker compose --profile postgres up -d
-# and uncomment LUSORIA_DATABASE_URL below.
+# and uncomment DENLIGHT_DATABASE_URL below.
 services:
-  lusoria:
-    image: ghcr.io/yeixio/lusoria:latest
+  denlight:
+    image: ghcr.io/yeixio/denlight:latest
     build: .
     ports:
       - "7171:7171"
@@ -13,9 +13,9 @@ services:
     # router, use the host's network instead of the ports above (Linux only):
     # network_mode: host
     environment:
-      LUSORIA_SCAN_INTERVAL: 6h
-      # LUSORIA_TMDB_KEY: your-themoviedb-key
-      # LUSORIA_DATABASE_URL: postgres://lusoria:lusoria@postgres:5432/lusoria?sslmode=disable
+      DENLIGHT_SCAN_INTERVAL: 6h
+      # DENLIGHT_TMDB_KEY: your-themoviedb-key
+      # DENLIGHT_DATABASE_URL: postgres://denlight:denlight@postgres:5432/denlight?sslmode=disable
     volumes:
       - ./data:/data
       - /path/to/movies:/media/movies:ro
@@ -37,15 +37,15 @@ services:
     #         - driver: nvidia
     #           count: 1
     #           capabilities: [gpu, video]
-    # Settings → Transcoding shows which one Lusoria found.
+    # Settings → Transcoding shows which one Denlight found.
 
   postgres:
     profiles: [postgres]
     image: postgres:17-alpine
     environment:
-      POSTGRES_USER: lusoria
-      POSTGRES_PASSWORD: lusoria
-      POSTGRES_DB: lusoria
+      POSTGRES_USER: denlight
+      POSTGRES_PASSWORD: denlight
+      POSTGRES_DB: denlight
     volumes:
       - ./data/postgres:/var/lib/postgresql/data
     restart: unless-stopped

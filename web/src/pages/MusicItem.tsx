@@ -178,9 +178,9 @@ function Actions({ item, tracks }: { item: ItemDetail; tracks?: Item[] }) {
 }
 
 // Play without gaps: an album whose songs run into each other (a DJ mix,
-// a live album) plays as one stream. Lusoria listens for them; anyone in
+// a live album) plays as one stream. Denlight listens for them; anyone in
 // the household can turn it on or off for an album, and the server
-// remembers. Turning it back to what Lusoria heard leaves it to Lusoria
+// remembers. Turning it back to what Denlight heard leaves it to Denlight
 // again.
 function GaplessToggle({ item }: { item: ItemDetail }) {
   const { t } = useTranslation()

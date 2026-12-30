@@ -16,7 +16,7 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // MusicBrainz identifies artists and albums on musicbrainz.org, with album
@@ -42,7 +42,7 @@ func NewMusicBrainz(version string) *MusicBrainz {
 		CoverURL:     "https://coverartarchive.org",
 		WikidataURL:  "https://www.wikidata.org",
 		WikipediaURL: "https://en.wikipedia.org",
-		UserAgent:    "Lusoria/" + version + " ( https://github.com/yeixio/lusoria )",
+		UserAgent:    "Denlight/" + version + " ( https://github.com/yeixio/denlight )",
 		Client:       &http.Client{Timeout: 15 * time.Second},
 		Interval:     1100 * time.Millisecond,
 	}

@@ -1,13 +1,13 @@
 name: Site
 
-# The website at lusoria.yeix.io: the landing page and the user guide, once
+# The website at denlight.yeix.io: the landing page and the user guide, once
 # per release. Pushes to main and release tags rebuild it and publish it to
 # the site branch, which the web server pulls.
 #
 # The Roadmap page is built from the target/* and priority/* labels on the
-# issues here and in lusoria-apps. Issue changes here, and an hourly check
-# (which also catches lusoria-apps), refresh it, and rebuild the site only
-# when the roadmap actually changed. Reading the private lusoria-apps issues
+# issues here and in denlight-apps. Issue changes here, and an hourly check
+# (which also catches denlight-apps), refresh it, and rebuild the site only
+# when the roadmap actually changed. Reading the private denlight-apps issues
 # needs the ROADMAP_TOKEN secret: a fine-grained token with read access to
 # its issues. Without it the apps' items stay as they were.
 on:

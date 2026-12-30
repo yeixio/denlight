@@ -6,12 +6,12 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/yeixio/lusoria/internal/analyze"
-	"github.com/yeixio/lusoria/internal/credits"
-	"github.com/yeixio/lusoria/internal/intro"
-	"github.com/yeixio/lusoria/internal/probe"
-	"github.com/yeixio/lusoria/internal/store"
-	"github.com/yeixio/lusoria/internal/thumbs"
+	"github.com/yeixio/denlight/internal/analyze"
+	"github.com/yeixio/denlight/internal/credits"
+	"github.com/yeixio/denlight/internal/intro"
+	"github.com/yeixio/denlight/internal/probe"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/thumbs"
 )
 
 // getAnalysis shows admins how far the background media analysis is.

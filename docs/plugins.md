@@ -1,7 +1,7 @@
 # Writing plugins
 
-The guide to writing Lusoria plugins is on the website:
-**[lusoria.yeix.io/docs/plugins/overview](https://lusoria.yeix.io/docs/plugins/overview/)**.
+The guide to writing Denlight plugins is on the website:
+**[denlight.yeix.io/docs/plugins/overview](https://denlight.yeix.io/docs/plugins/overview/)**.
 Its pages live in [guide/plugins](guide/plugins):
 
 - [How plugins work](guide/plugins/overview.md)
@@ -12,7 +12,7 @@ Its pages live in [guide/plugins](guide/plugins):
 - [Testing and debugging](guide/plugins/testing.md)
 - [Publishing](guide/plugins/publishing.md)
 
-The SDK is [pluginsdk](../pluginsdk), the `lusoria-plugin` tool is
-[cmd/lusoria-plugin](../cmd/lusoria-plugin), and
+The SDK is [pluginsdk](../pluginsdk), the `denlight-plugin` tool is
+[cmd/denlight-plugin](../cmd/denlight-plugin), and
 [pluginsdk/examples/stories](../pluginsdk/examples/stories) is a small
 complete plugin.

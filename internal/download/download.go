@@ -26,8 +26,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/store"
-	"github.com/yeixio/lusoria/internal/stream"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/stream"
 )
 
 const (
@@ -127,7 +127,7 @@ func forParts(it store.Item, q Quality) Quality {
 	return q
 }
 
-// Converted says whether a download's file is one Lusoria made (and may delete).
+// Converted says whether a download's file is one Denlight made (and may delete).
 func (m *Manager) Converted(d store.Download) bool {
 	return filepath.Dir(d.File) == filepath.Clean(m.Dir)
 }

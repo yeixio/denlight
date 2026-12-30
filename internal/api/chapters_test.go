@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/probe"
-	"github.com/yeixio/lusoria/internal/slowfs"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/probe"
+	"github.com/yeixio/denlight/internal/slowfs"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 func TestItemChapters(t *testing.T) {

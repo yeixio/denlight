@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-// What else Box Office offers Lusoria, each named in its status's
+// What else Box Office offers Denlight, each named in its status's
 // boxOfficeFeatures: "progress" (the downloads on their way, for titles
 // coming soon), "editions" (other editions of a movie, on /radarr) and
 // "upgrades" (a better copy, or another for a bad one). Radarr and Sonarr

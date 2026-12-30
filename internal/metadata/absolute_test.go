@@ -11,8 +11,8 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/store"
-	"github.com/yeixio/lusoria/internal/store/storetest"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/store/storetest"
 )
 
 func TestPlace(t *testing.T) {

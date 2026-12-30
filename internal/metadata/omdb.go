@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // OMDb looks up the scores a movie or show has on IMDb, Rotten Tomatoes and
@@ -40,7 +40,7 @@ var (
 	ErrOMDbLimit = errors.New("omdb: the key's daily limit is reached")
 )
 
-// omdbTitle is the part of OMDb's answer Lusoria uses. Values it doesn't
+// omdbTitle is the part of OMDb's answer Denlight uses. Values it doesn't
 // have are "N/A".
 type omdbTitle struct {
 	Response   string `json:"Response"`

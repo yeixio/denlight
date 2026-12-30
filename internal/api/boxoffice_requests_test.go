@@ -5,13 +5,13 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/arr/arrtest"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/arr/arrtest"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // With a Box Office that takes requests, asking for a title files it on
-// Box Office's Requests page under the person's Lusoria account, and
-// Lusoria follows what Box Office decides. Box Office fills Discover even
+// Box Office's Requests page under the person's Denlight account, and
+// Denlight follows what Box Office decides. Box Office fills Discover even
 // with Overseerr connected.
 func TestRequestsWithBoxOffice(t *testing.T) {
 	var srv *Server
@@ -63,7 +63,7 @@ func TestRequestsWithBoxOffice(t *testing.T) {
 	}
 	req, err := db.OpenRequest(ctx, "show", 273181)
 	if err != nil || req.State != store.RequestPending || req.BoxOfficeID != 100 || req.UserID != ellenID {
-		t.Fatalf("lusoria's copy: %+v %v", req, err)
+		t.Fatalf("denlight's copy: %+v %v", req, err)
 	}
 
 	// The admin's own request is added straight away on Box Office.
@@ -85,7 +85,7 @@ func TestRequestsWithBoxOffice(t *testing.T) {
 	}
 	bo.Radarr.RequestRule = ""
 
-	// An admin approves Ellen's on Box Office; Lusoria catches up and tells her.
+	// An admin approves Ellen's on Box Office; Denlight catches up and tells her.
 	bo.Sonarr.Requests[100]["status"] = "approved"
 	srv.ReadBoxOffice(ctx)
 	if r, _ := db.Request(ctx, req.ID); r.State != store.RequestApproved {

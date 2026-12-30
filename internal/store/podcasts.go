@@ -78,7 +78,7 @@ func IsRemote(path string) bool {
 
 func episodePath(podcastID int64, guid, url string) string {
 	sum := sha1.Sum([]byte(strconv.FormatInt(podcastID, 10) + "\x00" + guid))
-	return EpisodeURL(url) + "#lusoria-" + hex.EncodeToString(sum[:6])
+	return EpisodeURL(url) + "#denlight-" + hex.EncodeToString(sum[:6])
 }
 
 // PodcastByFeed finds a library's show by its feed's address.

@@ -1,4 +1,4 @@
-// Typed client for the Lusoria server API (/api/v1, documented in
+// Typed client for the Denlight server API (/api/v1, documented in
 // internal/api/openapi.yaml). The session lives in an HttpOnly cookie, so
 // requests just need to be same-origin.
 
@@ -141,7 +141,7 @@ export type Settings = {
   remoteForwardedPort: number
   // How remote access is doing; missing when the server doesn't offer it.
   remote?: RemoteStatus
-  // The address set with LUSORIA_PUBLIC_URL, which the apps use away from home.
+  // The address set with DENLIGHT_PUBLIC_URL, which the apps use away from home.
   publicURL?: string
   // publicURL's name doesn't resolve to a public address: it only works at home.
   publicURLHomeOnly?: boolean
@@ -180,7 +180,7 @@ export type RemoteStatus = {
   forwardedPort?: number
   listenPort?: number
   findable?: boolean
-  // The Lusoria Connect subscription that pays for being findable; missing
+  // The Denlight Connect subscription that pays for being findable; missing
   // when the server uses a lookup service that needs none.
   connect?: ConnectStatus
   certificateExpires?: string
@@ -191,8 +191,8 @@ export type RemoteStatus = {
 }
 
 // Settings → Network → Encryption: whether this server's HTTPS addresses
-// use post-quantum encryption. kind: remote (Lusoria's own remote access
-// port), public (LUSORIA_PUBLIC_URL) or current (the address this page came
+// use post-quantum encryption. kind: remote (Denlight's own remote access
+// port), public (DENLIGHT_PUBLIC_URL) or current (the address this page came
 // through). problem: the server couldn't connect to check.
 export type EncryptionCheck = {
   kind: 'remote' | 'public' | 'current'
@@ -563,7 +563,7 @@ export type Library = {
   skipped?: SkipCount[]
 }
 
-/** Files a scan left out for one reason, such as 'unknown': not a game for a system Lusoria knows. */
+/** Files a scan left out for one reason, such as 'unknown': not a game for a system Denlight knows. */
 export interface SkipCount {
   reason: string
   /** The folder under the library's they're in. */
@@ -606,7 +606,7 @@ export type Item = {
   // An album whose songs play without a gap between them (a DJ mix, a live
   // album), or a song on one: the player joins them into one stream. An
   // album also says whether the household chose (gaplessChoice, missing
-  // when Lusoria decides) and what Lusoria heard (gaplessFound).
+  // when Denlight decides) and what Denlight heard (gaplessFound).
   gapless?: boolean
   gaplessChoice?: boolean
   gaplessFound?: boolean
@@ -1370,7 +1370,7 @@ export interface CoverOption {
 // message is in the page's language where the catalog has the server's
 // error code (errors.json), else the server's English.
 // An import from another media server. path is its data folder on the
-// server ('' for an uploaded database); changes turn its paths into Lusoria's.
+// server ('' for an uploaded database); changes turn its paths into Denlight's.
 export type PathChange = { from: string; to: string; files?: number }
 export type ImportRequest = {
   path: string
@@ -1543,7 +1543,7 @@ export type DatabaseInfo = {
 export type UpdateChannel = 'release' | 'main'
 export type UpdateSettings = { channel: UpdateChannel; auto: boolean }
 export type InstallKind = 'argocd' | 'kubernetes' | 'docker' | 'apt' | 'dnf' | 'homebrew' | 'app' | 'binary' | 'source'
-/** Newer versions of Lusoria (Settings → Server health → Updates). */
+/** Newer versions of Denlight (Settings → Server health → Updates). */
 export type Updates = {
   build: { version: string; release?: string; commit?: string }
   install: { kind: InstallKind; canApply: boolean; channels: UpdateChannel[] | null; application?: string }
@@ -1584,7 +1584,7 @@ export interface PlaybackCause {
 }
 
 // A player the server knows (see docs/remote-control.md): this browser, an
-// app on a phone or TV, or something that plays for Lusoria such as an
+// app on a phone or TV, or something that plays for Denlight such as an
 // Air-Mixer speaker group.
 export type RemoteClient = {
   id: string
@@ -2192,7 +2192,7 @@ export const api = {
   // seconds into the first; each song's startSec is on the stream's clock.
   startGapless: (tracks: number[], start = 0) =>
     request<GaplessStream>('POST', '/api/v1/gapless', { tracks, start }),
-  // on, off, or null to leave it to Lusoria.
+  // on, off, or null to leave it to Denlight.
   setGapless: (id: number, gapless: boolean | null) => request<Item>('PUT', `/api/v1/items/${id}/gapless`, { gapless }),
   streaming: () => request<Streaming>('GET', `/api/v1/streaming?${hintsQuery().slice(1)}`),
   // Tell the server playback stalled (or failed) and hear why (see player/why.ts).

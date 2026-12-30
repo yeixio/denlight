@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/trakt"
-	"github.com/yeixio/lusoria/internal/traktsync"
+	"github.com/yeixio/denlight/internal/trakt"
+	"github.com/yeixio/denlight/internal/traktsync"
 )
 
 func TestTraktSettings(t *testing.T) {

@@ -86,5 +86,5 @@ Reaching `endCredits.startMs` marks the video watched.
 - It sits where Skip intro does. On TVs it takes focus when it shows, so
   select skips.
 
-Rules live in web/src/player/credits.ts and lusoria-apps
+Rules live in web/src/player/credits.ts and denlight-apps
 mobile/src/credits.ts.

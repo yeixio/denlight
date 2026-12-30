@@ -43,7 +43,7 @@ async function load(language: string): Promise<void> {
 }
 
 /** Where the last shown language is kept, so the next visit starts in it. */
-const storedKey = 'lusoria.language'
+const storedKey = 'denlight.language'
 
 function readStored(): string {
   try {

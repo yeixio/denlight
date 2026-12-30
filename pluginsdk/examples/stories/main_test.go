@@ -6,8 +6,8 @@ import (
 	"slices"
 	"testing"
 
-	plugin "github.com/yeixio/lusoria/pluginsdk"
-	"github.com/yeixio/lusoria/pluginsdk/plugintest"
+	plugin "github.com/yeixio/denlight/pluginsdk"
+	"github.com/yeixio/denlight/pluginsdk/plugintest"
 )
 
 func indexFile(t *testing.T, root, rel string) *plugin.Item {

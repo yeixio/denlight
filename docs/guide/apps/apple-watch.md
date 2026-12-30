@@ -1,26 +1,26 @@
 ---
 title: Apple Watch
-description: Control whatever Lusoria is playing from your Apple Watch, or download music and audiobooks to the watch and listen without your iPhone.
+description: Control whatever Denlight is playing from your Apple Watch, or download music and audiobooks to the watch and listen without your iPhone.
 since: v0.1.6
 sidebar:
   order: 7
 ---
 
-With the iPhone app, your Apple Watch becomes a remote for Lusoria. It shows what's playing on your iPhone, your TV or a web browser, and lets you pause it, skip, turn it up or down and set the sleep timer, without reaching for anything else.
+With the iPhone app, your Apple Watch becomes a remote for Denlight. It shows what's playing on your iPhone, your TV or a web browser, and lets you pause it, skip, turn it up or down and set the sleep timer, without reaching for anything else.
 
 The watch app comes with the iPhone app from the App Store, version 1.0.15 or later; buying the app covers the watch too. It needs watchOS 10 or later. There's nothing to set up on the server.
 
 ## Getting started
 
-1. Sign in to your server in the Lusoria app on your iPhone. The watch uses the same account, so sign in as yourself: the shared Home account can't control players.
-2. Lusoria installs on your watch by itself if automatic app installs are on. If it doesn't, open the **Watch** app on your iPhone, find **Lusoria** under **Available apps**, and tap **Install**.
-3. Open **Lusoria** on the watch, with your iPhone nearby. The iPhone signs the watch in by itself; you don't type anything on the watch.
+1. Sign in to your server in the Denlight app on your iPhone. The watch uses the same account, so sign in as yourself: the shared Home account can't control players.
+2. Denlight installs on your watch by itself if automatic app installs are on. If it doesn't, open the **Watch** app on your iPhone, find **Denlight** under **Available apps**, and tap **Install**.
+3. Open **Denlight** on the watch, with your iPhone nearby. The iPhone signs the watch in by itself; you don't type anything on the watch.
 
 The watch then shows up under **Settings → You → Your devices** with its own name (see [Your devices](/docs/apps/signing-in/#your-devices)), so you can sign it out from there like any other device. The iPhone app doesn't need to be open, then or later.
 
 ## What's on the watch
 
-The watch follows whatever is playing. If several things are playing, tap the player's name at the top to pick one from **Players**: every Lusoria app and browser that's open on your account, with what each one is playing. The watch keeps following the one you picked while it's open.
+The watch follows whatever is playing. If several things are playing, tap the player's name at the top to pick one from **Players**: every Denlight app and browser that's open on your account, with what each one is playing. The watch keeps following the one you picked while it's open.
 
 For the player it follows, the watch shows:
 
@@ -35,7 +35,7 @@ To sign the watch out, open **Players** and tap **Sign out** at the bottom.
 
 ## Listening on the watch
 
-Put albums and audiobooks on the watch and listen with Bluetooth headphones, with your iPhone left at home: on a run, at the gym, or in bed. This needs the app's version 1.0.15 or later and Lusoria 0.1.6 or later on the server.
+Put albums and audiobooks on the watch and listen with Bluetooth headphones, with your iPhone left at home: on a run, at the gym, or in bed. This needs the app's version 1.0.15 or later and Denlight 0.1.6 or later on the server.
 
 ### Adding music and books
 
@@ -76,7 +76,7 @@ Tap an album or a book under **On this watch**, then **Play**. The watch switche
 
 It plays to Bluetooth headphones or speakers, not the watch's own speaker. If none are connected when you press play, watchOS asks you to pick a pair.
 
-What plays also shows in the watch's Now Playing, so you can pause it from there with Lusoria closed.
+What plays also shows in the watch's Now Playing, so you can pause it from there with Denlight closed.
 
 ### Your place in a book
 
@@ -84,14 +84,14 @@ The watch keeps your place in a book as you listen, with no connection needed, a
 
 ## The complication
 
-The **Now playing** complication shows what's playing on your watch face, with a play or pause sign. Touch and hold the watch face, tap **Edit**, swipe to the complications, pick a spot and choose **Lusoria**. It also works in the Smart Stack. Tapping it opens Lusoria.
+The **Now playing** complication shows what's playing on your watch face, with a play or pause sign. Touch and hold the watch face, tap **Edit**, swipe to the complications, pick a spot and choose **Denlight**. It also works in the Smart Stack. Tapping it opens Denlight.
 
 ## Something isn't working
 
-- **"Install Lusoria on your phone and keep it nearby"**: the watch can't reach the Lusoria app on its iPhone. Install it, and check that the watch is connected to the iPhone (Control Center on the watch shows it).
-- **"Open Lusoria on your phone and sign in"**: the iPhone app isn't signed in, or it uses the shared Home account. Sign in as yourself on the iPhone, then tap **Try again** on the watch.
+- **"Install Denlight on your phone and keep it nearby"**: the watch can't reach the Denlight app on its iPhone. Install it, and check that the watch is connected to the iPhone (Control Center on the watch shows it).
+- **"Open Denlight on your phone and sign in"**: the iPhone app isn't signed in, or it uses the shared Home account. Sign in as yourself on the iPhone, then tap **Try again** on the watch.
 - **"Can't reach your server"**: the watch reaches your server through your iPhone or Wi-Fi. At home that just works; away from home, the server has to be reachable from outside (see [Watching away from home](/docs/server/remote-access/)).
-- **A player isn't in the list**: only players that are open show up. Open Lusoria on that device, or the player page in a browser.
+- **A player isn't in the list**: only players that are open show up. Open Denlight on that device, or the player page in a browser.
 - **"You signed out on this watch"**: tap **Sign in with phone** to sign in again.
 - **A download says "Couldn't download"**: the server couldn't prepare it, or the transfer kept breaking. Tap it and then **Try again**.
 - **"Connect Bluetooth headphones to listen"**: you closed watchOS's headphone picker. Connect a pair in Control Center, then press play again.

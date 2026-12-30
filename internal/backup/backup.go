@@ -20,7 +20,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Why a backup was made.
@@ -62,8 +62,8 @@ type Backup struct {
 	Reason string `json:"reason"`
 }
 
-// Names look like lusoria-20261104-053000-scheduled.db, in UTC.
-var nameRE = regexp.MustCompile(`^lusoria-(\d{8}-\d{6})-(scheduled|manual|upgrade|before-restore)(?:-\d+)?\.db$`)
+// Names look like denlight-20261104-053000-scheduled.db, in UTC.
+var nameRE = regexp.MustCompile(`^denlight-(\d{8}-\d{6})-(scheduled|manual|upgrade|before-restore)(?:-\d+)?\.db$`)
 
 const timeLayout = "20060102-150405"
 
@@ -226,7 +226,7 @@ func (m *Manager) make(ctx context.Context, reason string) (Backup, error) {
 
 // newName is a name no backup has yet. m.mu is held.
 func (m *Manager) newName(reason string) (string, string) {
-	base := "lusoria-" + m.clock().UTC().Format(timeLayout) + "-" + reason
+	base := "denlight-" + m.clock().UTC().Format(timeLayout) + "-" + reason
 	name := base + ".db"
 	for i := 2; ; i++ {
 		if _, err := os.Stat(filepath.Join(m.Dir, name)); errors.Is(err, os.ErrNotExist) {

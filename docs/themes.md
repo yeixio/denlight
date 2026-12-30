@@ -1,15 +1,15 @@
 # Themes
 
-A theme sets Lusoria's colours and fonts in the web player and in the phone
+A theme sets Denlight's colours and fonts in the web player and in the phone
 and TV apps. Everyone picks their own under **Settings → Appearance**, and
 their pick follows them to every device. An admin also picks the **server
 theme**, which people see until they pick their own, and on the sign-in page.
 
-Lusoria ships with seven themes:
+Denlight ships with seven themes:
 
 | Theme | Look |
 |---|---|
-| Lusoria | Warm theatre dark with a coral accent. The default. |
+| Denlight | Warm theatre dark with a coral accent. The default. |
 | Dark | True black and crisp white, easy on an OLED screen. |
 | Light | Warm paper white with coral, for a bright room. |
 | Clean | Plain white, one blue, no serifs. |
@@ -22,7 +22,7 @@ no CSS, so it is safe to share and to install from someone else.
 
 ## Add your own theme to a server
 
-1. Make a `themes` folder in the server's data folder (`LUSORIA_DATA_DIR`,
+1. Make a `themes` folder in the server's data folder (`DENLIGHT_DATA_DIR`,
    `./data` by default; `/data` in the Docker image and the Helm chart).
 2. Save a theme file in it, such as `themes/mint.json`:
 
@@ -70,7 +70,7 @@ On Kubernetes, mount a ConfigMap of theme files at `/data/themes`.
 
 Fonts come from the set every app ships, since a TV can't download a font
 from a theme. Adding a typeface means adding it to the web player and the
-apps (see [Add a built-in theme](#add-a-built-in-theme-to-lusoria)).
+apps (see [Add a built-in theme](#add-a-built-in-theme-to-denlight)).
 
 ### Colours
 
@@ -127,7 +127,7 @@ Tips:
 - Look at the theme on the TV app's home screen and a movie's page, and on
   the web player's home, a movie's page and Settings.
 
-## Add a built-in theme to Lusoria
+## Add a built-in theme to Denlight
 
 Built-in themes ship with every server and are bundled in the apps, so they
 work before the apps reach a server. To contribute one:
@@ -135,7 +135,7 @@ work before the apps reach a server. To contribute one:
 1. Add `internal/theme/builtin/<id>.json` here and add its id to
    `builtinOrder` in `internal/theme/theme.go`, where it should show.
    `go test ./internal/theme` checks the file and its contrast.
-2. In [lusoria-apps](https://github.com/yeixio/lusoria-apps), copy the same
+2. In [denlight-apps](https://github.com/yeixio/denlight-apps), copy the same
    file to `mobile/src/themes/<id>.json` and list it in
    `mobile/src/themes/index.ts`. `pnpm test` there checks the apps' copy
    matches the format.

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds universal (arm64 + x86_64) ffmpeg and ffprobe for Lusoria Server.app
+# Builds universal (arm64 + x86_64) ffmpeg and ffprobe for Denlight Server.app
 # from source: FFmpeg with x264 for software encoding, VideoToolbox for the
 # Mac's hardware encoder, zimg for tone mapping HDR and Opus for games'
 # sound, linked statically so
@@ -113,19 +113,19 @@ for tool in ffmpeg ffprobe; do
 done
 "$out/ffmpeg" -hide_banner -encoders | grep -q libx264
 "$out/ffmpeg" -hide_banner -encoders | grep -q h264_videotoolbox
-# Lusoria tone maps with zscale and tonemap (internal/stream/tonemap.go).
+# Denlight tone maps with zscale and tonemap (internal/stream/tonemap.go).
 "$out/ffmpeg" -hide_banner -filters | grep -qw zscale
 "$out/ffmpeg" -hide_banner -filters | grep -qw tonemap
 "$out/ffmpeg" -hide_banner -filters | grep -qw scale_vt
 
 cat > "$out/FFmpeg.txt" <<NOTICE
-Lusoria Server includes ffmpeg and ffprobe from FFmpeg ${FFMPEG_VERSION}
+Denlight Server includes ffmpeg and ffprobe from FFmpeg ${FFMPEG_VERSION}
 (https://ffmpeg.org), built with x264 ($(git -C "$work/x264" rev-parse HEAD),
 https://code.videolan.org/videolan/x264) and zimg ($ZIMG_TAG,
 https://github.com/sekrit-twc/zimg). FFmpeg and x264 are under the GNU General
 Public License, version 2 or later, and zimg under the WTFPL. Their source is
 at the addresses above, and
-scripts/build-mac-ffmpeg.sh in https://github.com/yeixio/lusoria builds them.
+scripts/build-mac-ffmpeg.sh in https://github.com/yeixio/denlight builds them.
 
 Configuration: $("$out/ffmpeg" -hide_banner -buildconf 2>&1 | tr -s ' \n' ' ')
 NOTICE

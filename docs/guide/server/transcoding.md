@@ -1,13 +1,13 @@
 ---
 title: Hardware transcoding
-description: Let Lusoria convert video on the GPU, which backends it supports, and how to give it a GPU in Docker, Kubernetes and packages.
+description: Let Denlight convert video on the GPU, which backends it supports, and how to give it a GPU in Docker, Kubernetes and packages.
 sidebar:
   order: 3
 ---
 
-When a device can't play a file as it is, Lusoria converts it while you watch. A GPU makes that much faster and lighter on the server: a 4K HEVC film becomes 1080p H.264 without keeping the CPU busy.
+When a device can't play a file as it is, Denlight converts it while you watch. A GPU makes that much faster and lighter on the server: a 4K HEVC film becomes 1080p H.264 without keeping the CPU busy.
 
-At startup Lusoria tests what the machine's FFmpeg can use, with a one-second test encode, and picks the best that works:
+At startup Denlight tests what the machine's FFmpeg can use, with a one-second test encode, and picks the best that works:
 
 | Hardware | Backend |
 | --- | --- |
@@ -29,27 +29,27 @@ The same section turns on [adaptive quality](/docs/server/streaming-quality/), w
 If the GPU can't handle a file (an old codec, a profile it doesn't decode), that playback starts again on the CPU, and the file keeps using the CPU from then on, so nobody sees an error.
 
 <!-- since: v0.2.14 -->
-A server without a GPU that works converts on the CPU, and that's fine: Lusoria keeps its streams to what the CPU can make ahead of the player (see [What it costs the server](/docs/server/streaming-quality/#what-it-costs-the-server)). When a GPU is there but its test failed, **Why the GPU isn't used** under **Converting with** shows FFmpeg's message, for when you want to look into it.
+A server without a GPU that works converts on the CPU, and that's fine: Denlight keeps its streams to what the CPU can make ahead of the player (see [What it costs the server](/docs/server/streaming-quality/#what-it-costs-the-server)). When a GPU is there but its test failed, **Why the GPU isn't used** under **Converting with** shows FFmpeg's message, for when you want to look into it.
 
 ## Video decoder chips
 
-Some machines have a chip that decodes video but can't encode it: Apple silicon running Asahi Linux, and the HEVC decoder on a Raspberry Pi 4 or 5. Unpacking a 4K HEVC picture is more than half the work of converting it, so Lusoria uses such a chip when there's no GPU that encodes: the chip decodes, and the CPU resizes and encodes. **Converting with** then says *Video is decoded by the chip's video decoder, then resized and encoded on the CPU.*
+Some machines have a chip that decodes video but can't encode it: Apple silicon running Asahi Linux, and the HEVC decoder on a Raspberry Pi 4 or 5. Unpacking a 4K HEVC picture is more than half the work of converting it, so Denlight uses such a chip when there's no GPU that encodes: the chip decodes, and the CPU resizes and encodes. **Converting with** then says *Video is decoded by the chip's video decoder, then resized and encoded on the CPU.*
 
-At startup Lusoria decodes a short H.264, HEVC and VP9 sample on the chip and keeps only the codecs where the chip really did the work; other files convert on the CPU as before. The CPU still encodes, so the [limits for converting on the CPU](/docs/server/streaming-quality/#what-it-costs-the-server) still apply, except that 4K HDR keeps 1080p.
+At startup Denlight decodes a short H.264, HEVC and VP9 sample on the chip and keeps only the codecs where the chip really did the work; other files convert on the CPU as before. The CPU still encodes, so the [limits for converting on the CPU](/docs/server/streaming-quality/#what-it-costs-the-server) still apply, except that 4K HDR keeps 1080p.
 
 What the chip needs:
 
-- **Raspberry Pi:** Raspberry Pi OS's own FFmpeg, which can decode HEVC on the chip. Install Lusoria from the [packages](/docs/getting-started/install/) so it uses that FFmpeg. If you try it, a [compatibility report](https://github.com/yeixio/lusoria/issues/new?template=compatibility_report.yml) helps.
-- **Apple silicon on Linux:** the Asahi video decoder driver with its firmware, and [libva-v4l2_request](https://github.com/EdupugantiAkhil/libva-v4l2_request), which lets FFmpeg reach it. Lusoria sets `LIBVA_DRIVER_NAME=v4l2_request` itself, only for its own conversions. As of late 2026 the Asahi team hasn't switched the decoder on for everyone yet, so on most Asahi installs Lusoria still converts on the CPU. It starts using the chip on its own once your distribution ships it.
+- **Raspberry Pi:** Raspberry Pi OS's own FFmpeg, which can decode HEVC on the chip. Install Denlight from the [packages](/docs/getting-started/install/) so it uses that FFmpeg. If you try it, a [compatibility report](https://github.com/yeixio/denlight/issues/new?template=compatibility_report.yml) helps.
+- **Apple silicon on Linux:** the Asahi video decoder driver with its firmware, and [libva-v4l2_request](https://github.com/EdupugantiAkhil/libva-v4l2_request), which lets FFmpeg reach it. Denlight sets `LIBVA_DRIVER_NAME=v4l2_request` itself, only for its own conversions. As of late 2026 the Asahi team hasn't switched the decoder on for everyone yet, so on most Asahi installs Denlight still converts on the CPU. It starts using the chip on its own once your distribution ships it.
 
-On a Mac running macOS, [Lusoria Server](/docs/getting-started/mac/) uses the Mac's own video engine (VideoToolbox), which decodes and encodes.
+On a Mac running macOS, [Denlight Server](/docs/getting-started/mac/) uses the Mac's own video engine (VideoToolbox), which decodes and encodes.
 
 <!-- /since -->
 
 <!-- since: v0.2.0 -->
 ## Repackaging instead of converting
 
-Often a device plays the picture fine and only the rest of the file is the problem: an MKV on an iPhone, or a film whose sound is TrueHD or DTS. Then Lusoria doesn't convert the picture at all. It repackages it as it is and converts only the sound, which takes almost no work and keeps the picture exactly as good as the file.
+Often a device plays the picture fine and only the rest of the file is the problem: an MKV on an iPhone, or a film whose sound is TrueHD or DTS. Then Denlight doesn't convert the picture at all. It repackages it as it is and converts only the sound, which takes almost no work and keeps the picture exactly as good as the file.
 
 The apps and the web player tell the server which video they decode (H.264, HEVC, AV1) and whether the screen shows HDR. A picture they decode is copied, in 4K and HDR if that's what the file has, as long as:
 
@@ -57,7 +57,7 @@ The apps and the web player tell the server which video they decode (H.264, HEVC
 - no picture subtitle is drawn into the video, and
 - the quality is **Auto** or **Original** and within any cap for watching away from home.
 
-Until [media analysis](/docs/server/media-analysis/) has looked at a new HEVC or AV1 file, Lusoria doesn't know whether it's HDR, so it only repackages it for an HDR screen. With **Auto**, playback moves to the adaptive stream if the connection can't keep up with the original.
+Until [media analysis](/docs/server/media-analysis/) has looked at a new HEVC or AV1 file, Denlight doesn't know whether it's HDR, so it only repackages it for an HDR screen. With **Auto**, playback moves to the adaptive stream if the connection can't keep up with the original.
 
 **Settings → Server health** shows each stream as **Repackaging video** or **Converting video**, and for a conversion, why: the device can't play the video format, the screen can't show the HDR, or a lower quality was picked.
 
@@ -66,7 +66,7 @@ Until [media analysis](/docs/server/media-analysis/) has looked at a new HEVC or
 <!-- since: v0.2.0 -->
 ## HDR on screens without it
 
-Converted video is always SDR, so when Lusoria converts an HDR film (HDR10, HDR10+, HLG or Dolby Vision) it tone maps it: the bright HDR picture is brought down to what an SDR screen shows, instead of coming out flat and grey. A screen that shows HDR gets the HDR picture as it is whenever it can, [repackaged](#repackaging-instead-of-converting) rather than converted.
+Converted video is always SDR, so when Denlight converts an HDR film (HDR10, HDR10+, HLG or Dolby Vision) it tone maps it: the bright HDR picture is brought down to what an SDR screen shows, instead of coming out flat and grey. A screen that shows HDR gets the HDR picture as it is whenever it can, [repackaged](#repackaging-instead-of-converting) rather than converted.
 
 **Settings → Streaming → Transcoding → HDR tone mapping** picks how: **Hable** (the default) keeps highlights natural, **Mobius** keeps more of the brightness, and **Reinhard** gives softer highlights. **Off** turns it off.
 
@@ -75,7 +75,7 @@ Converted video is always SDR, so when Lusoria converts an HDR film (HDR10, HDR1
 - Tone mapping needs an FFmpeg built with zimg. The Docker image and the Linux packages have one. Homebrew's FFmpeg doesn't, so a server installed with `brew` converts HDR films without tone mapping. The setting says so when the server's FFmpeg can't.
 <!-- /since -->
 <!-- since: v0.3.0 -->
-- Lusoria Server, the Mac app, tone maps too: the FFmpeg inside it now includes zimg.
+- Denlight Server, the Mac app, tone maps too: the FFmpeg inside it now includes zimg.
 <!-- /since -->
 <!-- since: v0.2.0 -->
 - With a GPU, the picture is still decoded and resized on the GPU, and tone mapped on the CPU at the smaller size, which is light work.
@@ -108,7 +108,7 @@ Dolby Vision files come in a few kinds (profiles), and each plays the best way t
 <!-- since: v0.2.4 -->
 ## When the transcode folder runs short of room
 
-A transcode writes the video into the transcode folder as it plays, and a repackaged 4K remux takes as much room as its file: a 100 GB film needs 100 GB. Before FFmpeg starts, Lusoria works out how much the rest of the video will take and compares it with the room the folder has.
+A transcode writes the video into the transcode folder as it plays, and a repackaged 4K remux takes as much room as its file: a 100 GB film needs 100 GB. Before FFmpeg starts, Denlight works out how much the rest of the video will take and compares it with the room the folder has.
 
 - **It fits.** The transcode runs as usual, and seeking back anywhere is instant.
 - **It doesn't fit.** The transcode saves space: it keeps only the minutes around where the player is. Pieces more than two minutes behind are deleted, and FFmpeg waits once it's three minutes ahead, going on as the player catches up. Any length of film plays in a few gigabytes. Seeking further back than what's kept starts the transcode again from there, which takes a moment longer.
@@ -118,38 +118,38 @@ The room is checked every few seconds while transcodes run. When something else 
 
 Admins see the room left under **Transcodes** in [Server health](/docs/server/server-health/), with a warning while transcodes are saving space. The **Transcodes run out of room** [alert](/docs/server/alerts/) sends a heads-up as soon as transcodes start saving space (at most once a day), before any video fails, and a warning if one does.
 
-Lusoria keeps 512 MB free on the disk for everything else, such as the database. When the folder's volume has a size limit smaller than its disk, as a Kubernetes `emptyDir` does, set `LUSORIA_CACHE_LIMIT` to it so Lusoria keeps within it ([configuration](/docs/server/configuration/)). The [Helm chart](/docs/server/kubernetes/) does this for you.
+Denlight keeps 512 MB free on the disk for everything else, such as the database. When the folder's volume has a size limit smaller than its disk, as a Kubernetes `emptyDir` does, set `DENLIGHT_CACHE_LIMIT` to it so Denlight keeps within it ([configuration](/docs/server/configuration/)). The [Helm chart](/docs/server/kubernetes/) does this for you.
 <!-- /since -->
 
 <!-- since: v0.2.14 -->
 ## Pausing during a transcode
 
-Players often stop asking for video for a few minutes while they play from what they've already loaded, so a transcode keeps going while its player is quiet. When a player asks for nothing for five minutes, because it's paused or its network dropped, Lusoria pauses that transcode where it is, so it uses no processor time while nobody watches. Press play within 30 minutes and the video carries on straight away from the same transcode. After 30 minutes it's stopped and its files are cleared, and pressing play starts a new one from the same spot, which takes a few seconds. A live TV transcode stops after two minutes with nobody watching.
+Players often stop asking for video for a few minutes while they play from what they've already loaded, so a transcode keeps going while its player is quiet. When a player asks for nothing for five minutes, because it's paused or its network dropped, Denlight pauses that transcode where it is, so it uses no processor time while nobody watches. Press play within 30 minutes and the video carries on straight away from the same transcode. After 30 minutes it's stopped and its files are cleared, and pressing play starts a new one from the same spot, which takes a few seconds. A live TV transcode stops after two minutes with nobody watching.
 
 <!-- /since -->
 
-## Giving Lusoria a GPU
+## Giving Denlight a GPU
 
 **Docker:** pass `/dev/dri` in for AMD and Intel, and add the group that owns it on the host:
 
 ```yaml
 services:
-  lusoria:
-    image: ghcr.io/yeixio/lusoria:latest
+  denlight:
+    image: ghcr.io/yeixio/denlight:latest
     devices:
       - /dev/dri:/dev/dri
     group_add:
       - "993"   # the render group's number on the host: getent group render
 ```
 
-For NVIDIA, install the NVIDIA Container Toolkit on the host and request a GPU (`--gpus all`, or a `deploy.resources` reservation in Compose; the [`docker-compose.yml`](https://github.com/yeixio/lusoria/blob/main/docker-compose.yml) has both examples). The image includes FFmpeg with every Linux backend and the AMD and Intel drivers.
+For NVIDIA, install the NVIDIA Container Toolkit on the host and request a GPU (`--gpus all`, or a `deploy.resources` reservation in Compose; the [`docker-compose.yml`](https://github.com/yeixio/denlight/blob/main/docker-compose.yml) has both examples). The image includes FFmpeg with every Linux backend and the AMD and Intel drivers.
 
-**Kubernetes:** set `gpu.type` to `vaapi` or `nvidia`, and `nodeSelector` to keep Lusoria on the node with the GPU. For VAAPI, list the node's render group in `gpu.vaapi.groups`; if it's wrong, **Settings → Streaming → Transcoding** says which number it needs. See `gpu:` in the chart's [`values.yaml`](https://github.com/yeixio/lusoria/blob/main/deploy/helm/lusoria/values.yaml).
+**Kubernetes:** set `gpu.type` to `vaapi` or `nvidia`, and `nodeSelector` to keep Denlight on the node with the GPU. For VAAPI, list the node's render group in `gpu.vaapi.groups`; if it's wrong, **Settings → Streaming → Transcoding** says which number it needs. See `gpu:` in the chart's [`values.yaml`](https://github.com/yeixio/denlight/blob/main/deploy/helm/denlight/values.yaml).
 
-**Packages:** Lusoria uses the system's FFmpeg and drivers, and its user is already in the `render` and `video` groups.
+**Packages:** Denlight uses the system's FFmpeg and drivers, and its user is already in the `render` and `video` groups.
 
-On a machine with several GPUs, `LUSORIA_VAAPI_DEVICE` picks one for VAAPI, such as `/dev/dri/renderD129`.
+On a machine with several GPUs, `DENLIGHT_VAAPI_DEVICE` picks one for VAAPI, such as `/dev/dri/renderD129`.
 
 :::note[Help test it]
-VAAPI on AMD has been tried on real hardware so far. If you run one of the others, a [compatibility report](https://github.com/yeixio/lusoria/issues/new?template=compatibility_report.yml) helps a lot.
+VAAPI on AMD has been tried on real hardware so far. If you run one of the others, a [compatibility report](https://github.com/yeixio/denlight/issues/new?template=compatibility_report.yml) helps a lot.
 :::

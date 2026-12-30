@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 func TestConvertArgs(t *testing.T) {

@@ -6,12 +6,12 @@ import (
 )
 
 // Some albums are meant to play without a gap between songs: DJ mixes,
-// live albums, concept albums where one song runs into the next. Lusoria
+// live albums, concept albums where one song runs into the next. Denlight
 // listens for them (internal/gapless), and the household can turn it on or
 // off for any album; players then play the album's songs as one stream.
 
 // SetGapless saves the household's choice for an album: on, off, or nil to
-// leave it to Lusoria.
+// leave it to Denlight.
 func (s *Store) SetGapless(ctx context.Context, albumID int64, on *bool) error {
 	var v any
 	if on != nil {

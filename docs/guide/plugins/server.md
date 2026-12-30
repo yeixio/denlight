@@ -6,10 +6,10 @@ sidebar:
   order: 4
 ---
 
-The server part is a WebAssembly module that runs inside Lusoria. Lusoria calls it to file the items of a library, to look up details, and to tell it about events. Write it in Go with the SDK, or in [another language](#other-languages).
+The server part is a WebAssembly module that runs inside Denlight. Denlight calls it to file the items of a library, to look up details, and to tell it about events. Write it in Go with the SDK, or in [another language](#other-languages).
 
 ```sh
-go get github.com/yeixio/lusoria/pluginsdk@latest
+go get github.com/yeixio/denlight/pluginsdk@latest
 ```
 
 ## The sandbox
@@ -19,13 +19,13 @@ Each call runs in a sandbox, [wazero](https://wazero.io), that sees only:
 | What | Where the plugin sees it |
 | --- | --- |
 | The folders of the library being scanned, read only | At their own paths, such as `/media/games`. A Windows folder like `C:\Games` is `/C/Games`. |
-| The plugin's own package, read only | `plugin.PackageDir` (`/_lusoria/plugin`) |
-| A folder of the plugin's own, to keep things in | `plugin.DataDir` (`/_lusoria/data`) |
+| The plugin's own package, read only | `plugin.PackageDir` (`/_denlight/plugin`) |
+| A folder of the plugin's own, to keep things in | `plugin.DataDir` (`/_denlight/data`) |
 | The network | Only through `plugin.Fetch`, only over https, and only to the hosts in [`permissions.network`](/docs/plugins/manifest/#permissions) |
 
-Each call can use 1 GB of memory and run for two minutes. A call that panics or runs out of time or memory fails on its own. Lusoria carries on, and starts a fresh copy of the plugin for the next scan.
+Each call can use 1 GB of memory and run for two minutes. A call that panics or runs out of time or memory fails on its own. Denlight carries on, and starts a fresh copy of the plugin for the next scan.
 
-Use the `os`, `io/fs` and `path/filepath` packages to read files, as in any Go program. The paths Lusoria hands over work as they are.
+Use the `os`, `io/fs` and `path/filepath` packages to read files, as in any Go program. The paths Denlight hands over work as they are.
 
 ## Registering handlers
 
@@ -34,7 +34,7 @@ A Go plugin is a `main` package that registers its handlers in `init`, and has a
 ```go
 package main
 
-import plugin "github.com/yeixio/lusoria/pluginsdk"
+import plugin "github.com/yeixio/denlight/pluginsdk"
 
 func init() {
 	plugin.Register(plugin.Handlers{
@@ -47,7 +47,7 @@ func init() {
 func main() {}
 ```
 
-Leave out the handlers you don't need. Build it as a WASI reactor, or let `lusoria-plugin build` do it:
+Leave out the handlers you don't need. Build it as a WASI reactor, or let `denlight-plugin build` do it:
 
 ```sh
 GOOS=wasip1 GOARCH=wasm go build -buildmode=c-shared -o server.wasm .
@@ -55,7 +55,7 @@ GOOS=wasip1 GOARCH=wasm go build -buildmode=c-shared -o server.wasm .
 
 ## Filing files: Index
 
-During a scan of a library of one of your kinds, Lusoria calls `Index` once for each file whose extension the kind lists.
+During a scan of a library of one of your kinds, Denlight calls `Index` once for each file whose extension the kind lists.
 
 ```go
 func index(r plugin.IndexRequest) (plugin.IndexResult, error)
@@ -73,7 +73,7 @@ func index(r plugin.IndexRequest) (plugin.IndexResult, error)
 
 Return `plugin.IndexResult{Item: item}` to file the file, or an empty result to skip it, for instance when it's part of something another file stands for. An error is logged as a warning and the file is left out. Empty files and files and folders whose names start with `.` are never sent.
 
-Once a file is filed, Lusoria asks about it again only when it changes, so `Index` can take its time. Files that were skipped or failed are asked about again at the next scan. To read a large list once and use it for every file, load it with `sync.Once` from `PackageDir`. One copy of the plugin answers all of a scan's files in turn.
+Once a file is filed, Denlight asks about it again only when it changes, so `Index` can take its time. Files that were skipped or failed are asked about again at the next scan. To read a large list once and use it for every file, load it with `sync.Once` from `PackageDir`. One copy of the plugin answers all of a scan's files in turn.
 
 ### Item
 
@@ -89,14 +89,14 @@ Once a file is filed, Lusoria asks about it again only when it changes, so `Inde
 | `Rating` | Out of 10. |
 | `Facts` | Up to 20 labelled lines shown on the title's page, such as *Manufacturer: Namco*. A label is up to 100 characters, a value up to 500. Facts without both are left out. |
 | `Poster`, `Backdrop` | A picture: a file the plugin can see, such as `snap/pacman.png` next to the file, or an `https://` URL. Anything else is left out. |
-| `Parents` | Containers the item sits in, outermost first, such as a system and then a series. Each has a `Kind` (one of the plugin's item kinds), a `Title`, and optionally a `Year`, `Index`, `Poster` and `Backdrop`. Lusoria makes each container once and shares it between every item that names the same one. |
+| `Parents` | Containers the item sits in, outermost first, such as a system and then a series. Each has a `Kind` (one of the plugin's item kinds), a `Title`, and optionally a `Year`, `Index`, `Poster` and `Backdrop`. Denlight makes each container once and shares it between every item that names the same one. |
 | `Data` | Anything the player needs to know, such as which emulator to load. It's kept with the item as JSON, up to 64 KB, and handed to the player as `pluginData`. |
 
-Lusoria refuses an item whose kind isn't one of the library kind's `itemKinds`, or whose parents aren't the plugin's kinds. `lusoria-plugin scan` shows these problems for each file.
+Denlight refuses an item whose kind isn't one of the library kind's `itemKinds`, or whose parents aren't the plugin's kinds. `denlight-plugin scan` shows these problems for each file.
 
 ## Looking up details: Lookup
 
-If `plugin.json` lists item kinds under `metadata`, Lusoria calls `Lookup` after a scan for each item of those kinds that hasn't been looked up yet.
+If `plugin.json` lists item kinds under `metadata`, Denlight calls `Lookup` after a scan for each item of those kinds that hasn't been looked up yet.
 
 ```go
 func lookup(r plugin.LookupRequest) (*plugin.Details, error)
@@ -132,11 +132,11 @@ res, err := plugin.Fetch(plugin.Request{
 // res.Status, res.Headers (lower-case names), res.Body
 ```
 
-`plugin.Get(url)` is the short form for a GET that wants a 200. Only `https://` URLs on hosts in `permissions.network` work. Answers are limited to 32 MB, and each request to 30 seconds. Lusoria sends a `User-Agent` of `Lusoria plugin <id>/<version>` unless you set one.
+`plugin.Get(url)` is the short form for a GET that wants a 200. Only `https://` URLs on hosts in `permissions.network` work. Answers are limited to 32 MB, and each request to 30 seconds. Denlight sends a `User-Agent` of `Denlight plugin <id>/<version>` unless you set one.
 
 ## Events
 
-If `plugin.json` lists events, Lusoria calls `Event` when one happens:
+If `plugin.json` lists events, Denlight calls `Event` when one happens:
 
 | Type | When | What's set |
 | --- | --- | --- |
@@ -147,7 +147,7 @@ If `plugin.json` lists events, Lusoria calls `Event` when one happens:
 
 `Item` has the item's `ID`, `LibraryID`, `Kind`, `Title` and `Year`, plus `ShowTitle`, `Season` and `Episode` for an episode and `TMDBID` for movies and shows. `User` is the account or profile, with `ID` and `Name`. `Played` has `PositionMs`, `DurationMs` and `Finished`. Events cover the whole server, not just the plugin's own items, so a plugin can, for example, keep a watch diary of everything someone plays.
 
-Events are delivered one at a time, in order. Lusoria never waits for a plugin, so a plugin that falls far behind misses events. An event's error is logged.
+Events are delivered one at a time, in order. Denlight never waits for a plugin, so a plugin that falls far behind misses events. An event's error is logged.
 
 ## Keeping things: DataDir
 
@@ -162,20 +162,20 @@ plugin.Warn("no artwork for %s", name)
 plugin.Error("bad list: %v", err)
 ```
 
-Lines go to Lusoria's log, marked `plugin=<id>`. Whatever the plugin prints to standard output or standard error goes there too.
+Lines go to Denlight's log, marked `plugin=<id>`. Whatever the plugin prints to standard output or standard error goes there too.
 
 ## Other languages
 
-Any language that builds a WASI preview 1 **reactor** module (one with `_initialize` and no `main` to run) can write a server part: Rust, C, Zig, AssemblyScript, TinyGo and others. The module talks to Lusoria through four exports and three imports, with JSON messages in its memory.
+Any language that builds a WASI preview 1 **reactor** module (one with `_initialize` and no `main` to run) can write a server part: Rust, C, Zig, AssemblyScript, TinyGo and others. The module talks to Denlight through four exports and three imports, with JSON messages in its memory.
 
 The module exports:
 
 | Export | Signature | |
 | --- | --- | --- |
 | `_initialize` | `() -> ()` | Run once when the module starts. |
-| `lusoria_malloc` | `(size i32) -> i32` | Memory for Lusoria to write a request into. |
-| `lusoria_free` | `(ptr i32) -> ()` | Lusoria is done with a buffer the plugin handed it. |
-| `lusoria_handle` | `(ptr i32, len i32) -> i64` | Answer the request at `ptr`, a buffer from `lusoria_malloc` that's the plugin's to free. The result is the answer's address in the high 32 bits and its length in the low 32. Lusoria reads the answer, then calls `lusoria_free` on it. |
+| `denlight_malloc` | `(size i32) -> i32` | Memory for Denlight to write a request into. |
+| `denlight_free` | `(ptr i32) -> ()` | Denlight is done with a buffer the plugin handed it. |
+| `denlight_handle` | `(ptr i32, len i32) -> i64` | Answer the request at `ptr`, a buffer from `denlight_malloc` that's the plugin's to free. The result is the answer's address in the high 32 bits and its length in the low 32. Denlight reads the answer, then calls `denlight_free` on it. |
 
 Requests are `{"method": "...", "params": {...}}`. Answers are `{"result": ...}` or `{"error": "..."}`:
 
@@ -185,9 +185,9 @@ Requests are `{"method": "...", "params": {...}}`. Answers are `{"result": ...}`
 | `metadata.lookup` | `kind`, `title`, `year`, `data`, `config` | `Details`, or `null` for no match |
 | `event` | `type`, `time` (milliseconds since 1970), `item`, `library`, `user`, `played`, `config` | `null` |
 
-`Item` is `kind`, `title`, `sortTitle`, `year`, `index`, `overview`, `genres`, `rating`, `facts` (each `label` and `value`), `poster`, `backdrop`, `parents` (each `kind`, `title`, `year`, `index`, `poster`, `backdrop`) and `data`. The Go SDK's [types](https://github.com/yeixio/lusoria/blob/main/pluginsdk/plugin.go) are the reference for every field's JSON name.
+`Item` is `kind`, `title`, `sortTitle`, `year`, `index`, `overview`, `genres`, `rating`, `facts` (each `label` and `value`), `poster`, `backdrop`, `parents` (each `kind`, `title`, `year`, `index`, `poster`, `backdrop`) and `data`. The Go SDK's [types](https://github.com/yeixio/denlight/blob/main/pluginsdk/plugin.go) are the reference for every field's JSON name.
 
-The module imports, from the module named `lusoria`:
+The module imports, from the module named `denlight`:
 
 | Import | Signature | |
 | --- | --- | --- |
@@ -197,4 +197,4 @@ The module imports, from the module named `lusoria`:
 
 A fetch request is `{"method", "url", "headers", "body"}` and its answer is `{"status", "headers", "body"}` or `{"error"}`, with bodies base64 encoded.
 
-`lusoria-plugin scan`, `lookup`, `event` and `try` run any module that follows these rules, so you can test a plugin in another language with them too.
+`denlight-plugin scan`, `lookup`, `event` and `try` run any module that follows these rules, so you can test a plugin in another language with them too.

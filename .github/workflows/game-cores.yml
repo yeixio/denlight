@@ -6,7 +6,7 @@ name: Game emulators
 # (games/cores-tag.sh names it). The Docker image and the Linux packages
 # download them instead of compiling them. MAME is built on its own
 # (mame-core.yml). Everything is built on Ubuntu 22.04, whose glibc (2.35)
-# is older than any system Lusoria runs on, so the emulators load in the
+# is older than any system Denlight runs on, so the emulators load in the
 # image and on Debian 12+, Ubuntu 22.04+ and Fedora alike.
 on:
   push:
@@ -71,15 +71,15 @@ jobs:
       - name: Package
         run: |
           ls -la out out/cores
-          tar -C out -cf - . | xz -T0 -6 > 'lusoria-games-linux-${{ matrix.arch }}.tar.xz'
+          tar -C out -cf - . | xz -T0 -6 > 'denlight-games-linux-${{ matrix.arch }}.tar.xz'
           ls -la ./*.tar.xz
       - uses: actions/upload-artifact@v4
         with:
           name: games-${{ matrix.arch }}
-          path: lusoria-games-linux-${{ matrix.arch }}.tar.xz
+          path: denlight-games-linux-${{ matrix.arch }}.tar.xz
           compression-level: 0
 
-  # Apple silicon Macs, for Lusoria Server.app. An emulator that doesn't
+  # Apple silicon Macs, for Denlight Server.app. An emulator that doesn't
   # build or load on a Mac yet is left out (KEEP_GOING), and its games say
   # there's no emulator there.
   build-mac:
@@ -89,7 +89,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 120
     env:
-      # The oldest macOS Lusoria Server.app runs on.
+      # The oldest macOS Denlight Server.app runs on.
       MACOSX_DEPLOYMENT_TARGET: '13.0'
     steps:
       - uses: actions/checkout@v4
@@ -98,13 +98,13 @@ jobs:
       - name: Package
         run: |
           ls -la out out/cores
-          file out/lusoria-game-runner out/cores/*.so
-          tar -C out -cf - . | xz -T0 -6 > lusoria-games-darwin-arm64.tar.xz
+          file out/denlight-game-runner out/cores/*.so
+          tar -C out -cf - . | xz -T0 -6 > denlight-games-darwin-arm64.tar.xz
           ls -la ./*.tar.xz
       - uses: actions/upload-artifact@v4
         with:
           name: games-darwin-arm64
-          path: lusoria-games-darwin-arm64.tar.xz
+          path: denlight-games-darwin-arm64.tar.xz
           compression-level: 0
 
   # Windows, cross-built with MinGW, then checked on real Windows below.
@@ -131,12 +131,12 @@ jobs:
               exit 1
             fi
           done
-          tar -C out -cf - . | xz -T0 -6 > lusoria-games-windows-amd64.tar.xz
+          tar -C out -cf - . | xz -T0 -6 > denlight-games-windows-amd64.tar.xz
           ls -la ./*.tar.xz
       - uses: actions/upload-artifact@v4
         with:
           name: games-windows-amd64
-          path: lusoria-games-windows-amd64.tar.xz
+          path: denlight-games-windows-amd64.tar.xz
           compression-level: 0
 
   test-windows:
@@ -152,13 +152,13 @@ jobs:
           name: games-windows-amd64
       - name: Every emulator loads, and the runner plays
         run: |
-          mkdir games && xz -dc lusoria-games-windows-amd64.tar.xz | tar -C games -xf -
+          mkdir games && xz -dc denlight-games-windows-amd64.tar.xz | tar -C games -xf -
           cd games
           for c in cores/*.so; do
-            echo "$c: $(./lusoria-game-runner.exe --info "$c")"
+            echo "$c: $(./denlight-game-runner.exe --info "$c")"
           done
-          # The lag test plays until Lusoria (here, printf) closes stdin.
-          printf 'B\0\1\0' | ./lusoria-game-runner.exe cores/lagtest.so - . . > out.bin
+          # The lag test plays until Denlight (here, printf) closes stdin.
+          printf 'B\0\1\0' | ./denlight-game-runner.exe cores/lagtest.so - . . > out.bin
           head -c 1 out.bin | grep -q I
           ls -l out.bin
 
@@ -180,11 +180,11 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sha256sum lusoria-games-*.tar.xz > SHA256SUMS
+          sha256sum denlight-games-*.tar.xz > SHA256SUMS
           cat SHA256SUMS
-          gh release create '${{ needs.version.outputs.tag }}' lusoria-games-*.tar.xz SHA256SUMS \
+          gh release create '${{ needs.version.outputs.tag }}' denlight-games-*.tar.xz SHA256SUMS \
             --repo '${{ github.repository }}' \
             --target "${{ github.ref == 'refs/heads/main' && github.sha || 'main' }}" \
             --title 'Game emulators (${{ needs.version.outputs.tag }})' \
-            --notes 'The game runner and emulators in games/cores.txt, built for Linux (amd64, arm64, 32-bit ARM), Apple silicon Macs and Windows (x64). The Lusoria server image, the Linux packages, Lusoria Server.app and the Windows installers include them. Each emulator is built from the commit listed in games/cores.txt; its licence is in licenses/.' \
+            --notes 'The game runner and emulators in games/cores.txt, built for Linux (amd64, arm64, 32-bit ARM), Apple silicon Macs and Windows (x64). The Denlight server image, the Linux packages, Denlight Server.app and the Windows installers include them. Each emulator is built from the commit listed in games/cores.txt; its licence is in licenses/.' \
             --latest=false

@@ -1,6 +1,6 @@
 ---
 title: Settings reference
-description: Every server setting you can give Lusoria as an environment variable or a flag.
+description: Every server setting you can give Denlight as an environment variable or a flag.
 sidebar:
   order: 12
 ---
@@ -56,85 +56,85 @@ The phone and TV apps have **Reset to default** at the bottom of their settings 
 
 ## Server settings
 
-Most of Lusoria is set up in the web player under **Settings**. A few things about the server itself are set when it starts, as environment variables or flags:
+Most of Denlight is set up in the web player under **Settings**. A few things about the server itself are set when it starts, as environment variables or flags:
 
 | Install | Where they go |
 | --- | --- |
 | Docker | `-e NAME=value` on `docker run`, or `environment:` in Compose |
-| apt, dnf | `/etc/lusoria/lusoria.env`, then `sudo systemctl restart lusoria` |
-| Homebrew | `$(brew --prefix)/etc/lusoria/lusoria.env`, then `brew services restart lusoria` |
-| Mac app | **Settings → Edit advanced settings** in its menu (`~/Library/Application Support/Lusoria Server/lusoria.env`), then **Restart server** |
+| apt, dnf | `/etc/denlight/denlight.env`, then `sudo systemctl restart denlight` |
+| Homebrew | `$(brew --prefix)/etc/denlight/denlight.env`, then `brew services restart denlight` |
+| Mac app | **Settings → Edit advanced settings** in its menu (`~/Library/Application Support/Denlight Server/denlight.env`), then **Restart server** |
 | Helm | `env:` in your values |
 
 <!-- since: v0.2.19 -->
-Every setting can also start with `LUSORIA_` instead of `LUSORIA_`, such as `LUSORIA_ADDR`. When both are set, the `LUSORIA_` one is used. Settings you already have keep working as they are.
+Every setting can also start with `DENLIGHT_` instead of `DENLIGHT_`, such as `DENLIGHT_ADDR`. When both are set, the `DENLIGHT_` one is used. Settings you already have keep working as they are.
 <!-- /since -->
 
 | Variable | Default | What it does |
 | --- | --- | --- |
-| `LUSORIA_ADDR` | `:7171` | Listen address |
-| `LUSORIA_DATA_DIR` | `./data` | SQLite database (when used), image cache, transcode scratch space |
+| `DENLIGHT_ADDR` | `:7171` | Listen address |
+| `DENLIGHT_DATA_DIR` | `./data` | SQLite database (when used), image cache, transcode scratch space |
 <!-- since: v0.2.4 -->
-| `LUSORIA_CACHE_LIMIT` | none | How much the data folder's volume may hold when that's less than its disk, such as `50Gi` or `45G`: a Kubernetes `emptyDir`'s `sizeLimit` or a quota. Transcodes keep within it ([more](/docs/server/transcoding/#when-the-transcode-folder-runs-short-of-room)). The Helm chart sets it |
+| `DENLIGHT_CACHE_LIMIT` | none | How much the data folder's volume may hold when that's less than its disk, such as `50Gi` or `45G`: a Kubernetes `emptyDir`'s `sizeLimit` or a quota. Transcodes keep within it ([more](/docs/server/transcoding/#when-the-transcode-folder-runs-short-of-room)). The Helm chart sets it |
 <!-- /since -->
-| `LUSORIA_DATABASE_URL` | empty | `postgres://…` to use PostgreSQL instead of SQLite ([moving the database](/docs/server/moving-the-database/) copies everything over) |
-| `LUSORIA_TMDB_KEY` | empty | TMDB API key or read access token, for [posters and details](/docs/getting-started/posters-and-details/) |
+| `DENLIGHT_DATABASE_URL` | empty | `postgres://…` to use PostgreSQL instead of SQLite ([moving the database](/docs/server/moving-the-database/) copies everything over) |
+| `DENLIGHT_TMDB_KEY` | empty | TMDB API key or read access token, for [posters and details](/docs/getting-started/posters-and-details/) |
 <!-- since: v0.2.17 -->
-| `LUSORIA_OMDB_KEY` | empty | OMDb API key, for [IMDb, Rotten Tomatoes and Metacritic scores](/docs/getting-started/scores/). A key saved in Settings wins |
+| `DENLIGHT_OMDB_KEY` | empty | OMDb API key, for [IMDb, Rotten Tomatoes and Metacritic scores](/docs/getting-started/scores/). A key saved in Settings wins |
 <!-- /since -->
 <!-- since: v0.2.18 -->
-| `LUSORIA_TRAKT_CLIENT_ID` | empty | Client ID of this server's Trakt app, for [Trakt sync](/docs/household/trakt/). An app saved in Settings wins |
-| `LUSORIA_TRAKT_CLIENT_SECRET` | empty | That app's client secret |
+| `DENLIGHT_TRAKT_CLIENT_ID` | empty | Client ID of this server's Trakt app, for [Trakt sync](/docs/household/trakt/). An app saved in Settings wins |
+| `DENLIGHT_TRAKT_CLIENT_SECRET` | empty | That app's client secret |
 <!-- /since -->
-| `LUSORIA_RATING_COUNTRY` | `US` | Whose age ratings [kids profiles](/docs/household/profiles/) use, such as `GB`, `CA`, `AU` or `DE` |
-| `LUSORIA_MEDIA_ROOT` | `/` | Folder the library picker opens in |
-| `LUSORIA_MUSICBRAINZ` | `true` | Look up artists and albums on MusicBrainz, with covers and artist photos. Set `false` to use only local artwork |
+| `DENLIGHT_RATING_COUNTRY` | `US` | Whose age ratings [kids profiles](/docs/household/profiles/) use, such as `GB`, `CA`, `AU` or `DE` |
+| `DENLIGHT_MEDIA_ROOT` | `/` | Folder the library picker opens in |
+| `DENLIGHT_MUSICBRAINZ` | `true` | Look up artists and albums on MusicBrainz, with covers and artist photos. Set `false` to use only local artwork |
 <!-- since: v0.1.3 -->
-| `LUSORIA_OPENLIBRARY` | `true` | Look up audiobook covers and author photos on Open Library. Set `false` to use only local artwork |
+| `DENLIGHT_OPENLIBRARY` | `true` | Look up audiobook covers and author photos on Open Library. Set `false` to use only local artwork |
 <!-- /since -->
 <!-- since: v0.1.7 -->
-| `LUSORIA_PODCASTS_HOME_NETWORK` | `false` | Let [podcast](/docs/watching/podcasts/) feeds and episodes, and [radio stations](/docs/watching/music/#radio-stations), come from addresses on the home network too, for shows and streams you host yourself |
+| `DENLIGHT_PODCASTS_HOME_NETWORK` | `false` | Let [podcast](/docs/watching/podcasts/) feeds and episodes, and [radio stations](/docs/watching/music/#radio-stations), come from addresses on the home network too, for shows and streams you host yourself |
 <!-- /since -->
-| `LUSORIA_WIKIDATA` | `true` | Look up awards on Wikidata. Set `false` to skip awards |
-| `LUSORIA_WIKIPEDIA` | `true` | Look up games' summaries on Wikipedia and their genres on Wikidata. Set `false` to skip them |
+| `DENLIGHT_WIKIDATA` | `true` | Look up awards on Wikidata. Set `false` to skip awards |
+| `DENLIGHT_WIKIPEDIA` | `true` | Look up games' summaries on Wikipedia and their genres on Wikidata. Set `false` to skip them |
 <!-- until: v0.2.4 -->
-| `LUSORIA_SCAN_INTERVAL` | `15m` | How often libraries are rescanned in full; `0` turns it off ([more](/docs/server/new-files/)) |
+| `DENLIGHT_SCAN_INTERVAL` | `15m` | How often libraries are rescanned in full; `0` turns it off ([more](/docs/server/new-files/)) |
 <!-- /until -->
 <!-- since: v0.2.4 -->
-| `LUSORIA_SCAN_INTERVAL` | `6h` | How often libraries are rescanned in full until an admin picks an interval in Settings; `0` turns it off ([more](/docs/server/new-files/#full-rescans)) |
+| `DENLIGHT_SCAN_INTERVAL` | `6h` | How often libraries are rescanned in full until an admin picks an interval in Settings; `0` turns it off ([more](/docs/server/new-files/#full-rescans)) |
 <!-- /since -->
 <!-- until: v0.2.4 -->
-| `LUSORIA_WATCH_POLL_INTERVAL` | `30s` | How often folders on network shares are checked for new files |
+| `DENLIGHT_WATCH_POLL_INTERVAL` | `30s` | How often folders on network shares are checked for new files |
 <!-- /until -->
 <!-- since: v0.2.4 -->
-| `LUSORIA_WATCH_POLL_INTERVAL` | `2m` | How often folders on network shares are checked for new files until an admin picks in Settings ([more](/docs/server/new-files/)) |
+| `DENLIGHT_WATCH_POLL_INTERVAL` | `2m` | How often folders on network shares are checked for new files until an admin picks in Settings ([more](/docs/server/new-files/)) |
 <!-- /since -->
-| `LUSORIA_DISCOVERY` | `true` | Announce the server on the local network so the apps find it |
-| `LUSORIA_SERVER_NAME` | `Lusoria` | The name the apps show for this server |
-| `LUSORIA_PUBLIC_URL` | empty | The address the apps should use, such as `https://lusoria.example.com` |
-| `LUSORIA_HOME_ADDR` | empty | A second listen address just for the [home network](/docs/server/home-network/), such as `:7172` |
-| `LUSORIA_GAMES_PORT` | `7173` | The UDP port [games](/docs/server/games/) stream to players through; `0` for any |
-| `LUSORIA_GAMES_PUBLIC_IP` | empty | The addresses players reach the games port at, comma separated, when the server can't see its own (behind NAT or in a container). The Helm chart sets it |
-| `LUSORIA_GAMES_DIR` | `/usr/lib/lusoria/games` | Where the game runner and its emulators are; `off` turns games off |
-| `LUSORIA_REMOTE_ADDR` | `:7443` | HTTPS address for [remote access](/docs/server/remote-access/); `off` to not offer it |
-| `LUSORIA_CONNECT_URL` | `https://connect.lusoria.yeix.io` | The lookup service that helps the apps find the server after its address changes. It only learns the address, never carries media; `off` to not use it |
-| `LUSORIA_PLUGINS` | `true` | Let admins install [plugins](/docs/server/plugins/); `false` turns plugins off |
-| `LUSORIA_PLUGIN_CATALOG` | `https://lusoria.yeix.io/plugins.json` | The list of official plugins **Add plugin** offers; `off` for none |
+| `DENLIGHT_DISCOVERY` | `true` | Announce the server on the local network so the apps find it |
+| `DENLIGHT_SERVER_NAME` | `Denlight` | The name the apps show for this server |
+| `DENLIGHT_PUBLIC_URL` | empty | The address the apps should use, such as `https://denlight.example.com` |
+| `DENLIGHT_HOME_ADDR` | empty | A second listen address just for the [home network](/docs/server/home-network/), such as `:7172` |
+| `DENLIGHT_GAMES_PORT` | `7173` | The UDP port [games](/docs/server/games/) stream to players through; `0` for any |
+| `DENLIGHT_GAMES_PUBLIC_IP` | empty | The addresses players reach the games port at, comma separated, when the server can't see its own (behind NAT or in a container). The Helm chart sets it |
+| `DENLIGHT_GAMES_DIR` | `/usr/lib/denlight/games` | Where the game runner and its emulators are; `off` turns games off |
+| `DENLIGHT_REMOTE_ADDR` | `:7443` | HTTPS address for [remote access](/docs/server/remote-access/); `off` to not offer it |
+| `DENLIGHT_CONNECT_URL` | `https://connect.denlight.yeix.io` | The lookup service that helps the apps find the server after its address changes. It only learns the address, never carries media; `off` to not use it |
+| `DENLIGHT_PLUGINS` | `true` | Let admins install [plugins](/docs/server/plugins/); `false` turns plugins off |
+| `DENLIGHT_PLUGIN_CATALOG` | `https://denlight.yeix.io/plugins.json` | The list of official plugins **Add plugin** offers; `off` for none |
 <!-- since: v0.1.4 -->
-| `LUSORIA_DRAIN_DELAY` | `0s` | On shutdown, how long to keep serving after telling players the server is restarting, so a load balancer can move to another copy ([more](/docs/getting-started/updating/#updating-while-people-are-watching)) |
-| `LUSORIA_SHUTDOWN_TIMEOUT` | `10s` | On shutdown, how long requests in flight get to finish |
+| `DENLIGHT_DRAIN_DELAY` | `0s` | On shutdown, how long to keep serving after telling players the server is restarting, so a load balancer can move to another copy ([more](/docs/getting-started/updating/#updating-while-people-are-watching)) |
+| `DENLIGHT_SHUTDOWN_TIMEOUT` | `10s` | On shutdown, how long requests in flight get to finish |
 <!-- /since -->
-| `LUSORIA_FFMPEG`, `LUSORIA_FFPROBE` | `ffmpeg`, `ffprobe` | Paths to FFmpeg |
-| `LUSORIA_VAAPI_DEVICE` | empty | The GPU to use for VAAPI on a machine with several, such as `/dev/dri/renderD129` |
+| `DENLIGHT_FFMPEG`, `DENLIGHT_FFPROBE` | `ffmpeg`, `ffprobe` | Paths to FFmpeg |
+| `DENLIGHT_VAAPI_DEVICE` | empty | The GPU to use for VAAPI on a machine with several, such as `/dev/dri/renderD129` |
 
-Each variable also works as a flag: `LUSORIA_SCAN_INTERVAL=1h` is `--scan-interval=1h`.
+Each variable also works as a flag: `DENLIGHT_SCAN_INTERVAL=1h` is `--scan-interval=1h`.
 
 <!-- since: v0.2.4 -->
 ## Time zone
 
-The server's clock goes by its time zone: the times in its log, when Home's [holiday rows](/docs/watching/home/) start, and anything else that goes by the time of day. Lusoria starts in the computer's own time zone, or the one in the `TZ` environment variable (such as `TZ=America/Juneau`), which a container or Kubernetes install usually needs since it has none of its own.
+The server's clock goes by its time zone: the times in its log, when Home's [holiday rows](/docs/watching/home/) start, and anything else that goes by the time of day. Denlight starts in the computer's own time zone, or the one in the `TZ` environment variable (such as `TZ=America/Juneau`), which a container or Kubernetes install usually needs since it has none of its own.
 
-To pick another, open **Settings → Server health → Time zone** and choose one from the list. The first choice, **This computer's**, goes back to the computer's or `TZ`'s. Lusoria switches the next time it starts, and says so until then: restart it<!-- since: v0.2.4 --> with **Restart server** at the top of [Server health](/docs/server/server-health/#restart-the-server)<!-- /since -->, or wait for its next update.
+To pick another, open **Settings → Server health → Time zone** and choose one from the list. The first choice, **This computer's**, goes back to the computer's or `TZ`'s. Denlight switches the next time it starts, and says so until then: restart it<!-- since: v0.2.4 --> with **Restart server** at the top of [Server health](/docs/server/server-health/#restart-the-server)<!-- /since -->, or wait for its next update.
 
 ![The Time zone setting](../images/time-zone.webp)
 <!-- /since -->
@@ -146,11 +146,11 @@ SQLite is the default and needs nothing else. It's right for a single machine or
 <!-- since: v0.2.7 -->
 ### When PostgreSQL isn't answering
 
-If PostgreSQL is down, restarting, or on a machine that's off, Lusoria doesn't give up. It keeps trying, a little less often each time (up to every 30 seconds), and opens as soon as the database answers. Nobody needs to restart it.
+If PostgreSQL is down, restarting, or on a machine that's off, Denlight doesn't give up. It keeps trying, a little less often each time (up to every 30 seconds), and opens as soon as the database answers. Nobody needs to restart it.
 
-While it waits, the web player shows **Lusoria is waiting for its database** and checks again every few seconds, and the apps say the server isn't available yet. The server's log says `waiting for the database` with the reason on each try.
+While it waits, the web player shows **Denlight is waiting for its database** and checks again every few seconds, and the apps say the server isn't available yet. The server's log says `waiting for the database` with the reason on each try.
 
 On Kubernetes the server counts as alive but not ready while it waits (`/healthz` answers, `/readyz` doesn't), so it isn't restarted and gets no traffic until the database is back.
 
-Lusoria only stops when waiting can't help: when PostgreSQL says the password or user name is wrong, or that the database doesn't exist. Fix `LUSORIA_DATABASE_URL` and start it again.
+Denlight only stops when waiting can't help: when PostgreSQL says the password or user name is wrong, or that the database doesn't exist. Fix `DENLIGHT_DATABASE_URL` and start it again.
 <!-- /since -->

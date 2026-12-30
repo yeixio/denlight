@@ -1,0 +1,71 @@
+{{- $url := include "denlight.publicURL" . }}
+{{- if and .Values.discovery.enabled $url }}
+# Announces the server on the home network so the apps list it. Runs on the
+# host network, since multicast DNS doesn't cross the pod network; it only
+# answers lookups and doesn't serve anything. With a home port the apps
+# connect to the announcing node itself, so it runs on every node and only
+# the one Denlight is on answers (-follow): when Kubernetes moves the server,
+# the announcement moves with it.
+apiVersion: apps/v1
+{{- if .Values.discovery.homePort }}
+kind: DaemonSet
+{{- else }}
+kind: Deployment
+{{- end }}
+metadata:
+  name: {{ include "denlight.fullname" . }}-discovery
+  labels:
+    {{- include "denlight.labels" . | nindent 4 }}
+    app.kubernetes.io/component: discovery
+spec:
+  {{- if not .Values.discovery.homePort }}
+  replicas: 1
+  {{- end }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "denlight.name" . }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: discovery
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ include "denlight.name" . }}
+        app.kubernetes.io/instance: {{ .Release.Name }}
+        app.kubernetes.io/component: discovery
+    spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      {{- $podSecurity := deepCopy .Values.podSecurityContext }}
+      {{- with .Values.appArmorProfile }}
+      {{- $_ := set $podSecurity "appArmorProfile" . }}
+      {{- end }}
+      securityContext:
+        {{- toYaml $podSecurity | nindent 8 }}
+      containers:
+        - name: announce
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args:
+            - announce
+            - -url
+            - {{ $url | quote }}
+            - -name
+            - {{ .Values.discovery.name | quote }}
+            {{- if .Values.discovery.homePort }}
+            - -home-port
+            - {{ .Values.discovery.homePort | quote }}
+            - -follow
+            {{- end }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          resources:
+            {{- toYaml (.Values.discovery.resources | default (dict "requests" (dict "cpu" "5m" "memory" "16Mi") "limits" (dict "memory" "64Mi"))) | nindent 12 }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+{{- end }}

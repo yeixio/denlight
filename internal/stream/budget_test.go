@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/hwaccel"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/hwaccel"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // A CPU conversion that runs too slowly makes the next ones of files like

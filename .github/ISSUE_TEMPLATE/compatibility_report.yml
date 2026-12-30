@@ -1,5 +1,5 @@
 name: Compatibility report
-description: Tell us how Lusoria runs on your hardware, NAS, browser or TV.
+description: Tell us how Denlight runs on your hardware, NAS, browser or TV.
 labels: ["hardware"]
 body:
   - type: markdown
@@ -45,7 +45,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Lusoria version
+      label: Denlight version
     validations:
       required: true
   - type: textarea

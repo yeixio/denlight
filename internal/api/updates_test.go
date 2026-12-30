@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/update"
+	"github.com/yeixio/denlight/internal/update"
 )
 
 // Admins see the running version and any newer one, and choose the channel.
@@ -14,7 +14,7 @@ func TestUpdates(t *testing.T) {
 	gh := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case "/releases/latest":
-			fmt.Fprint(w, `{"tag_name":"v0.2.3","html_url":"https://github.com/yeixio/lusoria/releases/tag/v0.2.3"}`)
+			fmt.Fprint(w, `{"tag_name":"v0.2.3","html_url":"https://github.com/yeixio/denlight/releases/tag/v0.2.3"}`)
 		case "/branches/edge":
 			fmt.Fprint(w, `{"commit":{"sha":"2222222bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}}`)
 		case "/compare/v0.2.2...2222222bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb":

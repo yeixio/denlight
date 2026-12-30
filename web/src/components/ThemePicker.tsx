@@ -126,7 +126,7 @@ function ServerTheme({ themes }: { themes: Theme[] }) {
       <p className="text-xs text-faint">
         <Trans i18nKey="appearance.addYourOwn" components={{ code: <code className="text-muted" /> }} />{' '}
         <a
-          href="https://github.com/yeixio/lusoria/blob/main/docs/themes.md"
+          href="https://github.com/yeixio/denlight/blob/main/docs/themes.md"
           target="_blank"
           rel="noreferrer"
           className="underline hover:text-muted"

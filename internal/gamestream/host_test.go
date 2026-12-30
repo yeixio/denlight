@@ -18,7 +18,7 @@ import (
 	"github.com/coder/websocket"
 	"github.com/pion/rtp"
 
-	"github.com/yeixio/lusoria/internal/gamehost"
+	"github.com/yeixio/denlight/internal/gamehost"
 )
 
 // A PC game from a game host reaches the player over the direct stream,

@@ -1,5 +1,5 @@
 // Command stories is the server part of the Stories plugin, the example in
-// Lusoria's developer guide: it files text and Markdown files as stories,
+// Denlight's developer guide: it files text and Markdown files as stories,
 // with a title, an overview and a reading time, in a book for each
 // folder.
 package main
@@ -11,7 +11,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	plugin "github.com/yeixio/lusoria/pluginsdk"
+	plugin "github.com/yeixio/denlight/pluginsdk"
 )
 
 func init() {

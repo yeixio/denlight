@@ -1,6 +1,6 @@
 # Translations
 
-Lusoria's text in every language: the web player, the server's error
+Denlight's text in every language: the web player, the server's error
 messages, and the phone and TV apps, which copy this folder when they build.
 
 ```text
@@ -61,7 +61,7 @@ the English: short, plain, and talking to one person.
   the language uses must be there; a test checks it.
 - `<name>`, `<code>`, `<url>` and `<link>` are markup the web player fills
   in. Keep them around the same words.
-- Lusoria, TMDB, Radarr, Sonarr, YouTube and API field names stay as they
+- Denlight, TMDB, Radarr, Sonarr, YouTube and API field names stay as they
   are.
 
 ## Errors

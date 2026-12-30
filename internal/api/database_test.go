@@ -12,7 +12,7 @@ import (
 func TestDatabaseMove(t *testing.T) {
 	restarted := make(chan struct{}, 1)
 	admin, _, _ := newTestServerStore(t, func(s *Server) {
-		s.Database = DatabaseInfo{DSN: "/data/lusoria.db", Configured: "/data/lusoria.db", DataDir: s.MediaRoot}
+		s.Database = DatabaseInfo{DSN: "/data/denlight.db", Configured: "/data/denlight.db", DataDir: s.MediaRoot}
 		s.Restart = func() { restarted <- struct{}{} }
 	})
 	admin.do("POST", "/api/v1/setup", credentials{"admin", "correct horse"}, nil)
@@ -23,7 +23,7 @@ func TestDatabaseMove(t *testing.T) {
 		t.Fatalf("not an admin: %d", code)
 	}
 	var v databaseView
-	if code := admin.do("GET", "/api/v1/admin/database", nil, &v); code != http.StatusOK || v.Where != "/data/lusoria.db" || v.SuggestedFile == "" || !v.SQLiteOK {
+	if code := admin.do("GET", "/api/v1/admin/database", nil, &v); code != http.StatusOK || v.Where != "/data/denlight.db" || v.SuggestedFile == "" || !v.SQLiteOK {
 		t.Fatalf("view: %d %+v", code, v)
 	}
 	var e struct{ Error string }
@@ -47,7 +47,7 @@ func TestDatabaseMove(t *testing.T) {
 // On Kubernetes a SQLite file isn't offered: the data folder doesn't last.
 func TestDatabaseMoveKubernetes(t *testing.T) {
 	admin, _, _ := newTestServerStore(t, func(s *Server) {
-		s.Database = DatabaseInfo{DSN: "postgres://lusoria:x@db/lusoria", DataDir: s.MediaRoot, Kubernetes: true}
+		s.Database = DatabaseInfo{DSN: "postgres://denlight:x@db/denlight", DataDir: s.MediaRoot, Kubernetes: true}
 	})
 	admin.do("POST", "/api/v1/setup", credentials{"admin", "correct horse"}, nil)
 	admin, _ = tryLogin(t, admin, "admin", "correct horse")

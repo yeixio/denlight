@@ -6,12 +6,12 @@ import (
 	"testing"
 )
 
-// Settings are read under LUSORIA_* first, then the older LUSORIA_* names.
+// Settings are read under DENLIGHT_* first, then the older DENLIGHT_* names.
 func TestLoadReadsBothNames(t *testing.T) {
 	dir := t.TempDir()
-	t.Setenv("LUSORIA_DATA_DIR", dir)
-	t.Setenv("LUSORIA_SERVER_NAME", "Old")
-	t.Setenv("LUSORIA_SERVER_NAME", "New")
+	t.Setenv("DENLIGHT_DATA_DIR", dir)
+	t.Setenv("DENLIGHT_SERVER_NAME", "Old")
+	t.Setenv("DENLIGHT_SERVER_NAME", "New")
 	c, err := Load(nil)
 	if err != nil {
 		t.Fatal(err)
@@ -24,7 +24,7 @@ func TestLoadReadsBothNames(t *testing.T) {
 // A data folder from before the rename keeps its matinee.db.
 func TestSQLiteFileKeepsOldDatabase(t *testing.T) {
 	dir := t.TempDir()
-	if got := SQLiteFile(dir); got != filepath.Join(dir, "lusoria.db") {
+	if got := SQLiteFile(dir); got != filepath.Join(dir, "denlight.db") {
 		t.Fatalf("new folder: %s", got)
 	}
 	if err := os.WriteFile(filepath.Join(dir, "matinee.db"), nil, 0o600); err != nil {
@@ -33,10 +33,10 @@ func TestSQLiteFileKeepsOldDatabase(t *testing.T) {
 	if got := SQLiteFile(dir); got != filepath.Join(dir, "matinee.db") {
 		t.Fatalf("old folder: %s", got)
 	}
-	if err := os.WriteFile(filepath.Join(dir, "lusoria.db"), nil, 0o600); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "denlight.db"), nil, 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if got := SQLiteFile(dir); got != filepath.Join(dir, "lusoria.db") {
+	if got := SQLiteFile(dir); got != filepath.Join(dir, "denlight.db") {
 		t.Fatalf("both: %s", got)
 	}
 }

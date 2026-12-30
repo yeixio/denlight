@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // An album's songs play as one stream, and the household can say which
@@ -50,7 +50,7 @@ func TestGapless(t *testing.T) {
 		t.Fatalf("new album: %+v", album)
 	}
 
-	// Turned on, the album and its songs say so; null hands it back to Lusoria.
+	// Turned on, the album and its songs say so; null hands it back to Denlight.
 	var got store.Item
 	if code := c.do("PUT", "/api/v1/items/"+itoa(album.ID)+"/gapless", map[string]any{"gapless": true}, &got); code != 200 {
 		t.Fatalf("turn on: %d", code)

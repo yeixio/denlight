@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/arr"
-	"github.com/yeixio/lusoria/internal/arr/arrtest"
-	"github.com/yeixio/lusoria/internal/live"
-	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/denlight/internal/arr"
+	"github.com/yeixio/denlight/internal/arr/arrtest"
+	"github.com/yeixio/denlight/internal/live"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Box Office's notifications reach the person who asked for the title, on
@@ -48,7 +48,7 @@ func TestBoxOfficeNotifications(t *testing.T) {
 	req, _ := db.CreateRequest(ctx, store.Request{Kind: "movie", TMDBID: 693134, Title: "Dune: Part Two", Year: 2024, UserID: ellenUser.ID})
 	db.UpdateRequest(ctx, req.ID, store.RequestApproved, "", 0)
 
-	// What happened before Lusoria first looked isn't news.
+	// What happened before Denlight first looked isn't news.
 	radarr.Notify(arr.BoxOfficeNotification{Event: "download.imported", Audience: "everyone", Title: "Old news",
 		Media: &arr.BoxOfficeMedia{Kind: "movie", TMDBID: 693134}, At: time.Now()})
 	srv.ReadBoxOffice(ctx)
@@ -66,7 +66,7 @@ func TestBoxOfficeNotifications(t *testing.T) {
 	radarr.Notify(arr.BoxOfficeNotification{Event: "download.grabbed", Level: "info", Audience: "everyone", Title: "Downloading Arrival (2016)",
 		Media: &arr.BoxOfficeMedia{Kind: "movie", TMDBID: 329865}, At: time.Now()})
 	srv.ReadBoxOffice(ctx)
-	// Reading again (or from a second Lusoria pod) tells nobody twice.
+	// Reading again (or from a second Denlight pod) tells nobody twice.
 	db.SetSetting(ctx, settingFeedPrefix+"bo-1", "1")
 	srv.ReadBoxOffice(ctx)
 

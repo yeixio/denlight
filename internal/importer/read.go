@@ -16,7 +16,7 @@ import (
 
 // The other server's database sorts some columns with an ICU collation
 // SQLite doesn't have built in. Reading needs a stand-in, registered on a
-// driver of its own so Lusoria's own database is untouched.
+// driver of its own so Denlight's own database is untouched.
 func init() {
 	d := &sqlite.Driver{}
 	d.MustRegisterCollationUtf8("icu_root", func(a, b string) int { return strings.Compare(strings.ToLower(a), strings.ToLower(b)) })
@@ -87,7 +87,7 @@ type Snapshot struct {
 // count) aside and reads what an import needs. The copy means the other
 // server can keep running, and its files are never changed.
 func Read(ctx context.Context, loc Location) (*Snapshot, error) {
-	tmp, err := os.MkdirTemp("", "lusoria-import-")
+	tmp, err := os.MkdirTemp("", "denlight-import-")
 	if err != nil {
 		return nil, err
 	}
@@ -114,8 +114,8 @@ func Read(ctx context.Context, loc Location) (*Snapshot, error) {
 	return snap, nil
 }
 
-// ErrUnreadable means the file isn't a library database Lusoria can read.
-var ErrUnreadable = fmt.Errorf("that isn't a media server database Lusoria can read")
+// ErrUnreadable means the file isn't a library database Denlight can read.
+var ErrUnreadable = fmt.Errorf("that isn't a media server database Denlight can read")
 
 func copyFile(from, to string) error {
 	in, err := os.Open(from)

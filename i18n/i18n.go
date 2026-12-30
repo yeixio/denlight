@@ -1,4 +1,4 @@
-// Package i18n holds Lusoria's text in every language (locales/, read by the
+// Package i18n holds Denlight's text in every language (locales/, read by the
 // web player and copied into the apps) and the list of languages people can
 // pick (languages.json). The server uses it to pick the language a request
 // gets titles and descriptions in. See README.md.

@@ -4,7 +4,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/yeixio/lusoria/internal/update"
+	"github.com/yeixio/denlight/internal/update"
 )
 
 // Updates (internal/update), under Settings → Server health → Updates.

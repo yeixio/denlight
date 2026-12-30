@@ -1,11 +1,11 @@
 name: Feature request
-description: Suggest something Lusoria should do.
+description: Suggest something Denlight should do.
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        Lusoria aims for the core things a media server needs, done well. Ads, rentals, a discover feed and other streaming-service extras are out of scope.
+        Denlight aims for the core things a media server needs, done well. Ads, rentals, a discover feed and other streaming-service extras are out of scope.
   - type: textarea
     id: problem
     attributes:
@@ -16,7 +16,7 @@ body:
   - type: textarea
     id: proposal
     attributes:
-      label: What should Lusoria do?
+      label: What should Denlight do?
     validations:
       required: true
   - type: textarea

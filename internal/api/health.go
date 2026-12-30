@@ -14,19 +14,19 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/lusoria/internal/analyze"
-	"github.com/yeixio/lusoria/internal/diagnose"
-	"github.com/yeixio/lusoria/internal/health"
-	"github.com/yeixio/lusoria/internal/hwaccel"
-	"github.com/yeixio/lusoria/internal/live"
-	"github.com/yeixio/lusoria/internal/netstate"
-	"github.com/yeixio/lusoria/internal/probe"
-	"github.com/yeixio/lusoria/internal/remote"
-	"github.com/yeixio/lusoria/internal/scan"
-	"github.com/yeixio/lusoria/internal/store"
-	"github.com/yeixio/lusoria/internal/stream"
-	"github.com/yeixio/lusoria/internal/thumbs"
-	"github.com/yeixio/lusoria/internal/version"
+	"github.com/yeixio/denlight/internal/analyze"
+	"github.com/yeixio/denlight/internal/diagnose"
+	"github.com/yeixio/denlight/internal/health"
+	"github.com/yeixio/denlight/internal/hwaccel"
+	"github.com/yeixio/denlight/internal/live"
+	"github.com/yeixio/denlight/internal/netstate"
+	"github.com/yeixio/denlight/internal/probe"
+	"github.com/yeixio/denlight/internal/remote"
+	"github.com/yeixio/denlight/internal/scan"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/stream"
+	"github.com/yeixio/denlight/internal/thumbs"
+	"github.com/yeixio/denlight/internal/version"
 )
 
 // The admin dashboard (Settings → Server health): how busy the server is,
@@ -516,8 +516,8 @@ func (s *Server) downloadLogs(w http.ResponseWriter, r *http.Request) {
 		name = time.UnixMilli(started).Format("2006-01-02-150405") + "-earlier-run"
 	}
 	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="lusoria-%s.log"`, name))
-	fmt.Fprintf(w, "# Lusoria %s, %s\n", version.Version, time.Now().Format(time.RFC3339))
+	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="denlight-%s.log"`, name))
+	fmt.Fprintf(w, "# Denlight %s, %s\n", version.Version, time.Now().Format(time.RFC3339))
 	if run != "" {
 		started, _ := strconv.ParseInt(run, 10, 64)
 		fmt.Fprintf(w, "# An earlier run, started %s\n", time.UnixMilli(started).Format(time.RFC3339))
