@@ -22,10 +22,17 @@ import (
 // a .example name, which can never be registered (RFC 2606), and a URL
 // scheme only the Mac app serves. At home they are a device like the Apple
 // TV, so they get the home network's guest account the same way.
+//
+// The apps kept their origins through the rename from Matinee (app data
+// and sign-ins are stored per origin), so the matinee names are the ones in
+// use; the denlight names are kept for a later move.
 var appOrigins = map[string]bool{
-	"http://app.denlight.example":  true, // Windows and Xbox (packaging/desktop/windows in denlight-apps)
-	"https://app.denlight.example": true, // Windows and Xbox test builds before 1.0.62
-	"denlight-app://app":           true, // Mac (packaging/desktop/mac)
+	"http://app.matinee.example":   true, // Windows and Xbox (packaging/desktop/windows in denlight-apps)
+	"https://app.matinee.example":  true, // Windows and Xbox test builds before 1.0.62
+	"matinee-app://app":            true, // Mac (packaging/desktop/mac)
+	"http://app.denlight.example":  true,
+	"https://app.denlight.example": true,
+	"denlight-app://app":           true,
 }
 
 // fromWebsite reports whether a request comes from another origin's page

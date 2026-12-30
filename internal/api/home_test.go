@@ -288,7 +288,7 @@ func TestCrossOriginFromHome(t *testing.T) {
 
 	// The Windows, Xbox and Mac apps are at home like the Apple TV, from
 	// origins no website can have; they still read answers through CORS.
-	for _, origin := range []string{"http://app.denlight.example", "https://app.denlight.example", "denlight-app://app"} {
+	for _, origin := range []string{"http://app.matinee.example", "https://app.matinee.example", "matinee-app://app", "http://app.denlight.example", "https://app.denlight.example", "denlight-app://app"} {
 		res := send("GET", "/api/v1/home", origin, "")
 		if res.StatusCode != http.StatusOK || res.Header.Get("Access-Control-Allow-Origin") != "*" {
 			t.Errorf("%s: guest got %d %v", origin, res.StatusCode, res.Header)
