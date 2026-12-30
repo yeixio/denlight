@@ -3,30 +3,30 @@
 class Denlight < Formula
   desc "Self-hosted media server for movies, TV and music"
   homepage "https://denlight.yeix.io"
-  version "0.2.18"
+  version "0.2.21"
   license "AGPL-3.0-or-later"
 
   depends_on "ffmpeg"
 
   on_macos do
     on_arm do
-      url "https://github.com/yeixio/denlight/releases/download/v0.2.18/denlight_0.2.18_darwin_arm64.tar.gz"
-      sha256 "f7cf754b41cb92e73861b1fc07f9729b20324fbf4aaa081ff320c7487f58cf56"
+      url "https://github.com/yeixio/denlight/releases/download/v0.2.21/denlight_0.2.21_darwin_arm64.tar.gz"
+      sha256 "00f3e937396864ed44c9c2eb8436934fc3c64382b29db09ebc1e4131ff4ad5d2"
     end
     on_intel do
-      url "https://github.com/yeixio/denlight/releases/download/v0.2.18/denlight_0.2.18_darwin_amd64.tar.gz"
-      sha256 "7015ef86cb586ecc74afa86d64d1a7fd84850a58d55ed016435420f2d8911bf1"
+      url "https://github.com/yeixio/denlight/releases/download/v0.2.21/denlight_0.2.21_darwin_amd64.tar.gz"
+      sha256 "b04d20bcb927e4d4cf591fc96414e7aff11bf09e04a63a42470860a96138cf58"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/yeixio/denlight/releases/download/v0.2.18/denlight_0.2.18_linux_arm64.tar.gz"
-      sha256 "d23085ec7e028a968f180a7450a674ab77999992f3eeb0677c0118626f46b917"
+      url "https://github.com/yeixio/denlight/releases/download/v0.2.21/denlight_0.2.21_linux_arm64.tar.gz"
+      sha256 "cb4e98588e948de6902b5390c224cc7906e8dcff98ecca54d1e6f81a384b0318"
     end
     on_intel do
-      url "https://github.com/yeixio/denlight/releases/download/v0.2.18/denlight_0.2.18_linux_amd64.tar.gz"
-      sha256 "549ac06b9fa844b3c259ca72a5ed802fce046d56dc00dabcac9808ccd3643f47"
+      url "https://github.com/yeixio/denlight/releases/download/v0.2.21/denlight_0.2.21_linux_amd64.tar.gz"
+      sha256 "502741e43293400b330fb094c92f3962374f6a44b170e20811cba11f23d9938d"
     end
   end
 
