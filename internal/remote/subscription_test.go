@@ -36,7 +36,7 @@ func TestSubscription(t *testing.T) {
 		if paid.Load() {
 			status, payment = "complete", "paid"
 		}
-		fmt.Fprintf(w, `{"status":%q,"payment_status":%q,"metadata":{"product":"lusoria-connect","server":%q},
+		fmt.Fprintf(w, `{"status":%q,"payment_status":%q,"metadata":{"product":"matinee-connect","server":%q},
 			"subscription":{"status":"active","current_period_start":%d,"current_period_end":%d}}`, status, payment, id, time.Now().Unix(), end)
 	}))
 	defer stripe.Close()
