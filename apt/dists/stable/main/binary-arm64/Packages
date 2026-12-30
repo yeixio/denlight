@@ -1,0 +1,41 @@
+Package: denlight
+Version: 0.2.21
+Architecture: arm64
+Maintainer: YEIXIO LLC <hello@yeix.io>
+Installed-Size: 328989
+Depends: ffmpeg
+Breaks: matinee (<< 0.2.21)
+Replaces: matinee (<< 0.2.21)
+Filename: pool/main/denlight_0.2.21_arm64.deb
+Size: 75628118
+MD5sum: 85151f99e1aee614488e6ea7cecf4deb
+SHA1: f58e95ab1b5f3a2392de64a01f19a2636731fb16
+SHA256: 872c5d72dc0cd5439d27c3c259f5455362c00fd66940f1b6100ed27cfa2deb61
+Section: video
+Priority: optional
+Homepage: https://denlight.yeix.io
+Description: Self-hosted media server for movies, TV and music
+ A fast, free and open source, self-hosted media server for your movies, TV
+ and music. Runs as denlight.service on port 7171, with its data in
+ /var/lib/denlight.
+License: AGPL-3.0-or-later
+
+Package: matinee
+Version: 0.2.21
+Architecture: arm64
+Maintainer: YEIXIO LLC <hello@yeix.io>
+Installed-Size: 0
+Depends: denlight (= 0.2.21)
+Filename: pool/main/matinee_0.2.21_arm64.deb
+Size: 642
+MD5sum: 02468ee0abb7414c6b6a2f3918f332b9
+SHA1: 1fb452113e9decda09b76f8f19b7c6f99ec1faeb
+SHA256: e2cfe78200b35796f4d1fbb94e266b2c53e262d6413625ebc0ad78d35afa67d7
+Section: oldlibs
+Priority: optional
+Homepage: https://denlight.yeix.io
+Description: Transitional package for denlight
+ The project was renamed. This package only installs denlight and can be
+ removed afterwards.
+License: AGPL-3.0-or-later
+

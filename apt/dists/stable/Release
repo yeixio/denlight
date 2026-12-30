@@ -1,0 +1,40 @@
+Origin: Denlight
+Label: Denlight
+Suite: stable
+Codename: stable
+Architectures: amd64 arm64 armhf
+Components: main
+Description: Denlight media server
+Date: Wed, 30 Dec 2026 23:05:01 +0000
+MD5Sum:
+ e9bfc3a974ed0c4a84787b70ac7973ed              187 Release
+ 3c398f2d431e3b5c6f0be6cd7e58a05b             1331 main/binary-amd64/Packages
+ d5cf3d0d563ed6e1f7cbb5f03cddf1e0              716 main/binary-amd64/Packages.gz
+ a8ced9c673cc0ed3eb0a784088542171             1331 main/binary-arm64/Packages
+ db743cc920b8c152d9dc02121462237e              712 main/binary-arm64/Packages.gz
+ 8ff23c4c4786b5b7ae8f8ede4af15a40             1330 main/binary-armhf/Packages
+ 4af74411606cddac6edb4b92432d332e              716 main/binary-armhf/Packages.gz
+SHA1:
+ aa6ca357258f2d0e3dd6c53e5f3f5e3c3e22c2c1              187 Release
+ 29a3b89bfb2f2e8305ef377d58f0926afed5ad16             1331 main/binary-amd64/Packages
+ f60dfebacdb67f410ae3494fdc6c296f8fe9636d              716 main/binary-amd64/Packages.gz
+ d474ced9a50a847b8372a8e1fdef1a29a69ed311             1331 main/binary-arm64/Packages
+ 7df35ee72c9b7924a2823572bddee01adef7865b              712 main/binary-arm64/Packages.gz
+ 2dcd701210bfae395b43c20dbb971dc652d903ab             1330 main/binary-armhf/Packages
+ 1009a05cd12b01f693704835f23b43519a7c5d0b              716 main/binary-armhf/Packages.gz
+SHA256:
+ 1061f534af591015106c991c4852e34d6ccd9c0688326d689f413d83e5d6d0df              187 Release
+ 733525650784459a37a0ef0317ef4b026c71a53cf32142a993f5dd119b155724             1331 main/binary-amd64/Packages
+ aef3aa3fedac613bd475253198e8cb67af74839bbbb6eacaeff9fc0fa14afaff              716 main/binary-amd64/Packages.gz
+ af854dd651d6e36051b73672601df5aa8e55d50c0ec623917ec0cfd30497ee70             1331 main/binary-arm64/Packages
+ cc7b21bcb7e81aced2ee25ab1a8c6a3209056ffbd81a1c1323a8785340728b7e              712 main/binary-arm64/Packages.gz
+ 2db3f761efa04cc18c96812c70b4b181f3c5a7c5ab089518da03df4c1327f972             1330 main/binary-armhf/Packages
+ 0f954b2c778412315aa0cae7bd501b5255c29b2d2cf8f3289a95a20aa3a25487              716 main/binary-armhf/Packages.gz
+SHA512:
+ cf84613d301a1159c08a1872cf3c2396ff0c5324869eff407860073ac90b9cb577d608feb882c77d27464fd9ec0d1cfbc5bdb34dffd6f7f6620233c6c33449a1              187 Release
+ e77de6353c596fe83127cd82b572695edd74c0150fae239dacea3b2747e0cced4bedeae002e330b36fdc4eaa0f35ccd2a8e3c2c8924d7ab6ee1b182039ae95a5             1331 main/binary-amd64/Packages
+ 47414f2f477d5bd88fa761754972de36ad3b1f459f6ffafc5359c23d39744d5d9810a1c61cb321ae1c50661892d1e666b8fe9d41b77b234c13c10012f690593e              716 main/binary-amd64/Packages.gz
+ 0259ae34f8875f8ad4fb8bb6fbfc04959c1bc303723a74fdd27f436525a8c6c8963d0c17b5463d566e41723e964e35cc0edb73faf84801cc687d1c6a7b39a3d6             1331 main/binary-arm64/Packages
+ 7ceefecdb6de735d50222d9e5c41eea762e1ebe0467d6b4021b223d0a727290fbbffba941a88fca198c7cb40dab45234e4acc38bbd5fb8b1fd51a4879d01b30b              712 main/binary-arm64/Packages.gz
+ 58d4bf10c8aaef7d4f94ef4ca8d6b017ef64c8f232f36b14eca0f9f2cc37e843c8307dafe120435d7ed1dc92b703a52853cc26c3de2ea16af315eefae729ed06             1330 main/binary-armhf/Packages
+ 7790403c3026ca40e6cbc8b21cb1f9682b27eaac8f892986ff5901d66f97aef6761ef1f66109b0b3d7dac1aa5545c2b7c7557b88c640b27a77aa33f3697e3c94              716 main/binary-armhf/Packages.gz
