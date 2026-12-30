@@ -5,11 +5,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/arr"
-	"github.com/yeixio/matinee/internal/arr/arrtest"
+	"github.com/yeixio/lusoria/internal/arr"
+	"github.com/yeixio/lusoria/internal/arr/arrtest"
 )
 
-// Box Office connects in one go, as both Radarr and Sonarr, and Matinee
+// Box Office connects in one go, as both Radarr and Sonarr, and Lusoria
 // finds it on its own.
 func TestBoxOfficeConnection(t *testing.T) {
 	bo := arrtest.NewBoxOffice(t)

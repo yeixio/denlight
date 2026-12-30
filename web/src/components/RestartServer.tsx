@@ -6,7 +6,7 @@ import { api } from '../api'
 import { backoff, health } from '../player/reconnect'
 import { Button } from './ui'
 
-// Settings → Server health → Restart server: an admin restarting Matinee by
+// Settings → Server health → Restart server: an admin restarting Lusoria by
 // hand (POST /admin/restart). The server stops the way it does for a
 // deploy, so players say it's restarting and pick up where they were, and
 // this page waits for /health to answer from a new run (another bootId).

@@ -16,7 +16,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yeixio/matinee/internal/mediaid"
+	"github.com/yeixio/lusoria/internal/mediaid"
 )
 
 // Info is what an .nfo file says about a movie, show or episode. Zero
@@ -53,7 +53,7 @@ type Person struct {
 	TMDBID     int64  // when the file names the person's TMDB id
 }
 
-// Empty reports whether the file said nothing Matinee uses.
+// Empty reports whether the file said nothing Lusoria uses.
 func (i Info) Empty() bool {
 	return i.Title == "" && i.Year == 0 && i.Plot == "" && i.Tagline == "" && len(i.Genres) == 0 &&
 		i.Rating == 0 && !i.IDs.Any() && i.Poster == "" && i.Backdrop == "" && !i.HasPeople()

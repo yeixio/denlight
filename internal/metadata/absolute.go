@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Episodes named by their number from the show's first ("Show - 0123")

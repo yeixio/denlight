@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Each row of titles (on Home, under a title, …) that has more than it

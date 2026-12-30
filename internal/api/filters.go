@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // libraryItems lists a library's top level, narrowed and sorted by any

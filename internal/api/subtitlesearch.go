@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/subtitle"
-	"github.com/yeixio/matinee/internal/version"
+	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/lusoria/internal/subtitle"
+	"github.com/yeixio/lusoria/internal/version"
 )
 
 // Subtitle search: once an admin enters an OpenSubtitles API key under
@@ -64,7 +64,7 @@ func (s *Server) openSubtitles(ctx context.Context) (*subtitle.OpenSubtitles, er
 }
 
 func (s *Server) newOpenSubtitles(k subtitle.OpenSubtitlesKey) *subtitle.OpenSubtitles {
-	return &subtitle.OpenSubtitles{Key: k, Base: s.OpenSubtitlesBase, UserAgent: "Matinee v" + strings.TrimPrefix(version.Version, "v")}
+	return &subtitle.OpenSubtitles{Key: k, Base: s.OpenSubtitlesBase, UserAgent: "Lusoria v" + strings.TrimPrefix(version.Version, "v")}
 }
 
 // ---- the OpenSubtitles key (admins) ----

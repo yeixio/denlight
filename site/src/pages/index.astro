@@ -1,5 +1,5 @@
 ---
-// The landing page: what Matinee is, what it looks like, and how to get it.
+// The landing page: what Lusoria is, what it looks like, and how to get it.
 import '@fontsource-variable/inter'
 import '@fontsource-variable/fraunces'
 import '../styles/site.css'
@@ -22,16 +22,16 @@ import phoneDetails from '../assets/app-phone-details.webp'
 
 const base = import.meta.env.BASE_URL
 const guide = (path = '') => `${base}docs/${path}`
-const github = 'https://github.com/yeixio/matinee'
-const macDownload = `${github}/releases/latest/download/Matinee-Server.dmg`
-const donate = 'https://yeix.io/matinee/donate'
+const github = 'https://github.com/yeixio/lusoria'
+const macDownload = `${github}/releases/latest/download/Lusoria-Server.dmg`
+const donate = 'https://yeix.io/lusoria/donate'
 
-// Tells search engines what Matinee is, for richer results.
+// Tells search engines what Lusoria is, for richer results.
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'Matinee',
-  alternateName: 'Matinee media server',
+  name: 'Lusoria',
+  alternateName: 'Lusoria media server',
   description: 'A free, open source, self-hosted media server for movies, TV and music.',
   applicationCategory: 'MultimediaApplication',
   operatingSystem: 'Linux, macOS, Windows',
@@ -80,7 +80,7 @@ const features = [
   },
   {
     title: 'Knows what\'s in every file',
-    body: 'Matinee quietly reads every file for resolution, HDR and Dolby Vision, codecs, audio channels and languages, then shows the essentials as badges and filters.',
+    body: 'Lusoria quietly reads every file for resolution, HDR and Dolby Vision, codecs, audio channels and languages, then shows the essentials as badges and filters.',
     image: fileDetails,
     alt: 'File details for a 4K HDR10 movie',
     link: guide('server/media-analysis/'),
@@ -104,7 +104,7 @@ const releaseAtLeast = (tag: string, want: string) => {
 }
 const latest = import.meta.env.DOCS_LATEST ?? ''
 const hasWindows = latest !== '' && releaseAtLeast(latest, 'v0.1.8')
-const windowsDownload = (arch: string) => `${github}/releases/latest/download/Matinee-Setup-${arch}.exe`
+const windowsDownload = (arch: string) => `${github}/releases/latest/download/Lusoria-Setup-${arch}.exe`
 
 const steps = [
   {
@@ -114,20 +114,20 @@ const steps = [
       ? 'Apps for Mac and Windows, one Docker command, a package for Debian, Ubuntu, Fedora or Homebrew, or a Helm chart.'
       : 'One Docker command, a package for Debian, Ubuntu, Fedora or Homebrew, or a Helm chart.',
   },
-  { n: '2', title: 'Point it at your folders', body: 'Movies, TV and music. Matinee names everything from your file and folder names.' },
+  { n: '2', title: 'Point it at your folders', body: 'Movies, TV and music. Lusoria names everything from your file and folder names.' },
   { n: '3', title: 'Press play', body: 'Artwork and details fill themselves in, new files appear in seconds, and every screen in the house can watch.' },
 ]
 
 const installs = [
   {
     name: 'Docker',
-    code: `docker run -d --name matinee -p 7171:7171 \\
+    code: `docker run -d --name lusoria -p 7171:7171 \\
   -v ./data:/data \\
   -v /path/to/movies:/media/movies:ro \\
-  ghcr.io/yeixio/matinee:latest`,
+  ghcr.io/yeixio/lusoria:latest`,
   },
-  { name: 'Homebrew', code: `brew tap yeixio/matinee https://github.com/yeixio/matinee\nbrew install yeixio/matinee/matinee\nbrew services start matinee` },
-  { name: 'Kubernetes', code: `helm install matinee oci://ghcr.io/yeixio/charts/matinee \\\n  -f my-values.yaml` },
+  { name: 'Homebrew', code: `brew tap yeixio/lusoria https://github.com/yeixio/lusoria\nbrew install yeixio/lusoria/lusoria\nbrew services start lusoria` },
+  { name: 'Kubernetes', code: `helm install lusoria oci://ghcr.io/yeixio/charts/lusoria \\\n  -f my-values.yaml` },
 ]
 ---
 
@@ -136,13 +136,13 @@ const installs = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Matinee: free, self-hosted media server for movies, TV and music</title>
-    <meta name="description" content="Matinee is a free, open source, self-hosted media server for your movies, TV and music. Point it at your folders and watch on any screen: web, phone, tablet and TV." />
+    <title>Lusoria: free, self-hosted media server for movies, TV and music</title>
+    <meta name="description" content="Lusoria is a free, open source, self-hosted media server for your movies, TV and music. Point it at your folders and watch on any screen: web, phone, tablet and TV." />
     <link rel="canonical" href={new URL(base, Astro.site).href} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Matinee" />
+    <meta property="og:site_name" content="Lusoria" />
     <meta property="og:url" content={new URL(base, Astro.site).href} />
-    <meta property="og:title" content="Matinee: free, self-hosted media server" />
+    <meta property="og:title" content="Lusoria: free, self-hosted media server" />
     <meta property="og:description" content="A fast, free and open source media server for your movies, TV and music. Run it at home and watch on any screen." />
     <meta property="og:image" content={new URL(home.src, Astro.site).href} />
     <meta name="twitter:card" content="summary_large_image" />
@@ -158,16 +158,16 @@ const installs = [
         <p class="eyebrow">Free, open source, self-hosted media server</p>
         <h1>Your movies, shows and music.<br /><em>Your own home cinema.</em></h1>
         <p class="lede">
-          Matinee turns the folders on your server into a beautiful library for the whole household. Point it at your
+          Lusoria turns the folders on your server into a beautiful library for the whole household. Point it at your
           files and it does the rest: artwork and details, smooth playback on every screen, and a place for everyone to
           pick up where they left off. No ads, and no account on someone else's server.
         </p>
         <div class="ctas">
-          <a class="button primary" href={`${base}download/`}>Download Matinee</a>
+          <a class="button primary" href={`${base}download/`}>Download Lusoria</a>
           <a class="button" href={guide()}>Read the guide</a>
         </div>
         <div class="shot hero-shot">
-          <Image src={home} alt="Matinee's Home, with a movie featured at the top and Continue watching below" widths={[800, 1400, 2000]} sizes="(max-width: 1200px) 100vw, 1200px" loading="eager" />
+          <Image src={home} alt="Lusoria's Home, with a movie featured at the top and Continue watching below" widths={[800, 1400, 2000]} sizes="(max-width: 1200px) 100vw, 1200px" loading="eager" />
         </div>
       </section>
 
@@ -212,7 +212,7 @@ const installs = [
         <div class="copy">
           <h2>On the couch and on the go</h2>
           <p>
-            The Matinee apps for iPhone, iPad, Android, Apple TV and Google TV find your server on their own, play files
+            The Lusoria apps for iPhone, iPad, Android, Apple TV and Google TV find your server on their own, play files
             with the device's own player, and download for offline viewing with progress that syncs back.
           </p>
           <p>
@@ -241,7 +241,7 @@ const installs = [
           <div class="download">
             <div>
               <h3>Mac</h3>
-              <p>Matinee Server runs from the menu bar with everything included, and updates itself. macOS 13 or later, Apple silicon and Intel.</p>
+              <p>Lusoria Server runs from the menu bar with everything included, and updates itself. macOS 13 or later, Apple silicon and Intel.</p>
             </div>
             <div class="download-links">
               <a class="button primary" href={macDownload}>Download for Mac</a>
@@ -253,7 +253,7 @@ const installs = [
           <div class="download">
             <div>
               <h3>Windows 10 and 11</h3>
-              <p>An installer with everything included. Matinee runs from an icon next to the clock and starts when you sign in.</p>
+              <p>An installer with everything included. Lusoria runs from an icon next to the clock and starts when you sign in.</p>
             </div>
             <div class="download-links">
               <a class="button primary" id="windows-download" href={windowsDownload('x64')} data-arm={windowsDownload('arm64')}>
@@ -305,20 +305,20 @@ const installs = [
       </section>
 
       <section class="support" id="support">
-        <h2>Help Matinee grow</h2>
+        <h2>Help Lusoria grow</h2>
         <p>
           The server is free, and donations and app sales are what fund it. The first goal is posters with no setup: once
-          they reach <strong>$150 a month</strong>, Matinee will license a commercial TMDB key and build it in. Until then,
+          they reach <strong>$150 a month</strong>, Lusoria will license a commercial TMDB key and build it in. Until then,
           each server uses its own free key, which takes about two minutes to get.
         </p>
         <div class="ctas">
-          <a class="button primary" href={donate}>Donate to Matinee</a>
+          <a class="button primary" href={donate}>Donate to Lusoria</a>
           <a class="button" href={guide('getting-started/posters-and-details/')}>Get your own TMDB key</a>
         </div>
       </section>
 
       <section class="news" id="news">
-        <h2>Get Matinee news</h2>
+        <h2>Get Lusoria news</h2>
         <p>Release notes and news by email, a few times a month at most.</p>
         <form class="signup" id="newsletter" novalidate>
           <label for="newsletter-email" class="sr-only">Email address</label>
@@ -328,23 +328,23 @@ const installs = [
           <button class="button primary" type="submit">Sign up</button>
         </form>
         <p class="note" id="newsletter-status" role="status">
-          We'll email you a link to confirm. Your address is kept at Mailjet, used only for Matinee news, and every email can unsubscribe you.
+          We'll email you a link to confirm. Your address is kept at Mailjet, used only for Lusoria news, and every email can unsubscribe you.
         </p>
       </section>
     </main>
 
     <footer>
-      <span>Matinee is free software under the AGPL 3.0 or later.</span>
+      <span>Lusoria is free software under the AGPL 3.0 or later.</span>
       <span>Made by <a href="https://yeix.io">Yeix</a> in Juneau, Alaska.</span>
       <span>
-        <a href={guide()}>Guide</a> · <a href={`${base}download/`}>Download</a> · <a href={`${base}roadmap/`}>Roadmap</a> · <a href={`${base}compare/`}>Matinee vs Plex and Jellyfin</a> · <a href={`${base}boxoffice/`}>Box Office</a> · <a href={`${github}/releases`}>Releases</a> · <a href={`${github}/issues`}>Issues</a>{' '}
+        <a href={guide()}>Guide</a> · <a href={`${base}download/`}>Download</a> · <a href={`${base}roadmap/`}>Roadmap</a> · <a href={`${base}compare/`}>Lusoria vs Plex and Jellyfin</a> · <a href={`${base}boxoffice/`}>Box Office</a> · <a href={`${github}/releases`}>Releases</a> · <a href={`${github}/issues`}>Issues</a>{' '}
         · <a href={guide('help/troubleshooting/')}>Help</a> · <a href={donate}>Donate</a>
       </span>
       <span class="tmdb">Movie and TV details come from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
     </footer>
     <script>
       // The newsletter signup: yeix.io keeps the lists for every Yeix project.
-      // It emails a link to confirm, and only then adds the address to Matinee's list.
+      // It emails a link to confirm, and only then adds the address to Lusoria's list.
       const signup = document.getElementById('newsletter') as HTMLFormElement | null
       const status = document.getElementById('newsletter-status')
       signup?.addEventListener('submit', async (event) => {
@@ -364,7 +364,7 @@ const installs = [
           const res = await fetch('https://yeix.io/api/newsletter', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: email.value, list: 'matinee', website: website.value }),
+            body: JSON.stringify({ email: email.value, list: 'lusoria', website: website.value }),
           })
           const data = (await res.json().catch(() => ({}))) as { message?: string; error?: string }
           if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.')

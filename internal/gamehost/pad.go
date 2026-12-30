@@ -97,7 +97,7 @@ type deviceSpec struct {
 // padSpec is a virtual Xbox 360 pad, which Steam Input knows.
 func padSpec(n int) deviceSpec {
 	return deviceSpec{
-		Name: fmt.Sprintf("Matinee Controller %d", n+1),
+		Name: fmt.Sprintf("Lusoria Controller %d", n+1),
 		// USB, Microsoft, Xbox 360 pad.
 		Bus: 0x03, Vendor: 0x045e, Product: 0x028e, Version: 0x0110,
 		Keys: padKeys,

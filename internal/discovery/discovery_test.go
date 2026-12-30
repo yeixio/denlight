@@ -16,15 +16,15 @@ func TestTXT(t *testing.T) {
 	if want := []string{"product=matinee", "version=1.2.0"}; !slices.Equal(got, want) {
 		t.Fatalf("without a URL: %q", got)
 	}
-	got = Announcement{Port: 443, URL: "https://matinee.example.com/", Version: "1.2.0"}.TXT()
-	if !slices.Contains(got, "url=https://matinee.example.com") {
+	got = Announcement{Port: 443, URL: "https://lusoria.example.com/", Version: "1.2.0"}.TXT()
+	if !slices.Contains(got, "url=https://lusoria.example.com") {
 		t.Fatalf("with a URL: %q", got)
 	}
 	if slices.Contains(got, "home=1") {
 		t.Fatalf("an announcer without a home port claimed one: %q", got)
 	}
-	got = Announcement{Port: 7172, URL: "https://matinee.example.com", Version: "1.2.0", Home: true}.TXT()
-	if !slices.Contains(got, "home=1") || !slices.Contains(got, "url=https://matinee.example.com") {
+	got = Announcement{Port: 7172, URL: "https://lusoria.example.com", Version: "1.2.0", Home: true}.TXT()
+	if !slices.Contains(got, "home=1") || !slices.Contains(got, "url=https://lusoria.example.com") {
 		t.Fatalf("with a home port: %q", got)
 	}
 	got = Announcement{Port: 7171, Version: "1.2.0", UUID: "0f8fad5b-d9cb-469f-a165-70867728950e"}.TXT()

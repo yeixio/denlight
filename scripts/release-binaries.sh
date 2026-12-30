@@ -13,13 +13,13 @@ for target in ${TARGETS:-linux/amd64 linux/arm64 linux/arm/7 darwin/amd64 darwin
 	arch=${rest%%/*}
 	arm=""
 	[ "$arch" = arm ] && arm=${rest#*/}
-	name="matinee_${VERSION}_${os}_${arch}${arm:+v$arm}"
-	exe=matinee
-	[ "$os" = windows ] && exe=matinee.exe
+	name="lusoria_${VERSION}_${os}_${arch}${arm:+v$arm}"
+	exe=lusoria
+	[ "$os" = windows ] && exe=lusoria.exe
 	mkdir -p "dist/$name"
 	CGO_ENABLED=0 GOOS=$os GOARCH=$arch GOARM=$arm go build -trimpath \
-		-ldflags "-s -w -X github.com/yeixio/matinee/internal/version.Version=$VERSION -X github.com/yeixio/matinee/internal/config.DefaultTMDBKey=${TMDB_KEY:-}" \
-		-o "dist/$name/$exe" ./cmd/matinee
+		-ldflags "-s -w -X github.com/yeixio/lusoria/internal/version.Version=$VERSION -X github.com/yeixio/lusoria/internal/config.DefaultTMDBKey=${TMDB_KEY:-}" \
+		-o "dist/$name/$exe" ./cmd/lusoria
 	cp LICENSE README.md "dist/$name/"
 	if [ "$os" = windows ]; then
 		(cd dist && zip -qr "$name.zip" "$name")

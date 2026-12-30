@@ -10,11 +10,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/gamestream"
-	"github.com/yeixio/matinee/internal/psremote"
+	"github.com/yeixio/lusoria/internal/gamestream"
+	"github.com/yeixio/lusoria/internal/psremote"
 )
 
-// PlayStation Remote Play (preview): an admin pairs Matinee with a PS4 or
+// PlayStation Remote Play (preview): an admin pairs Lusoria with a PS4 or
 // PS5 on the home network once, then plays it from any player as a game,
 // streamed like the others. The console's stream stays on the home network
 // (internal/psremote).

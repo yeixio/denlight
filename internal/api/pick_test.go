@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Play something picks a title the person hasn't started, keeps to a

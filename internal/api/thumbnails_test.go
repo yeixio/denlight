@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/analyze"
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/thumbs"
+	"github.com/yeixio/lusoria/internal/analyze"
+	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/lusoria/internal/thumbs"
 )
 
 // A player asking for a video's pictures has them made, then gets their

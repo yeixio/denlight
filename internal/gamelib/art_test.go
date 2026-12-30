@@ -10,7 +10,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/gamedat"
+	"github.com/yeixio/lusoria/internal/gamedat"
 )
 
 func TestPickArt(t *testing.T) {

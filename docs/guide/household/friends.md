@@ -32,9 +32,9 @@ The page after that has the address to type into the [phone and TV apps](/docs/a
 
 The page after joining walks your friend through it:
 
-- **On a phone**, **Open in the Matinee app** opens the app with your server already added and their username filled in, so they only type their password.
+- **On a phone**, **Open in the Lusoria app** opens the app with your server already added and their username filled in, so they only type their password.
 - **On a computer**, the page shows a QR code instead. They scan it with their phone's camera, and the same thing happens on the phone. If the app isn't installed yet, the page it opens says where to get it.
-- **On a TV**, once the phone app is signed in, they open Matinee on the TV and pick **Set up with your phone**, then scan the TV's code with the phone. Nothing to type on the remote.
+- **On a TV**, once the phone app is signed in, they open Lusoria on the TV and pick **Set up with your phone**, then scan the TV's code with the phone. Nothing to type on the remote.
 
 The address is still on the page for anyone who'd rather type it.
 <!-- /since -->

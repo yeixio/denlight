@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/subtitle"
+	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/lusoria/internal/subtitle"
 )
 
 func TestSubtitles(t *testing.T) {

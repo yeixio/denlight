@@ -240,8 +240,8 @@
       "name": "Cerah",
       "description": "Putih kertas yang hangat dengan koral, untuk bilik yang cerah."
     },
-    "matinee": {
-      "name": "Matinee",
+    "lusoria": {
+      "name": "Lusoria",
       "description": "Gelap panggung yang hangat dengan aksen koral. Gaya rumah."
     },
     "sci-fi": {
@@ -399,7 +399,7 @@
     "instrumental": "Instrumental",
     "lyricsFromLrclib": "Lirik daripada LRCLIB",
     "gapless": "Main tanpa jeda",
-    "gaplessHeard": "Matinee mendengar lagu-lagu ini bersambung antara satu sama lain, jadi ia dimainkan tanpa jeda.",
+    "gaplessHeard": "Lusoria mendengar lagu-lagu ini bersambung antara satu sama lain, jadi ia dimainkan tanpa jeda.",
     "gaplessOn": "Dimainkan tanpa jeda",
     "gaplessOff": "Dimainkan dengan jeda antara lagu"
   },
@@ -557,7 +557,7 @@
     "intro": "Tonton ini bersama rakan atau keluarga pada peranti lain. Main, jeda dan lompat kekal selari untuk semua orang.",
     "start": "Mula tonton bersama",
     "share": "Hantar kod atau pautan ini kepada sesiapa yang ikut menonton.",
-    "shareText": "Tonton bersama saya di Matinee, kod {{code}}",
+    "shareText": "Tonton bersama saya di Lusoria, kod {{code}}",
     "copyLink": "Salin pautan",
     "copied": "Disalin",
     "watchingWith_other": "Tonton bersama: {{count}} orang",
@@ -647,7 +647,7 @@
   "why": {
     "title": "Mengapa ia menimbal",
     "slowDisk": "Pelayan anda lambat membaca fail ini sekarang (satu bahagian mengambil {{seconds}} saat), seperti pemacu rangkaian yang sibuk. Biasanya ia mengejar sendiri.",
-    "slowConvert": "Pelayan anda tidak dapat menukar video ini cukup pantas untuk main dengan lancar (hanya {{speed}}× kelajuan). Jeda seminit supaya ia mendahului, atau pilih kualiti lebih rendah. Lain kali Matinee bermula lebih ringan.",
+    "slowConvert": "Pelayan anda tidak dapat menukar video ini cukup pantas untuk main dengan lancar (hanya {{speed}}× kelajuan). Jeda seminit supaya ia mendahului, atau pilih kualiti lebih rendah. Lain kali Lusoria bermula lebih ringan.",
     "slowConnection": "Sambungan anda ke pelayan terlalu perlahan untuk video ini sekarang ({{have}} Mbps, perlu {{need}} Mbps). Pilih kualiti lebih rendah, atau dekati Wi-Fi.",
     "unknown": "Pelayan dan sambungan kelihatan baik, jadi rangkaian mungkin terputus seketika. Ia patut bersambung sendiri.",
     "noSpace": "Pelayan anda kehabisan ruang untuk menukar video ini. Minta pengurusnya mengosongkan ruang cakera.",

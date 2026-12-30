@@ -3,7 +3,7 @@ package api
 import (
 	"net/http"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Each person can rate titles, songs, books and podcasts, from half a star

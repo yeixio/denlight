@@ -20,7 +20,7 @@ export function capture(browser, { origin, only = new Set(), paths, dir = out })
 
   async function open(options, token) {
     const ctx = await browser.newContext({ ...options, reducedMotion: 'reduce' })
-    if (token) await ctx.addCookies([{ name: 'matinee_session', value: token, url: origin }])
+    if (token) await ctx.addCookies([{ name: 'lusoria_session', value: token, url: origin }])
     return ctx.newPage()
   }
 

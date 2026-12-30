@@ -8,7 +8,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Album and book covers come in many names: cover.jpg, Folder.jpg (which
@@ -194,7 +194,7 @@ func albumIDs(tags map[string]string) (release, group string) {
 }
 
 // readAlbumTags reads, once, the tags of albums without a cover that were
-// scanned before Matinee kept their MusicBrainz ids, since scans skip
+// scanned before Lusoria kept their MusicBrainz ids, since scans skip
 // unchanged files. A few files of each album are read, for the ids and for
 // a picture in them.
 func (s *Scanner) readAlbumTags(ctx context.Context, lib store.Library) error {

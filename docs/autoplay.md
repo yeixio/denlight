@@ -1,6 +1,6 @@
 # Auto-play
 
-When an episode's closing credits start, every Matinee player shows an
+When an episode's closing credits start, every Lusoria player shows an
 **Up next** card for the next episode with a 10-second countdown, then plays
 it. This page is the shared behaviour for the web player and the apps.
 

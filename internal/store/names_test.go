@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/store/storetest"
+	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/lusoria/internal/store/storetest"
 )
 
 // Titles scanned from file names with split accents or garbled letters are

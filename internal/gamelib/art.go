@@ -16,8 +16,8 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/yeixio/matinee/internal/artwork"
-	"github.com/yeixio/matinee/internal/gamedat"
+	"github.com/yeixio/lusoria/internal/artwork"
+	"github.com/yeixio/lusoria/internal/gamedat"
 )
 
 // Box art, best first: a picture beside the game or in the folders game
@@ -339,7 +339,7 @@ type gitTree struct {
 
 // getJSON reads a JSON answer into v. A 404 is os.ErrNotExist.
 func (k *Kind) getJSON(ctx context.Context, u string, v any) error {
-	f, err := os.CreateTemp("", "matinee-art-*.json")
+	f, err := os.CreateTemp("", "lusoria-art-*.json")
 	if err != nil {
 		return err
 	}

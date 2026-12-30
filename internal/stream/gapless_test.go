@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 func TestOffsets(t *testing.T) {

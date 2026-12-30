@@ -8,7 +8,7 @@ import (
 	"slices"
 	"testing"
 
-	plugin "github.com/yeixio/matinee/pluginsdk"
+	plugin "github.com/yeixio/lusoria/pluginsdk"
 )
 
 func TestNetwork(t *testing.T) {

@@ -14,7 +14,7 @@ An episode's picture and description can give away what happens in it. **Hide sp
 
 Go to **Settings → You → Playback** (in the apps, **Settings → Playback**) and pick how much to hide under **Hide spoilers**:
 
-- **Off** shows every episode as it is. This is how Matinee starts.
+- **Off** shows every episode as it is. This is how Lusoria starts.
 - **Blur pictures** blurs the picture of each episode you haven't watched yet.
 - **Blur pictures, hide titles and descriptions** also shows a plain *Episode 7* for its title, leaves out its description, and keeps its chapter names to itself while it plays.
 

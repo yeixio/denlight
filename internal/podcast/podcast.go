@@ -11,8 +11,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/stream"
+	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/lusoria/internal/stream"
 )
 
 // RefreshEvery is how often each show's feed is checked for new episodes.

@@ -1,26 +1,26 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// matinee-pcremote plays a gaming PC on the home network through Matinee:
+// lusoria-pcremote plays a gaming PC on the home network through Lusoria:
 // it connects to Sunshine (https://github.com/LizardByte/Sunshine), the
 // free game streaming host, receives the picture and sound of the game the
-// PC runs (Steam's Big Picture, usually) and hands them to Matinee, which
+// PC runs (Steam's Big Picture, usually) and hands them to Lusoria, which
 // streams them to a player like any other game. It's built on
 // moonlight-common-c (https://github.com/moonlight-stream/moonlight-common-c,
 // GPL-3.0) and runs as its own process, as the game runner does.
 //
-// Matinee itself pairs with the PC and asks it to start the game, over
+// Lusoria itself pairs with the PC and asks it to start the game, over
 // Sunshine's HTTPS API (internal/pcremote); this program only streams.
 //
-//   matinee-pcremote query
-//   matinee-pcremote play <host> <width> <height> <fps> <bitrate kbps>
+//   lusoria-pcremote query
+//   lusoria-pcremote play <host> <width> <height> <fps> <bitrate kbps>
 //
-// query prints {"launchQuery":…}: what Matinee adds to its launch request,
+// query prints {"launchQuery":…}: what Lusoria adds to its launch request,
 // so the PC speaks the protocol this program does.
 //
-// play's details come in the environment: MATINEE_PC_APPVERSION and
-// MATINEE_PC_GFEVERSION (from the PC's serverinfo), MATINEE_PC_RTSP (the
-// session URL the launch gave), MATINEE_PC_CODECS (ServerCodecModeSupport),
-// MATINEE_PC_RIKEY (32 hex digits) and MATINEE_PC_RIKEYID (a number): the
+// play's details come in the environment: LUSORIA_PC_APPVERSION and
+// LUSORIA_PC_GFEVERSION (from the PC's serverinfo), LUSORIA_PC_RTSP (the
+// session URL the launch gave), LUSORIA_PC_CODECS (ServerCodecModeSupport),
+// LUSORIA_PC_RIKEY (32 hex digits) and LUSORIA_PC_RIKEYID (a number): the
 // input key sent with the launch.
 //
 // Its output (stdout) is messages, each an 8-byte header (a type letter, 3
@@ -330,10 +330,10 @@ static int cmd_play(const char *host, int width, int height, int fps, int bitrat
 	SERVER_INFORMATION server;
 	LiInitializeServerInformation(&server);
 	server.address = host;
-	server.serverInfoAppVersion = getenv("MATINEE_PC_APPVERSION");
-	server.serverInfoGfeVersion = getenv("MATINEE_PC_GFEVERSION");
-	server.rtspSessionUrl = getenv("MATINEE_PC_RTSP");
-	const char *codecs = getenv("MATINEE_PC_CODECS");
+	server.serverInfoAppVersion = getenv("LUSORIA_PC_APPVERSION");
+	server.serverInfoGfeVersion = getenv("LUSORIA_PC_GFEVERSION");
+	server.rtspSessionUrl = getenv("LUSORIA_PC_RTSP");
+	const char *codecs = getenv("LUSORIA_PC_CODECS");
 	server.serverCodecModeSupport = codecs ? atoi(codecs) : SCM_H264;
 	if(!server.serverInfoAppVersion)
 	{
@@ -356,12 +356,12 @@ static int cmd_play(const char *host, int width, int height, int fps, int bitrat
 	// The sound is encrypted (cheap); the picture isn't, on the home
 	// network, so a small server keeps up.
 	config.encryptionFlags = ENCFLG_AUDIO;
-	if(hex_decode(getenv("MATINEE_PC_RIKEY"), config.remoteInputAesKey, sizeof(config.remoteInputAesKey)) != 0)
+	if(hex_decode(getenv("LUSORIA_PC_RIKEY"), config.remoteInputAesKey, sizeof(config.remoteInputAesKey)) != 0)
 	{
 		put_error("the input key is missing");
 		return 1;
 	}
-	const char *keyid = getenv("MATINEE_PC_RIKEYID");
+	const char *keyid = getenv("LUSORIA_PC_RIKEYID");
 	uint32_t id = keyid ? (uint32_t)strtoul(keyid, NULL, 10) : 0;
 	memset(config.remoteInputAesIv, 0, sizeof(config.remoteInputAesIv));
 	config.remoteInputAesIv[0] = (char)(id >> 24);
@@ -415,6 +415,6 @@ int main(int argc, char *argv[])
 	}
 	if(argc >= 7 && strcmp(argv[1], "play") == 0)
 		return cmd_play(argv[2], atoi(argv[3]), atoi(argv[4]), atoi(argv[5]), atoi(argv[6]));
-	fprintf(stderr, "usage: matinee-pcremote query | play <host> <width> <height> <fps> <bitrate kbps>\n");
+	fprintf(stderr, "usage: lusoria-pcremote query | play <host> <width> <height> <fps> <bitrate kbps>\n");
 	return 2;
 }

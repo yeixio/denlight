@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/yeixio/matinee/internal/health"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/health"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Room for transcodes.
@@ -74,7 +74,7 @@ type SpaceLimit struct {
 type Space struct {
 	// Free is what transcodes can still use (after the reserve kept for
 	// everything else), Used what they use now, and Limit the cap from
-	// MATINEE_CACHE_LIMIT, 0 for none.
+	// LUSORIA_CACHE_LIMIT, 0 for none.
 	Free  int64 `json:"free"`
 	Used  int64 `json:"used"`
 	Limit int64 `json:"limit,omitempty"`
@@ -98,7 +98,7 @@ type spaceState struct {
 }
 
 // room is what transcodes can still write, after the reserve; ok is false
-// when it can't be told (a system Matinee can't ask), and nothing is checked.
+// when it can't be told (a system Lusoria can't ask), and nothing is checked.
 func (t *Transcoder) room() (free, used int64, ok bool) {
 	if t.freeSpace != nil {
 		free, ok = t.freeSpace()

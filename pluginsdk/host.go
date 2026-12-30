@@ -22,7 +22,7 @@ type wireResponse struct {
 	Error string `json:"error,omitempty"`
 }
 
-// Fetch makes an HTTP request through Matinee. Only https URLs on hosts the
+// Fetch makes an HTTP request through Lusoria. Only https URLs on hosts the
 // plugin's manifest lists under permissions.network are allowed. Bodies are
 // limited to 32 MB.
 func Fetch(req Request) (*Response, error) { return fetch(req) }

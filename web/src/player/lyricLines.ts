@@ -1,7 +1,7 @@
 // A song's words, and which line is being sung, kept apart from drawing so
 // they can be tested. The server finds them (GET /items/{id}/lyrics): from
 // a .lrc file next to the song, its tags, or, if an admin allows it,
-// LRCLIB. The apps have a copy (matinee-apps mobile/src/music/lyrics.ts).
+// LRCLIB. The apps have a copy (lusoria-apps mobile/src/music/lyrics.ts).
 
 /** One line. `ms` is when it's sung; untimed words have none. */
 export type LyricLine = { ms?: number; text: string }

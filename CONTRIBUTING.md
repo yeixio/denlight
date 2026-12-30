@@ -1,27 +1,27 @@
 # Contributing
 
-Thanks for wanting to help. Matinee is young, so a small fix lands quickly and you'll see it in the next release. We're also [looking for core team members](https://github.com/yeixio/matinee/issues/51).
+Thanks for wanting to help. Lusoria is young, so a small fix lands quickly and you'll see it in the next release. We're also [looking for core team members](https://github.com/yeixio/lusoria/issues/51).
 
 ## Find something to work on
 
-- [**good first issue**](https://github.com/yeixio/matinee/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22): small and well-scoped, with acceptance criteria and a pointer to the file to start in.
-- [**help wanted**](https://github.com/yeixio/matinee/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22): open for anyone. Check the `difficulty/easy`, `difficulty/medium` and `difficulty/hard` labels.
-- The [roadmap](https://matinee.yeix.io/roadmap/) lists what's planned for each release. `priority/P1` to `priority/P3` say how much an issue matters, and `target/*` which release it's planned for (`target/later` means not scheduled yet).
+- [**good first issue**](https://github.com/yeixio/lusoria/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22): small and well-scoped, with acceptance criteria and a pointer to the file to start in.
+- [**help wanted**](https://github.com/yeixio/lusoria/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22): open for anyone. Check the `difficulty/easy`, `difficulty/medium` and `difficulty/hard` labels.
+- The [roadmap](https://lusoria.yeix.io/roadmap/) lists what's planned for each release. `priority/P1` to `priority/P3` say how much an issue matters, and `target/*` which release it's planned for (`target/later` means not scheduled yet).
 - `area/*` labels say which part of the code an issue touches: `area/scanning`, `area/metadata`, `area/streaming`, `area/server`, `area/web`, `area/music`, `area/plugins`, `area/deploy`, `area/ci`.
 - `needs design` means the issue wants a short written plan, agreed in the comments, before code. Writing that plan is a great contribution in itself.
 - `hardware` means it needs someone with a particular GPU, NAS or TV to build or test it.
 
 Comment on an issue before you start, so two people don't do the same work. If nobody replies within a few days, go ahead. For a `difficulty/hard` issue, sketch your approach in the comments first.
 
-Not writing code? Trying Matinee on your NAS, with your file names, or on your TV's browser, and reporting what happened, is just as useful.
+Not writing code? Trying Lusoria on your NAS, with your file names, or on your TV's browser, and reporting what happened, is just as useful.
 
 ## Get it running
 
 You need Go 1.26+, Node 22 with pnpm, and FFmpeg.
 
 ```sh
-git clone https://github.com/yeixio/matinee.git
-cd matinee
+git clone https://github.com/yeixio/lusoria.git
+cd lusoria
 make demo   # a small fake library in ./demo-media, made with FFmpeg
 make run    # builds the web player and server, serves http://localhost:7171
 ```
@@ -35,7 +35,7 @@ A TMDB key is optional. Everything except online posters works without one ([how
 ## Where things are
 
 ```
-cmd/matinee          entry point and flags
+cmd/lusoria          entry point and flags
 internal/api         HTTP API, auth, serves the web player
 internal/scan        library scanning and file name parsing (parse.go)
 internal/metadata    TMDB and MusicBrainz
@@ -45,7 +45,7 @@ internal/subtitle    subtitle discovery and conversion
 internal/store       SQLite / PostgreSQL storage and migrations
 web/src              React web player (pages/, components/, player/)
 i18n                 text in every language, shared with the apps
-deploy/helm/matinee  Helm chart
+deploy/helm/lusoria  Helm chart
 ```
 
 ## Test and lint
@@ -58,7 +58,7 @@ make lint    # go vet and gofmt
 The Go tests make real media files with FFmpeg and run a full scan, browse, play and transcode cycle. CI also runs them on PostgreSQL. To do that locally:
 
 ```sh
-MATINEE_TEST_DATABASE_URL=postgres://user:pass@localhost:5432/postgres?sslmode=disable make test-postgres
+LUSORIA_TEST_DATABASE_URL=postgres://user:pass@localhost:5432/postgres?sslmode=disable make test-postgres
 ```
 
 Run `gofmt -w` on Go files you touch.
@@ -86,9 +86,9 @@ Using AI tools to help is fine. You're responsible for what you submit, so read 
 
 Contributors retain copyright ownership of their contributions.
 
-By submitting a contribution to Matinee, you agree to the [Matinee Contributor License Agreement](CLA.md), which grants YEIXIO LLC the rights necessary to use, modify, distribute, sublicense, and relicense contributed code, including as part of commercial offerings.
+By submitting a contribution to Lusoria, you agree to the [Lusoria Contributor License Agreement](CLA.md), which grants YEIXIO LLC the rights necessary to use, modify, distribute, sublicense, and relicense contributed code, including as part of commercial offerings.
 
-This allows Matinee to remain open source under the AGPL while preserving future commercial licensing options. The pull request template has a checkbox for it.
+This allows Lusoria to remain open source under the AGPL while preserving future commercial licensing options. The pull request template has a checkbox for it.
 
 ## Issues
 
@@ -100,7 +100,7 @@ Security problems go through [SECURITY.md](SECURITY.md), not a public issue. Cod
 
 Labels are defined in `.github/labels.yml`. Maintainers sync them with `scripts/sync-github-labels.sh`, which needs the GitHub CLI and permission to manage labels.
 
-The roadmap page on the website is built from `site/src/roadmap.json`. After changing `target/*` or `priority/*` labels, run `pnpm roadmap` in `site/` (it needs the GitHub CLI, signed in with access to yeixio/matinee-apps too) and commit the result. Release names and summaries are written by hand in that file.
+The roadmap page on the website is built from `site/src/roadmap.json`. After changing `target/*` or `priority/*` labels, run `pnpm roadmap` in `site/` (it needs the GitHub CLI, signed in with access to yeixio/lusoria-apps too) and commit the result. Release names and summaries are written by hand in that file.
 
 ## Growing into a role
 

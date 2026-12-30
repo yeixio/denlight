@@ -32,9 +32,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/probe"
-	"github.com/yeixio/matinee/internal/slowfs"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/probe"
+	"github.com/yeixio/lusoria/internal/slowfs"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Version goes up when the pictures change enough that videos should get

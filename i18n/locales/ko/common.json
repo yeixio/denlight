@@ -240,8 +240,8 @@
       "name": "라이트",
       "description": "따뜻한 종이 흰색에 코랄, 밝은 방을 위해."
     },
-    "matinee": {
-      "name": "Matinee",
+    "lusoria": {
+      "name": "Lusoria",
       "description": "코랄 포인트가 있는 따뜻한 극장의 어둠. 기본 테마."
     },
     "sci-fi": {
@@ -399,7 +399,7 @@
     "instrumental": "연주곡",
     "lyricsFromLrclib": "가사 제공: LRCLIB",
     "gapless": "곡 사이 공백 없이 재생",
-    "gaplessHeard": "Matinee가 이 곡들이 서로 이어진다는 것을 감지해 공백 없이 재생합니다.",
+    "gaplessHeard": "Lusoria가 이 곡들이 서로 이어진다는 것을 감지해 공백 없이 재생합니다.",
     "gaplessOn": "공백 없이 재생",
     "gaplessOff": "곡 사이에 공백을 두고 재생"
   },
@@ -557,7 +557,7 @@
     "intro": "다른 기기에서 친구나 가족과 함께 보세요. 재생, 일시정지, 이동이 모두에게 맞춰집니다.",
     "start": "함께 보기 시작",
     "share": "함께 볼 사람에게 이 코드나 링크를 보내세요.",
-    "shareText": "Matinee에서 같이 보자, 코드 {{code}}",
+    "shareText": "Lusoria에서 같이 보자, 코드 {{code}}",
     "copyLink": "링크 복사",
     "copied": "복사됨",
     "watchingWith_other": "함께 보는 중: {{count}}명",
@@ -647,7 +647,7 @@
   "why": {
     "title": "버퍼링된 이유",
     "slowDisk": "서버가 지금 이 파일을 느리게 읽고 있습니다(한 조각에 {{seconds}}초). 바쁜 네트워크 드라이브에서 흔한 일이며, 대개 저절로 따라잡습니다.",
-    "slowConvert": "서버가 이 동영상을 끊김 없이 재생할 만큼 빠르게 변환하지 못합니다({{speed}}배속). 1분 정도 일시정지해 앞서가게 하거나 화질을 낮추세요. 다음부터 Matinee가 더 가볍게 시작합니다.",
+    "slowConvert": "서버가 이 동영상을 끊김 없이 재생할 만큼 빠르게 변환하지 못합니다({{speed}}배속). 1분 정도 일시정지해 앞서가게 하거나 화질을 낮추세요. 다음부터 Lusoria가 더 가볍게 시작합니다.",
     "slowConnection": "지금 서버와의 연결이 이 동영상에 비해 너무 느립니다({{have}} Mbps, 필요 {{need}} Mbps). 화질을 낮추거나 Wi-Fi 가까이 가세요.",
     "unknown": "서버와 연결은 정상으로 보여, 네트워크가 잠깐 끊긴 것 같습니다. 곧 다시 재생됩니다.",
     "noSpace": "서버에 이 동영상을 변환할 공간이 부족합니다. 서버 관리자에게 디스크 공간을 확보해 달라고 하세요.",

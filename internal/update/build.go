@@ -1,15 +1,15 @@
-// Package update looks for newer versions of Matinee and, where the server
+// Package update looks for newer versions of Lusoria and, where the server
 // can, installs them: Settings → Server health → Updates.
 //
 // There are two channels. Releases are the tagged versions (v1.2.3), the
 // default. Main is every commit on main once its checks pass and its image
 // is published (the edge branch), a beta that can break.
 //
-// How an update is installed depends on how Matinee was installed (see
+// How an update is installed depends on how Lusoria was installed (see
 // Detect). Under Argo CD it moves the Application to the new revision and
 // Argo CD rolls it out; a plain binary replaces itself and restarts. In a
 // container, from a package manager, or inside the Mac or Windows app,
-// whatever installed Matinee updates it, so the server only says what's new
+// whatever installed Lusoria updates it, so the server only says what's new
 // and how.
 package update
 

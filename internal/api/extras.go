@@ -12,11 +12,11 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/yeixio/matinee/internal/probe"
-	"github.com/yeixio/matinee/internal/scan"
-	"github.com/yeixio/matinee/internal/slowfs"
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/stream"
+	"github.com/yeixio/lusoria/internal/probe"
+	"github.com/yeixio/lusoria/internal/scan"
+	"github.com/yeixio/lusoria/internal/slowfs"
+	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/lusoria/internal/stream"
 )
 
 // Extras are a title's special features from files next to it: behind the

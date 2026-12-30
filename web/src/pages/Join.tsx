@@ -119,7 +119,7 @@ export function JoinedPage() {
   return (
     <div className="mx-auto max-w-xl space-y-6 px-4 py-10 md:px-0">
       <div>
-        <h1 className="font-display text-3xl font-semibold">{t('invite.welcome', { server: server?.name || 'Matinee' })}</h1>
+        <h1 className="font-display text-3xl font-semibold">{t('invite.welcome', { server: server?.name || 'Lusoria' })}</h1>
         <p className="mt-2 text-muted">{t('invite.welcomeHint')}</p>
       </div>
       <section className="space-y-3 rounded-xl border border-line/60 bg-surface/50 p-5">
@@ -170,14 +170,14 @@ export function JoinedPage() {
   )
 }
 
-const APPS_PAGE = 'https://matinee.yeix.io/docs/apps/phone-and-tv/'
+const APPS_PAGE = 'https://lusoria.yeix.io/docs/apps/phone-and-tv/'
 
 // The phone app's link that adds this server (and fills in the username):
-// matinee://connect in the apps.
+// lusoria://connect in the apps.
 export function appLink(address: string, username?: string): string {
   const q = new URLSearchParams({ server: address })
   if (username) q.set('user', username)
-  return `matinee://connect?${q}`
+  return `lusoria://connect?${q}`
 }
 
 // This server's /app page, which any phone camera opens; it hands over to
@@ -187,7 +187,7 @@ export function appPage(address: string, username?: string): string {
   return `${address.replace(/\/+$/, '')}/app${username ? `?${q}` : ''}`
 }
 
-// /app: what a scanned QR code opens on a phone. It opens the Matinee app
+// /app: what a scanned QR code opens on a phone. It opens the Lusoria app
 // with this server filled in, or says where to get the app. Works signed out.
 export function AppPage() {
   const { t } = useTranslation()
@@ -201,7 +201,7 @@ export function AppPage() {
     if (server) location.href = link
   }, [server, link])
   return (
-    <AuthCard title={t('invite.openTitle', { server: server?.name || 'Matinee' })} subtitle={t('invite.openHint')}>
+    <AuthCard title={t('invite.openTitle', { server: server?.name || 'Lusoria' })} subtitle={t('invite.openHint')}>
       <div className="space-y-4">
         <a
           href={link}

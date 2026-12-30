@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/stream"
+	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/lusoria/internal/stream"
 )
 
 // testFeed serves a podcast's feed and its episodes' audio. episodes is how

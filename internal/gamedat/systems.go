@@ -37,7 +37,7 @@ type System struct {
 // one version of MAME.
 const MAMEVersion = "0.289"
 
-// Systems are the systems Matinee knows, MAME first. They're Box Office's
+// Systems are the systems Lusoria knows, MAME first. They're Box Office's
 // (internal/gamedat there), plus the PlayStation.
 var Systems = []System{
 	{Key: "mame", Name: "Arcade (MAME)", Short: "MAME", Maker: "Arcade", Arcade: true, Libretro: "MAME",

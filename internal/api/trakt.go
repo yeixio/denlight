@@ -7,13 +7,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/trakt"
-	"github.com/yeixio/matinee/internal/traktsync"
+	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/lusoria/internal/trakt"
+	"github.com/yeixio/lusoria/internal/traktsync"
 )
 
 // Trakt: an admin registers a Trakt app once, under Settings → Add-ons →
-// Trakt (or with MATINEE_TRAKT_CLIENT_ID and MATINEE_TRAKT_CLIENT_SECRET),
+// Trakt (or with LUSORIA_TRAKT_CLIENT_ID and LUSORIA_TRAKT_CLIENT_SECRET),
 // and then each person connects their own Trakt account under Settings →
 // You → Trakt, with a code entered on trakt.tv. See internal/traktsync for
 // what is synced.

@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/yeixio/matinee/internal/hwaccel"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/hwaccel"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Step is one picture quality a transcode can make. A transcode made of
@@ -23,7 +23,7 @@ type Step struct {
 	AudioBPS int `json:"audioBps"`
 }
 
-// Steps are every quality Matinee offers, best first. An admin picks which
+// Steps are every quality Lusoria offers, best first. An admin picks which
 // ones adaptive streams use.
 var Steps = []Step{
 	{ID: "1080p", Label: "1080p", Width: 1920, Height: 1080, VideoBPS: 8_000_000, AudioBPS: 192_000},

@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/importer/importertest"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/importer/importertest"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
-// An admin points Matinee at another server's data folder, takes the
+// An admin points Lusoria at another server's data folder, takes the
 // suggested path change, maps accounts, and runs the import.
 func TestImportFromAnotherServer(t *testing.T) {
 	c, tmp, db := newTestServerStore(t)

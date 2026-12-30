@@ -1,10 +1,10 @@
 // Package gamehost plays PC games on a computer with Steam and streams them
-// to Matinee: the game host (cmd/matinee-gamehost) runs beside Steam, in a
+// to Lusoria: the game host (cmd/lusoria-gamehost) runs beside Steam, in a
 // container or on a gaming PC, lists the games installed there, launches
 // one, captures its picture and sound, encodes them on that computer's GPU
-// and sends them to Matinee in the direct stream's messages
+// and sends them to Lusoria in the direct stream's messages
 // (internal/gamestream/direct.go), taking the player's buttons back as
-// virtual gamepads. Matinee passes the stream on to the player as it does
+// virtual gamepads. Lusoria passes the stream on to the player as it does
 // an emulated game's.
 package gamehost
 

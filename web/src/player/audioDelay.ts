@@ -6,8 +6,8 @@
 export const DELAY_STEP_MS = 25
 export const MAX_DELAY_MS = 2000
 
-const deviceKey = 'matinee.audioDelay'
-const titleKey = (titleId: number) => `matinee.audioDelay.${titleId}`
+const deviceKey = 'lusoria.audioDelay'
+const titleKey = (titleId: number) => `lusoria.audioDelay.${titleId}`
 
 export type Delay = { ms: number; forTitle: boolean }
 
@@ -52,7 +52,7 @@ export function delayLabel(ms: number, locale?: string): string {
 
 // Clear voice: dialogue brought forward and loud moments evened out, by the
 // server. Kept for this browser, like the delay.
-const voiceKey = 'matinee.clearVoice'
+const voiceKey = 'lusoria.clearVoice'
 
 export function loadClearVoice(): boolean {
   try {

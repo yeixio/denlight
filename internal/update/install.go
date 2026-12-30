@@ -7,22 +7,22 @@ import (
 	"strings"
 )
 
-// How Matinee was installed, which decides who updates it.
+// How Lusoria was installed, which decides who updates it.
 const (
-	KindArgoCD     = "argocd"     // the Helm chart through Argo CD, which Matinee can move
+	KindArgoCD     = "argocd"     // the Helm chart through Argo CD, which Lusoria can move
 	KindKubernetes = "kubernetes" // the Helm chart without Argo CD
 	KindDocker     = "docker"     // a container: Docker, Compose, Unraid, TrueNAS and the like
 	KindApt        = "apt"        // the .deb package
 	KindDnf        = "dnf"        // the .rpm package
 	KindHomebrew   = "homebrew"
-	KindApp        = "app" // inside Matinee Server for Mac or the Windows installer, which update themselves
+	KindApp        = "app" // inside Lusoria Server for Mac or the Windows installer, which update themselves
 	KindBinary     = "binary"
 	KindSource     = "source" // built from source, or a version that can't be compared
 )
 
 var known = map[string]bool{KindDocker: true, KindApt: true, KindDnf: true, KindHomebrew: true, KindApp: true, KindBinary: true, KindSource: true}
 
-// Install is how Matinee was installed and what it can do about updates.
+// Install is how Lusoria was installed and what it can do about updates.
 type Install struct {
 	Kind string `json:"kind"`
 	// CanApply is whether the server can install an update itself.
@@ -37,18 +37,18 @@ type Install struct {
 }
 
 // PackageRequest is where the server asks the Linux packages' root helper
-// (matinee-update.path) to upgrade the matinee package, and PackageLog is
+// (lusoria-update.path) to upgrade the lusoria package, and PackageLog is
 // where the helper says how it went. The log is outside the server's data
 // directory, which the helper, as root, never writes into.
 const (
-	PackageRequest = "/var/lib/matinee/update/request"
-	PackageLog     = "/var/log/matinee-update.log"
+	PackageRequest = "/var/lib/lusoria/update/request"
+	PackageLog     = "/var/log/lusoria-update.log"
 )
 
 // packageHelper is there while the packages' helper is turned on
-// (systemctl enable matinee-update.path); an admin who turns it off installs
+// (systemctl enable lusoria-update.path); an admin who turns it off installs
 // updates by hand.
-const packageHelper = "/etc/systemd/system/multi-user.target.wants/matinee-update.path"
+const packageHelper = "/etc/systemd/system/multi-user.target.wants/lusoria-update.path"
 
 // Env reads the environment; tests give their own.
 type Env struct {
@@ -73,7 +73,7 @@ func OSEnv() Env {
 		Executable: exe,
 		GOOS:       runtime.GOOS,
 		Writable: func(dir string) bool {
-			f, err := os.CreateTemp(dir, ".matinee-update-check-*")
+			f, err := os.CreateTemp(dir, ".lusoria-update-check-*")
 			if err != nil {
 				return false
 			}
@@ -84,12 +84,12 @@ func OSEnv() Env {
 	}
 }
 
-// Detect works out how Matinee was installed. MATINEE_INSTALL says so
+// Detect works out how Lusoria was installed. LUSORIA_INSTALL says so
 // outright (the image, the chart and the Linux packages set it); otherwise
 // it's worked out from where the server runs.
 func Detect(b Build, env Env) Install {
-	kind := strings.ToLower(strings.TrimSpace(env.Getenv("MATINEE_INSTALL")))
-	app := strings.TrimSpace(env.Getenv("MATINEE_ARGOCD_APPLICATION"))
+	kind := strings.ToLower(strings.TrimSpace(env.Getenv("LUSORIA_INSTALL")))
+	app := strings.TrimSpace(env.Getenv("LUSORIA_ARGOCD_APPLICATION"))
 	inKube := env.Getenv("KUBERNETES_SERVICE_HOST") != ""
 	switch {
 	case inKube && app != "":
@@ -104,11 +104,11 @@ func Detect(b Build, env Env) Install {
 	case known[kind]:
 	case env.Exists("/.dockerenv") || env.Exists("/run/.containerenv"):
 		kind = KindDocker
-	case env.Getenv("MATINEE_STOP_ON_STDIN_CLOSE") == "1" || strings.Contains(env.Executable, ".app/Contents/"):
+	case env.Getenv("LUSORIA_STOP_ON_STDIN_CLOSE") == "1" || strings.Contains(env.Executable, ".app/Contents/"):
 		kind = KindApp
 	case strings.Contains(env.Executable, "/Cellar/") || strings.Contains(env.Executable, "/homebrew/") || strings.Contains(env.Executable, "/linuxbrew/"):
 		kind = KindHomebrew
-	case env.Executable == "/usr/bin/matinee":
+	case env.Executable == "/usr/bin/lusoria":
 		kind = KindApt
 		if !env.Exists("/etc/debian_version") {
 			kind = KindDnf

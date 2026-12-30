@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: MIT
 //
-// matinee-game-runner plays one game with one libretro emulator core and
-// hands every frame and every bit of sound to Matinee, which encodes and
+// lusoria-game-runner plays one game with one libretro emulator core and
+// hands every frame and every bit of sound to Lusoria, which encodes and
 // streams them. It runs as its own process, so a core that crashes takes
 // down only its own game, and so cores under any licence can be loaded
 // without being linked into the server. It's MIT, like libretro.h, so it can
 // load GPL cores.
 //
-//   matinee-game-runner <core.so> <game file or -> <save dir> <system dir>
-//   matinee-game-runner --info <core.so>
+//   lusoria-game-runner <core.so> <game file or -> <save dir> <system dir>
+//   lusoria-game-runner --info <core.so>
 //
 // --info prints what the emulator says about itself, as JSON, and exits:
-// {"name":…,"version":…,"extensions":[…],"needFullpath":…}. Matinee uses it
+// {"name":…,"version":…,"extensions":[…],"needFullpath":…}. Lusoria uses it
 // to check an emulator someone added and to learn which games it plays.
 //
 // The emulator's settings (core options) keep their defaults, except those
-// in MATINEE_GAME_OPTIONS: one key=value a line.
+// in LUSORIA_GAME_OPTIONS: one key=value a line.
 //
 // Output (stdout) is a stream of messages, each an 8-byte header (a type
 // letter, 3 bytes of padding, then the payload's length as a little-endian
@@ -121,7 +121,7 @@ static size_t sound_len, sound_cap;
 // SET_SYSTEM_AV_INFO. Playing at the wrong rate makes a second of play
 // carry more or less than a second of sound, which players hear as choppy.
 static double core_fps = 60, core_rate;
-// The sound rate told to Matinee at the start ('I'): sound is resampled to
+// The sound rate told to Lusoria at the start ('I'): sound is resampled to
 // it if the emulator changes its rate later.
 static double out_rate;
 static uint16_t buttons[MAX_PORTS];
@@ -145,7 +145,7 @@ static void write_all(const void *p, size_t n) {
 #endif
     if (w < 0) {
       if (errno == EINTR) continue;
-      exit(0);  // Matinee went away: nothing left to play for
+      exit(0);  // Lusoria went away: nothing left to play for
     }
     b += w;
     n -= (size_t)w;
@@ -214,10 +214,10 @@ static void set_option(const char *key, const char *value, bool keep) {
   n_options++;
 }
 
-// Settings from MATINEE_GAME_OPTIONS are set first, so the core's own
+// Settings from LUSORIA_GAME_OPTIONS are set first, so the core's own
 // defaults, which come later, don't replace them.
 static void read_option_overrides(void) {
-  const char *env = getenv("MATINEE_GAME_OPTIONS");
+  const char *env = getenv("LUSORIA_GAME_OPTIONS");
   if (!env) return;
   char *copy = strdup(env), *save = NULL;
   for (char *line = strtok_r(copy, "\n", &save); line; line = strtok_r(NULL, "\n", &save)) {
@@ -446,17 +446,17 @@ static int16_t input_state(unsigned port, unsigned device, unsigned index, unsig
 
 static void write_save(void);
 
-// read_input applies whatever Matinee sent since the last frame. It
-// returns false once Matinee has closed stdin.
+// read_input applies whatever Lusoria sent since the last frame. It
+// returns false once Lusoria has closed stdin.
 static bool read_input(void) {
   static uint8_t buf[256];
   static size_t have;
   for (;;) {
 #ifdef _WIN32
-    // Matinee's end of stdin is a pipe: peek so the read never waits.
+    // Lusoria's end of stdin is a pipe: peek so the read never waits.
     DWORD avail = 0;
     if (!PeekNamedPipe((HANDLE)_get_osfhandle(0), NULL, 0, NULL, &avail, NULL))
-      return GetLastError() != ERROR_BROKEN_PIPE;  // broken: Matinee closed it
+      return GetLastError() != ERROR_BROKEN_PIPE;  // broken: Lusoria closed it
     if (avail == 0) return true;
     DWORD want = (DWORD)(sizeof buf - have);
     int n = _read(0, buf + have, avail < want ? avail : want);

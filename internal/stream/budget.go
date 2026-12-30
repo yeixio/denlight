@@ -3,8 +3,8 @@ package stream
 import (
 	"time"
 
-	"github.com/yeixio/matinee/internal/hwaccel"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/hwaccel"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // A CPU-only server learns how much it can convert while someone watches.

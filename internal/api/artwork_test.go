@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // A cover embedded in an audiobook is served as the book's, and finding

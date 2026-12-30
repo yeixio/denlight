@@ -4,7 +4,7 @@
 # and Windows builds each add theirs this way, so they're checked again
 # afterwards: two adding at once could each drop the other's line.
 set -eu
-tag=$1 file=$2 repo=${GITHUB_REPOSITORY:-yeixio/matinee}
+tag=$1 file=$2 repo=${GITHUB_REPOSITORY:-yeixio/lusoria}
 name=$(basename "$file")
 sum() { { sha256sum "$1" 2>/dev/null || shasum -a 256 "$1"; } | cut -d' ' -f1; }
 want="$(sum "$file")  $name"

@@ -75,7 +75,7 @@ func TestLoadSkipsBadFiles(t *testing.T) {
 	good := `{"id": "%s", "name": "Mine", "scheme": "light", "colors": {"ink": "#fff", "surface": "#eee", "raised": "#ddd",
 		"line": "#ccc", "text": "#111", "muted": "#444", "faint": "#777", "accent": "#0a7"}}`
 	write("mine.json", strings.Replace(good, "%s", "mine", 1))
-	write("clash.json", strings.Replace(good, "%s", "matinee", 1))
+	write("clash.json", strings.Replace(good, "%s", Default, 1))
 	write("broken.json", `{"id": "broken"`)
 	write("script.json", `{"id": "x", "name": "X", "scheme": "dark", "css": "body{}"}`)
 	write("notes.txt", "not a theme")

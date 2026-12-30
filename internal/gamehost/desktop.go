@@ -10,7 +10,7 @@ import (
 // The desktop is a web page that shows the game host's screen, with a
 // keyboard and mouse, such as the noVNC page a Steam container serves: an
 // admin uses it to sign in to Steam and install games. The host passes it
-// on under /v1/desktop/, behind its token, and Matinee passes it on to its
+// on under /v1/desktop/, behind its token, and Lusoria passes it on to its
 // admins, so it never needs its own way in.
 
 // DesktopPath is where the host serves the desktop.

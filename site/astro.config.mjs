@@ -1,4 +1,4 @@
-// The Matinee website: the landing page (src/pages/index.astro) and the
+// The Lusoria website: the landing page (src/pages/index.astro) and the
 // user guide, which is written in docs/guide at the top of the repository.
 // scripts/build-all.mjs builds the guide once per release, each at its own
 // base path; `pnpm dev` and `pnpm build` build the working tree's guide.
@@ -13,7 +13,7 @@ const version = process.env.DOCS_VERSION ?? 'dev'
 const sidebar = JSON.parse(readFileSync(new URL('./src/content/docs/docs/sidebar.json', import.meta.url), 'utf8'))
 
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'https://matinee.yeix.io',
+  site: process.env.SITE_URL ?? 'https://lusoria.yeix.io',
   base,
   trailingSlash: 'always',
   vite: {
@@ -24,12 +24,12 @@ export default defineConfig({
   },
   integrations: [
     starlight({
-      title: 'Matinee',
-      description: 'The guide to Matinee, a free, open source, self-hosted media server for your movies, TV and music.',
+      title: 'Lusoria',
+      description: 'The guide to Lusoria, a free, open source, self-hosted media server for your movies, TV and music.',
       logo: { src: './public/favicon.svg', alt: '' },
       favicon: '/favicon.svg',
       customCss: ['@fontsource-variable/inter', '@fontsource-variable/fraunces', './src/styles/docs.css'],
-      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/yeixio/matinee' }],
+      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/yeixio/lusoria' }],
       lastUpdated: false,
       sidebar,
       components: {

@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/metadata"
-	"github.com/yeixio/matinee/internal/netstate"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/metadata"
+	"github.com/yeixio/lusoria/internal/netstate"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // internet stands in for the internet: while down, calls hang until their

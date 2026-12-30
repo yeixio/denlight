@@ -13,9 +13,9 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/yeixio/matinee/internal/mediaid"
-	"github.com/yeixio/matinee/internal/nfo"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/mediaid"
+	"github.com/yeixio/lusoria/internal/nfo"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Query describes the item to identify.
@@ -192,7 +192,7 @@ func (f *Fetcher) lookUp(ctx context.Context, lib store.Library, items []store.I
 	return matched, waiting
 }
 
-// fetchGenres fills in genres for movies and shows matched before Matinee
+// fetchGenres fills in genres for movies and shows matched before Lusoria
 // kept them, so the home screen's genre rows include the whole library.
 func (f *Fetcher) fetchGenres(ctx context.Context, lib store.Library) {
 	items, err := f.Store.NeedsGenres(ctx, lib.ID)

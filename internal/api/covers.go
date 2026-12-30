@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/matinee/internal/metadata"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/metadata"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Admins can pick an album's or book's cover by hand: from covers found
@@ -24,7 +24,7 @@ type CoverFinder interface {
 	Find(ctx context.Context, q metadata.Query) []metadata.CoverOption
 }
 
-// maxCoverBytes is the largest cover Matinee takes.
+// maxCoverBytes is the largest cover Lusoria takes.
 const maxCoverBytes = 20 << 20
 
 // pickableCover loads the item and checks it's an album or book.
@@ -160,7 +160,7 @@ func (s *Server) downloadCover(ctx context.Context, u string) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	req.Header.Set("User-Agent", "Matinee (https://github.com/yeixio/matinee)")
+	req.Header.Set("User-Agent", "Lusoria (https://github.com/yeixio/lusoria)")
 	res, err := http.DefaultClient.Do(req)
 	if err != nil {
 		return nil, err

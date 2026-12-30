@@ -6,14 +6,14 @@ sidebar:
   order: 8
 ---
 
-Audiobooks get a library of their own. Once an admin adds one, everyone in the house can browse their books by author, series and narrator, and listen with the controls a long book needs: chapters, skipping back and ahead, the speed, and a sleep timer. Matinee remembers where each person is in every book.
+Audiobooks get a library of their own. Once an admin adds one, everyone in the house can browse their books by author, series and narrator, and listen with the controls a long book needs: chapters, skipping back and ahead, the speed, and a sleep timer. Lusoria remembers where each person is in every book.
 
 ## Adding an audiobook library
 
-An admin adds it like any other library: **Settings → Libraries → Add a library**, pick **Audiobooks**, and choose the folder your books are in. Matinee reads books in either form:
+An admin adds it like any other library: **Settings → Libraries → Add a library**, pick **Audiobooks**, and choose the folder your books are in. Lusoria reads books in either form:
 
 - **One file per book**, such as an `.m4b` with its chapters marked inside. The chapters come from the file.
-- **A folder per book** with a file per chapter or per disc (`.mp3`, `.m4a`, `.flac` and the other audio files Matinee plays). Each file is a chapter, in the order of their track numbers or file names.
+- **A folder per book** with a file per chapter or per disc (`.mp3`, `.m4a`, `.flac` and the other audio files Lusoria plays). Each file is a chapter, in the order of their track numbers or file names.
 
 See [Organizing your media](/docs/getting-started/organizing-media/#audiobooks) for the folder layout.
 
@@ -49,7 +49,7 @@ To stop listening and put the player away, click **×** at the right end of the 
 
 ## Picking up where you left off
 
-Matinee saves your place in a book while it plays, when you pause, and when you close the page, so you can start in the browser and carry on from the apps. Books you're listening to show in **Continue listening** at the top of Home and of the library. Each profile has its own place in each book.
+Lusoria saves your place in a book while it plays, when you pause, and when you close the page, so you can start in the browser and carry on from the apps. Books you're listening to show in **Continue listening** at the top of Home and of the library. Each profile has its own place in each book.
 
 A book counts as finished when you reach its last minute. Playing a finished book again starts it from the beginning.
 
@@ -87,7 +87,7 @@ If the server restarts or updates while you listen, the book doesn't lose your p
 
 ## Series and narrators
 
-Matinee reads who wrote and who reads a book, and the series it's in, from the tags in its files:
+Lusoria reads who wrote and who reads a book, and the series it's in, from the tags in its files:
 
 | Tag | Used for |
 | --- | --- |
@@ -110,7 +110,7 @@ A book's cover comes from, in order:
 3. The cover embedded in the book's file, which most `.m4b` files have.
 4. Open Library, which needs no key, by the book's title and author.
 
-An author's photo comes from `author.jpg` (or `folder.jpg`) in their folder, or from Open Library. To use only your own files, set `MATINEE_OPENLIBRARY=false`.
+An author's photo comes from `author.jpg` (or `folder.jpg`) in their folder, or from Open Library. To use only your own files, set `LUSORIA_OPENLIBRARY=false`.
 
 Open Library's covers are of the printed book, which most audiobook covers are made from. A book is only matched when Open Library has the same title by the same author; notes like "(Unabridged)" are left out of the search.
 

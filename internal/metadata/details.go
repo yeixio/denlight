@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/matinee/internal/rating"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/rating"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Detailer is a provider that also knows the longer details of movies and

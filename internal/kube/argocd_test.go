@@ -11,12 +11,12 @@ import (
 
 func TestArgoApp(t *testing.T) {
 	app := map[string]any{
-		"metadata": map[string]any{"name": "matinee", "resourceVersion": "42"},
+		"metadata": map[string]any{"name": "lusoria", "resourceVersion": "42"},
 		"spec": map[string]any{"source": map[string]any{
-			"repoURL":        "https://github.com/yeixio/matinee.git",
+			"repoURL":        "https://github.com/yeixio/lusoria.git",
 			"targetRevision": "edge",
 			"helm": map[string]any{
-				"releaseName": "matinee",
+				"releaseName": "lusoria",
 				"parameters": []any{
 					map[string]any{"name": "other", "value": "x"},
 					map[string]any{"name": "image.tag", "value": "sha-$ARGOCD_APP_REVISION_SHORT"},
@@ -27,7 +27,7 @@ func TestArgoApp(t *testing.T) {
 	var patch map[string]any
 	var contentType string
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/apis/argoproj.io/v1alpha1/namespaces/argocd/applications/matinee" || r.Header.Get("Authorization") != "Bearer t" {
+		if r.URL.Path != "/apis/argoproj.io/v1alpha1/namespaces/argocd/applications/lusoria" || r.Header.Get("Authorization") != "Bearer t" {
 			http.NotFound(w, r)
 			return
 		}
@@ -39,7 +39,7 @@ func TestArgoApp(t *testing.T) {
 		json.NewEncoder(w).Encode(app)
 	}))
 	defer srv.Close()
-	a := &ArgoApp{Client: &Client{BaseURL: srv.URL, Token: "t", HTTP: srv.Client()}, Namespace: "argocd", Name: "matinee"}
+	a := &ArgoApp{Client: &Client{BaseURL: srv.URL, Token: "t", HTTP: srv.Client()}, Namespace: "argocd", Name: "lusoria"}
 	ctx := context.Background()
 
 	src, err := a.Source(ctx)

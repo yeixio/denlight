@@ -1,4 +1,4 @@
-// Package discovery announces a Matinee server on the local network with
+// Package discovery announces a Lusoria server on the local network with
 // DNS-SD over multicast DNS, so the apps can list it without anyone typing
 // an address.
 package discovery
@@ -26,12 +26,12 @@ var services = []string{Service, OldService}
 
 // Announcement is what the apps see in their list of servers nearby.
 type Announcement struct {
-	Name    string // shown in the list, such as "Matinee"
-	Port    int    // where this host serves Matinee
+	Name    string // shown in the list, such as "Lusoria"
+	Port    int    // where this host serves Lusoria
 	URL     string // optional: the server's address away from home
 	Version string
 	UUID    string // the server's own id (api.ServerUUID)
-	// Home means this host's IP and Port reach Matinee directly from the home
+	// Home means this host's IP and Port reach Lusoria directly from the home
 	// network, so devices there can use it without signing in. Otherwise
 	// apps connect to URL.
 	Home bool
@@ -39,6 +39,7 @@ type Announcement struct {
 
 // TXT is the record the apps read: who's answering, and where to connect.
 func (a Announcement) TXT() []string {
+	// product stays matinee for apps from before the rename (see GET /server).
 	txt := []string{"product=matinee", "version=" + a.Version}
 	if a.UUID != "" {
 		txt = append(txt, "id="+a.UUID)
@@ -78,10 +79,10 @@ func Run(ctx context.Context, a Announcement, log *slog.Logger) error {
 	}
 }
 
-// instanceName is the name a is announced under: its own, or Matinee.
+// instanceName is the name a is announced under: its own, or Lusoria.
 func instanceName(a Announcement) string {
 	if a.Name == "" {
-		return "Matinee"
+		return "Lusoria"
 	}
 	return a.Name
 }

@@ -1,5 +1,5 @@
 // Command stories is the server part of the Stories plugin, the example in
-// Matinee's developer guide: it files text and Markdown files as stories,
+// Lusoria's developer guide: it files text and Markdown files as stories,
 // with a title, an overview and a reading time, in a book for each
 // folder.
 package main
@@ -11,7 +11,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	plugin "github.com/yeixio/matinee/pluginsdk"
+	plugin "github.com/yeixio/lusoria/pluginsdk"
 )
 
 func init() {

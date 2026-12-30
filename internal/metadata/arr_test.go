@@ -6,9 +6,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/arr"
-	"github.com/yeixio/matinee/internal/arr/arrtest"
-	"github.com/yeixio/matinee/internal/store/storetest"
+	"github.com/yeixio/lusoria/internal/arr"
+	"github.com/yeixio/lusoria/internal/arr/arrtest"
+	"github.com/yeixio/lusoria/internal/store/storetest"
 )
 
 func TestArr(t *testing.T) {

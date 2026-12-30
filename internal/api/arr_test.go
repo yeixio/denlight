@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/arr"
-	"github.com/yeixio/matinee/internal/arr/arrtest"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/arr"
+	"github.com/yeixio/lusoria/internal/arr/arrtest"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 func TestRadarrAndSonarr(t *testing.T) {

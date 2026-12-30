@@ -3,7 +3,7 @@
   "name": "Test kit",
   "version": "1.0.0",
   "api": 1,
-  "description": "Exercises the plugin API in Matinee's tests.",
+  "description": "Exercises the plugin API in Lusoria's tests.",
   "server": "server.wasm",
   "libraryKinds": [
     {"name": "games", "label": "Games", "extensions": [".game"], "itemKinds": ["game", "system"]}

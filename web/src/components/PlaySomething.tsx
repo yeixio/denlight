@@ -17,7 +17,7 @@ const lengths = [
   [45, 'under45m'],
 ] as const
 
-// Play something: for when nobody wants to choose. Matinee picks a movie or
+// Play something: for when nobody wants to choose. Lusoria picks a movie or
 // show the person hasn't started (GET /pick), from everything, a library or
 // a collection, and Not this one picks again.
 export function PlaySomethingButton({ library, collection }: { library?: number; collection?: string }) {

@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/diagnose"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/diagnose"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // A player says it stalled and hears why; admins also hear what to change.

@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/store/storetest"
-	"github.com/yeixio/matinee/internal/trakt"
+	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/lusoria/internal/store/storetest"
+	"github.com/yeixio/lusoria/internal/trakt"
 )
 
 // fakeTrakt is a Trakt account in memory, behind Trakt's API.

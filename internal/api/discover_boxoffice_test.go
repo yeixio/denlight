@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/arr/arrtest"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/arr/arrtest"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // With Box Office connected and no Overseerr, the Discover tab comes from
@@ -104,7 +104,7 @@ func TestDiscoverFromBoxOffice(t *testing.T) {
 	}
 	because := "because-" + strconv.FormatInt(inception, 10)
 	// Box Office's own rows follow, in its order: "Because you have …"
-	// too, without what's here already. Rows Matinee has no name for stay out.
+	// too, without what's here already. Rows Lusoria has no name for stay out.
 	if want := []string{because, "for-you", "trending", "popular-shows", "have-show-1396"}; !slices.Equal(ids, want) {
 		t.Fatalf("rows %v, want %v", ids, want)
 	}

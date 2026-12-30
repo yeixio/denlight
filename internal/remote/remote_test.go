@@ -22,7 +22,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/connect"
+	"github.com/yeixio/lusoria/internal/connect"
 )
 
 func TestPublic(t *testing.T) {
@@ -302,7 +302,7 @@ func runPebble(t *testing.T, bin, src string, refuse map[int]bool, byHand bool) 
 	r := &fakeRouter{ip: netip.MustParseAddr("127.0.0.1"), refuse: refuse}
 	m := &Manager{
 		Addr: "127.0.0.1:0", Dir: t.TempDir(), Log: slog.New(slog.NewTextHandler(io.Discard, nil)),
-		Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { io.WriteString(w, "matinee") }),
+		Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { io.WriteString(w, "lusoria") }),
 		CA:      "https://127.0.0.1:14000/dir", HTTPClient: client, AllowPrivate: true,
 		FindRouter: func(context.Context) (router, error) { return r, nil },
 		Challenges: []challenge{{"tls-alpn-01", 15001}, {"http-01", 15002}},
@@ -375,7 +375,7 @@ func runPebble(t *testing.T, bin, src string, refuse map[int]bool, byHand bool) 
 	}
 	body, _ := io.ReadAll(resp.Body)
 	resp.Body.Close()
-	if string(body) != "matinee" {
+	if string(body) != "lusoria" {
 		t.Errorf("got %q", body)
 	}
 

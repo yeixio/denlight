@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/theme"
+	"github.com/yeixio/lusoria/internal/theme"
 )
 
 func TestThemes(t *testing.T) {

@@ -4,7 +4,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // albumLabel is the record label a music file's tags name. Taggers write
@@ -32,7 +32,7 @@ func albumLabel(tags map[string]string) string {
 }
 
 // readAlbumLabels reads, once, one file of each album scanned before
-// Matinee kept record labels, since scans skip unchanged files.
+// Lusoria kept record labels, since scans skip unchanged files.
 func (s *Scanner) readAlbumLabels(ctx context.Context, lib store.Library) error {
 	albums, err := s.Store.AlbumsToReadLabel(ctx, lib.ID)
 	if err != nil {

@@ -4,8 +4,8 @@
 @import '@fontsource-variable/orbitron';
 
 @theme {
-  /* Warm "theatre dark" with a coral accent, that gives Matinee its own look.
-     These are the Matinee theme's colours; src/theme.ts swaps them for the
+  /* Warm "theatre dark" with a coral accent, that gives Lusoria its own look.
+     These are the Lusoria theme's colours; src/theme.ts swaps them for the
      theme someone picks (docs/themes.md). Use these tokens, not white/black,
      for anything on the page, so light themes work too. */
   --color-ink: #100d12;

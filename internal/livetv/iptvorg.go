@@ -15,8 +15,8 @@ import (
 
 // iptv-org (github.com/iptv-org/iptv) keeps lists of TV channels that are
 // streamed publicly on the internet, by country, category and language.
-// Matinee suggests them as a place to start: an admin picks what they want
-// and Matinee reads the matching lists, like any other playlist. iptv-org
+// Lusoria suggests them as a place to start: an admin picks what they want
+// and Lusoria reads the matching lists, like any other playlist. iptv-org
 // only lists where channels stream; it doesn't host them.
 
 // IPTVOrgBase is where iptv-org publishes its lists. The docs' screenshot

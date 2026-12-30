@@ -6,8 +6,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/arr"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/arr"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Arr looks movies up through Radarr and shows through Sonarr (or Box

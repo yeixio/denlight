@@ -12,9 +12,9 @@ import (
 	"github.com/coder/websocket"
 	"github.com/pion/rtp"
 
-	"github.com/yeixio/matinee/internal/gamehost"
-	"github.com/yeixio/matinee/internal/mediabridge"
-	"github.com/yeixio/matinee/internal/psremote"
+	"github.com/yeixio/lusoria/internal/gamehost"
+	"github.com/yeixio/lusoria/internal/mediabridge"
+	"github.com/yeixio/lusoria/internal/psremote"
 )
 
 // The picture a PC game is played at. Players scale it to their screens.

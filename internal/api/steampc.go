@@ -8,16 +8,16 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/gamestream"
-	"github.com/yeixio/matinee/internal/pcremote"
+	"github.com/yeixio/lusoria/internal/gamestream"
+	"github.com/yeixio/lusoria/internal/pcremote"
 )
 
 // Steam on a PC you already have (preview): the PC runs Sunshine, an
-// admin pairs Matinee with it once by typing the PIN Matinee shows into
+// admin pairs Lusoria with it once by typing the PIN Lusoria shows into
 // Sunshine's page, and the Steam button then plays Steam's Big Picture on
 // that PC, streamed like any game (internal/pcremote). The other way to
 // play Steam is a game host of the server's own, such as a Steam container
-// (MATINEE_GAME_HOST); when both are set up, the paired PC is played.
+// (LUSORIA_GAME_HOST); when both are set up, the paired PC is played.
 
 func (s *Server) steamPCRoutes() []route {
 	return []route{
@@ -29,7 +29,7 @@ func (s *Server) steamPCRoutes() []route {
 	}
 }
 
-// steamPCKey is the setting Matinee's certificate and the paired PC are
+// steamPCKey is the setting Lusoria's certificate and the paired PC are
 // kept in; they never leave the server.
 const steamPCKey = "steampc"
 
@@ -251,7 +251,7 @@ func (s *Server) cancelSteamPCPairing(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// removeSteamPC has the PC forget Matinee, if it answers, and forgets the
+// removeSteamPC has the PC forget Lusoria, if it answers, and forgets the
 // PC.
 func (s *Server) removeSteamPC(w http.ResponseWriter, r *http.Request) {
 	steamPCMu.Lock()

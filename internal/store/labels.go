@@ -39,7 +39,7 @@ type AlbumToRead struct {
 }
 
 // AlbumsToReadLabel lists a library's albums whose files haven't been read
-// for a record label, such as albums scanned before Matinee kept labels,
+// for a record label, such as albums scanned before Lusoria kept labels,
 // with one file of each.
 func (s *Store) AlbumsToReadLabel(ctx context.Context, libraryID int64) ([]AlbumToRead, error) {
 	rows, err := s.db.QueryContext(ctx, `

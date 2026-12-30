@@ -1,4 +1,4 @@
-// Package main is a plugin for Matinee's own tests. A .game file is JSON
+// Package main is a plugin for Lusoria's own tests. A .game file is JSON
 // describing the game; the plugin files it and records the events it hears.
 package main
 
@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	plugin "github.com/yeixio/matinee/pluginsdk"
+	plugin "github.com/yeixio/lusoria/pluginsdk"
 )
 
 type game struct {

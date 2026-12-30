@@ -1,4 +1,4 @@
-// Package netstate keeps Matinee quick when the internet is down. Every
+// Package netstate keeps Lusoria quick when the internet is down. Every
 // call the server makes to a site outside goes through Tracker's
 // RoundTripper, which remembers the sites that didn't answer and fails
 // further calls to them at once, instead of each one waiting out its

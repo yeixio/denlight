@@ -5,8 +5,8 @@ import (
 	"errors"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/trakt"
+	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/lusoria/internal/trakt"
 )
 
 // Scrobbling: while someone plays a movie or an episode, Trakt shows it as

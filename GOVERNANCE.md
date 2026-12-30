@@ -1,6 +1,6 @@
 # Governance
 
-Matinee is maintained by YEIXIO LLC. The server and web player are free software under the AGPL. The phone and TV apps are paid and live in a separate repository; their sales fund the project.
+Lusoria is maintained by YEIXIO LLC. The server and web player are free software under the AGPL. The phone and TV apps are paid and live in a separate repository; their sales fund the project.
 
 Maintainers decide what is merged and what is released. Proposals are welcome as GitHub issues. A useful proposal says what problem it solves, who it's for, and whether it changes the HTTP API that apps rely on.
 
@@ -17,8 +17,8 @@ Large changes start as an issue before a large pull request. That includes new l
 
 Current people in each role are listed in [MAINTAINERS.md](MAINTAINERS.md). A maintainer who invites someone opens a pull request that adds them there.
 
-Roles are about trust, not volume. Small, focused pull requests with tests, clear bug reports, and helping other people in issues all count. Nobody needs to ask for a role: the maintainers review the contributor list each release and reach out. If you'd like to be considered for the core team sooner, say so in the [core team issue (#51)](https://github.com/yeixio/matinee/issues/51).
+Roles are about trust, not volume. Small, focused pull requests with tests, clear bug reports, and helping other people in issues all count. Nobody needs to ask for a role: the maintainers review the contributor list each release and reach out. If you'd like to be considered for the core team sooner, say so in the [core team issue (#51)](https://github.com/yeixio/lusoria/issues/51).
 
 Someone who has been inactive for six months moves to the emeritus list in MAINTAINERS.md and can come back by asking. Anyone who breaks the [Code of Conduct](CODE_OF_CONDUCT.md) can lose a role.
 
-Contributions are covered by the [Matinee Contributor License Agreement](CLA.md). See [CONTRIBUTING.md](CONTRIBUTING.md) before sending code.
+Contributions are covered by the [Lusoria Contributor License Agreement](CLA.md). See [CONTRIBUTING.md](CONTRIBUTING.md) before sending code.

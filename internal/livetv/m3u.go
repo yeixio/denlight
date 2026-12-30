@@ -1,12 +1,12 @@
 // Package livetv plays live TV channels from playlists people add: an M3U
 // playlist lists channels and where each one streams, and an XMLTV guide
-// says what's on them. Matinee checks each channel's stream now and then
+// says what's on them. Lusoria checks each channel's stream now and then
 // and hides the ones that don't answer, passes the streams through the
 // server so every player can reach them (see hls.go), and suggests
 // iptv-org's lists of publicly available channels as a place to start
 // (see iptvorg.go).
 //
-// Matinee only plays what a playlist points at. It doesn't look for
+// Lusoria only plays what a playlist points at. It doesn't look for
 // streams on websites, and doesn't get around ads or copy protection.
 package livetv
 
@@ -17,7 +17,7 @@ import (
 	"strings"
 )
 
-// MaxChannels is the most channels Matinee reads from one playlist.
+// MaxChannels is the most channels Lusoria reads from one playlist.
 const MaxChannels = 20000
 
 // Entry is one channel in a playlist.

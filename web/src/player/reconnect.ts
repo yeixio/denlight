@@ -5,7 +5,7 @@
 // say what happened: a new version means an update, a new bootId a restart,
 // and the same of both that only the connection dropped.
 
-export const RESTARTING_HEADER = 'Matinee-Restarting'
+export const RESTARTING_HEADER = 'Lusoria-Restarting'
 
 // How long a "restarting" heard from the server counts, and how long a
 // player keeps trying before it gives up.

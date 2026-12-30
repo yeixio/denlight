@@ -1,8 +1,8 @@
 //go:build !wasip1
 
-// Package plugintest helps test a Matinee plugin's server part with go
-// test, outside Matinee: it answers the plugin's fetches from an
-// http.Handler, as Matinee would from the internet, and collects what the
+// Package plugintest helps test a Lusoria plugin's server part with go
+// test, outside Lusoria: it answers the plugin's fetches from an
+// http.Handler, as Lusoria would from the internet, and collects what the
 // plugin logs. The plugin's handlers are plain functions, so a test calls
 // them directly:
 //
@@ -29,11 +29,11 @@ import (
 	"sync"
 	"testing"
 
-	plugin "github.com/yeixio/matinee/pluginsdk"
+	plugin "github.com/yeixio/lusoria/pluginsdk"
 )
 
 // Network answers the plugin's fetches with h until the test ends, as if h
-// were every host the plugin may reach. Like Matinee, it refuses URLs that
+// were every host the plugin may reach. Like Lusoria, it refuses URLs that
 // aren't https, and hosts the plugin's plugin.json doesn't list under
 // permissions.network, when it finds plugin.json in the test's folder or
 // one above it in the same module.

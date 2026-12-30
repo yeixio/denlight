@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // AwardSource looks up the awards a title won or was nominated for.
@@ -32,7 +32,7 @@ type Wikidata struct {
 func NewWikidata(version string) *Wikidata {
 	return &Wikidata{
 		Endpoint:  "https://query.wikidata.org/sparql",
-		UserAgent: "Matinee/" + version + " (https://github.com/yeixio/matinee)",
+		UserAgent: "Lusoria/" + version + " (https://github.com/yeixio/lusoria)",
 		Client:    &http.Client{Timeout: 30 * time.Second},
 	}
 }

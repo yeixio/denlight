@@ -11,7 +11,7 @@ type DatabaseInfo struct {
 	Version string `json:"version,omitempty"`
 	// Size is the database's size in bytes; 0 when unknown.
 	Size int64 `json:"size"`
-	// Schema is how many of Matinee's migrations it has.
+	// Schema is how many of Lusoria's migrations it has.
 	Schema int `json:"schema"`
 	// PingMs is how long a trivial query took.
 	PingMs float64 `json:"pingMs"`

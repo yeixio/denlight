@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/store/storetest"
+	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/lusoria/internal/store/storetest"
 )
 
 // Recently added can leave out what a person has watched: movies they've

@@ -130,7 +130,7 @@ func Fetch(ctx context.Context, client *http.Client, feedURL, etag, lastModified
 	return out, nil
 }
 
-const userAgent = "Matinee/1.0 (+https://matinee.yeix.io)"
+const userAgent = "Lusoria/1.0 (+https://lusoria.yeix.io)"
 
 const (
 	nsITunes  = "http://www.itunes.com/dtds/podcast-1.0.dtd"

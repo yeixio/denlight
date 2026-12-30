@@ -5,7 +5,7 @@ sidebar:
   order: 6
 ---
 
-If you use [Radarr](https://radarr.video/) for movies or [Sonarr](https://sonarr.tv/) for TV, Matinee can work with them. People ask for titles from Matinee, see what's on its way, and report bad files, and Radarr and Sonarr do the downloading.
+If you use [Radarr](https://radarr.video/) for movies or [Sonarr](https://sonarr.tv/) for TV, Lusoria can work with them. People ask for titles from Lusoria, see what's on its way, and report bad files, and Radarr and Sonarr do the downloading.
 
 ## Connecting
 
@@ -24,25 +24,25 @@ To stop using Radarr or Sonarr (for example after you turn it off, or move to Bo
 <!-- since: v0.2.3 -->
 ## Box Office
 
-[Box Office](https://github.com/yeixio/boxoffice) finds and downloads movies and shows, and answers Matinee the way Radarr and Sonarr do. It has its own entry, first in the list, so one connection does both jobs:
+[Box Office](https://github.com/yeixio/boxoffice) finds and downloads movies and shows, and answers Lusoria the way Radarr and Sonarr do. It has its own entry, first in the list, so one connection does both jobs:
 
-1. Open **Settings → Add-ons**. Matinee looks for Box Office as soon as the page opens, and when it finds one, **Box Office** says *Found on your network* with its address. Click **Connect**: the address is already filled in. Change it if you'd rather use another, or click another one Matinee found.
-2. Paste Box Office's API key. In Box Office, sign in as an admin, open **Settings → Connect Matinee**, and use the copy button next to **API key**.
+1. Open **Settings → Add-ons**. Lusoria looks for Box Office as soon as the page opens, and when it finds one, **Box Office** says *Found on your network* with its address. Click **Connect**: the address is already filled in. Change it if you'd rather use another, or click another one Lusoria found.
+2. Paste Box Office's API key. In Box Office, sign in as an admin, open **Settings → Connect Lusoria**, and use the copy button next to **API key**.
 3. Click **Test**, then **Save**.
 
 Saving points Radarr at `<address>/radarr` and Sonarr at `<address>/sonarr` with that key, keeping the quality profile and root folder they had when Box Office has them, else Box Office's first. Change those under Radarr and Sonarr below. If Box Office has no TV (or movie) root folder yet, only the other kind connects until you add one and save again. Disconnecting Box Office disconnects both.
 
-### How Matinee finds Box Office
+### How Lusoria finds Box Office
 
-Matinee asks each of these places whether it's Box Office, and nothing goes through Yeix or any other service. It tries, in this order:
+Lusoria asks each of these places whether it's Box Office, and nothing goes through Yeix or any other service. It tries, in this order:
 
 - wherever Radarr or Sonarr already go;
 - `boxoffice:7272`, its name in Kubernetes or Docker Compose, and port 7272 on the same machine;
-- `boxoffice.` beside Matinee's own domain, such as `https://boxoffice.example.com` for `https://matinee.example.com`;
+- `boxoffice.` beside Lusoria's own domain, such as `https://boxoffice.example.com` for `https://lusoria.example.com`;
 - Box Office announcing itself on the home network (it does this on its own, as `_boxoffice._tcp`, unless it's started with `BOXOFFICE_ANNOUNCE=false`);
-- port 7272 on the other computers on Matinee's own home network (the 256 addresses around its own).
+- port 7272 on the other computers on Lusoria's own home network (the 256 addresses around its own).
 
-Only an address that answers as Box Office is listed. If Box Office listens on another port or Matinee runs somewhere it can't see the home network, such as inside Kubernetes without Box Office beside it, type the address.
+Only an address that answers as Box Office is listed. If Box Office listens on another port or Lusoria runs somewhere it can't see the home network, such as inside Kubernetes without Box Office beside it, type the address.
 <!-- /since -->
 
 ## Who can add titles
@@ -72,11 +72,11 @@ When [Box Office](https://github.com/yeixio/boxoffice) is connected, a problem w
 | --- | --- |
 | **Picture** or **Sound** | Blocks the release the copy came from and gets another. |
 | **Wrong language** | Asks which language it should be in (your app's language is picked to start with). Box Office skips releases whose names say they're only in other languages, prefers ones that name yours, and turns down a download whose sound turns out to be in another language again, trying the next one. |
-| **Wrong title** | The file is another movie or episode: Box Office blocks it and gets the right one. If the file isn't the copy Box Office has, Matinee has probably matched the title wrong, so nothing is replaced and the report waits for an admin, who can use **Fix match**. |
+| **Wrong title** | The file is another movie or episode: Box Office blocks it and gets the right one. If the file isn't the copy Box Office has, Lusoria has probably matched the title wrong, so nothing is replaced and the report waits for an admin, who can use **Fix match**. |
 
 The old copy moves to Box Office's recycle folder once the new one is in, so a mistaken report is easy to undo. When the new copy arrives, the report closes by itself and whoever reported it is told in the bell (and on their phone, if they [get notifications](/docs/apps/notifications/)). Until then, **Requests → Problems** says Box Office is getting another copy, and Box Office shows what was reported, and by whom, on the movie's or show's page.
 
-Matinee can report damaged copies by itself, too. Turn on **Replace damaged videos by themselves** under **Settings → Add-ons → Box Office** (it's off to start with, and shows once Box Office fixes problems). Then, when reading a movie or episode for its [seek bar previews](/docs/server/media-analysis/) times out while its network share answers, and jumping to a few points in it times out too, as with a download whose end was never written,<!-- since: v0.2.15 --> or the [media analysis](/docs/server/media-analysis/#copies-that-stop-before-their-end) finds a copy that stops well before its end,<!-- /since --> Matinee files a **Picture** problem for it in the first admin's name, saying Matinee found it, and Box Office gets another copy. It files one per video, and none while the video already has an open report. With the setting off, damaged videos are only listed under **Videos that couldn't be read** in [Server health](/docs/server/server-health/), for you to look at.
+Lusoria can report damaged copies by itself, too. Turn on **Replace damaged videos by themselves** under **Settings → Add-ons → Box Office** (it's off to start with, and shows once Box Office fixes problems). Then, when reading a movie or episode for its [seek bar previews](/docs/server/media-analysis/) times out while its network share answers, and jumping to a few points in it times out too, as with a download whose end was never written,<!-- since: v0.2.15 --> or the [media analysis](/docs/server/media-analysis/#copies-that-stop-before-their-end) finds a copy that stops well before its end,<!-- /since --> Lusoria files a **Picture** problem for it in the first admin's name, saying Lusoria found it, and Box Office gets another copy. It files one per video, and none while the video already has an open report. With the setting off, damaged videos are only listed under **Videos that couldn't be read** in [Server health](/docs/server/server-health/), for you to look at.
 
 Reports go to Box Office straight away, whoever makes them and whatever **Who can add movies and shows** says, since a bad copy isn't a new title. To check each one first, turn on **Other editions and better copies always need an admin's approval** under **Settings → Add-ons → Box Office**: reports then wait under **Requests**, and approving one sends it. Admins' own reports always go straight through.
 
@@ -94,11 +94,11 @@ Box Office comes first: if [Overseerr](/docs/server/overseerr/) is connected too
 
 ### Requests on Box Office's Requests page
 
-When Box Office takes requests, asking for a movie or show in Matinee, from Discover or from **Requests → Ask for something**, on the web or in the phone and TV apps, files it on Box Office's **Requests** page under the person's Matinee account. That's the same account they'd use to sign in to Box Office's request site, so everything they've asked for is in one place, whichever way they asked.
+When Box Office takes requests, asking for a movie or show in Lusoria, from Discover or from **Requests → Ask for something**, on the web or in the phone and TV apps, files it on Box Office's **Requests** page under the person's Lusoria account. That's the same account they'd use to sign in to Box Office's request site, so everything they've asked for is in one place, whichever way they asked.
 
 - **Box Office decides.** Its rules apply: who's approved automatically, and weekly limits, both set on its **Requests** page. If Box Office says no, for example because someone reached their weekly limit, they see why straight away.
 - **Admins' requests are added straight away,** and so is everyone's when **Who can add movies and shows** says requests are added right away.
-- **Approve or decline in either place.** An admin can use Box Office's **Requests** page or Matinee's **Requests** tab, which passes the decision on. Matinee catches up with what's decided on Box Office within half a minute, and tells the person who asked in the bell.
+- **Approve or decline in either place.** An admin can use Box Office's **Requests** page or Lusoria's **Requests** tab, which passes the decision on. Lusoria catches up with what's decided on Box Office within half a minute, and tells the person who asked in the bell.
 - **Deleting a request that's still waiting** takes it off Box Office's page too.
 
 Nothing needs setting up, and Box Office's request site doesn't need to be turned on. Without a Box Office that takes requests, requests work as described above.
@@ -106,7 +106,7 @@ Nothing needs setting up, and Box Office's request site doesn't need to be turne
 
 ## Notifications from Box Office
 
-When Radarr or Sonarr is [Box Office](https://github.com/yeixio/boxoffice), Matinee tells people in the web player and the phone and TV apps when something they asked for is found and downloading, and when it's ready to watch. The bell in the top bar lists them. There's nothing else to set up: Matinee checks Box Office every half a minute with the address and key you already gave it.
+When Radarr or Sonarr is [Box Office](https://github.com/yeixio/boxoffice), Lusoria tells people in the web player and the phone and TV apps when something they asked for is found and downloading, and when it's ready to watch. The bell in the top bar lists them. There's nothing else to set up: Lusoria checks Box Office every half a minute with the address and key you already gave it.
 
 Admins also hear about downloads that fail or look unsafe. Under **Settings → Add-ons → Radarr and Sonarr**, pick what admins hear about: **Problems** (the default), **Everything**, or **Only their own**.
 
@@ -139,11 +139,11 @@ These are requests like any other, so **Who can add movies and shows** applies, 
 ## Leaving soon
 
 <!-- since: v0.2.10 -->
-[Box Office](https://github.com/yeixio/boxoffice) can clear out movies and shows that have been watched, with its [clean-up rules](https://github.com/yeixio/boxoffice/blob/main/docs/cleanup.md). So it knows what has been watched, Matinee tells it how many people have played and finished each title, and when, and the latest episode of each show anyone has started, so Box Office can fetch the next episodes as a show is watched. It sends counts only, never who watched what.
+[Box Office](https://github.com/yeixio/boxoffice) can clear out movies and shows that have been watched, with its [clean-up rules](https://github.com/yeixio/boxoffice/blob/main/docs/cleanup.md). So it knows what has been watched, Lusoria tells it how many people have played and finished each title, and when, and the latest episode of each show anyone has started, so Box Office can fetch the next episodes as a show is watched. It sends counts only, never who watched what.
 
 Before anything is deleted, Box Office lists it as leaving soon, and Home gets a **Leaving soon** row with those titles, on the web and in the apps, soonest first. Playing a title takes it off Box Office's list, so it stays.
 
-Matinee never deletes anything itself. Without Box Office, or with no clean-up rules there, nothing is sent and there is no row.
+Lusoria never deletes anything itself. Without Box Office, or with no clean-up rules there, nothing is sent and there is no row.
 <!-- /since -->
 
 ## Changing quality

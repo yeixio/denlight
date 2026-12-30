@@ -1,6 +1,6 @@
 ---
 title: Playing
-description: The player's controls and shortcuts, subtitles, resuming, the next-episode countdown, the sleep timer, and how Matinee gets any file to play.
+description: The player's controls and shortcuts, subtitles, resuming, the next-episode countdown, the sleep timer, and how Lusoria gets any file to play.
 sidebar:
   order: 4
 ---
@@ -34,7 +34,7 @@ The subtitles button opens with **Off** and **On**. **On** picks the best track 
 
 ![The subtitles menu: Off, On with English, and More subtitles](../images/player-subtitles.webp)
 
-Matinee remembers the language you pick and uses it again for the next episode and the next film. Text subtitles (SRT, WebVTT, ASS) are drawn by the player, so they stay sharp at any size. Picture subtitles from Blu-rays and DVDs can't be drawn that way, so Matinee burns them into the picture while it converts the video.
+Lusoria remembers the language you pick and uses it again for the next episode and the next film. Text subtitles (SRT, WebVTT, ASS) are drawn by the player, so they stay sharp at any size. Picture subtitles from Blu-rays and DVDs can't be drawn that way, so Lusoria burns them into the picture while it converts the video.
 
 <!-- since: v0.1.4 -->
 In the [phone and TV apps](/docs/apps/phone-and-tv/#watching-on-a-tv), subtitles and the sound track are in the player too: on a TV, press down on the remote while something plays.
@@ -55,14 +55,14 @@ In the [phone and TV apps](/docs/apps/phone-and-tv/), **More subtitles** lists a
 <!-- since: v0.2.1 -->
 ### When subtitles come on
 
-Under **Settings → You → Subtitles** you choose when subtitles show, and Matinee keeps the choice on your server, so it follows you to every browser and app:
+Under **Settings → You → Subtitles** you choose when subtitles show, and Lusoria keeps the choice on your server, so it follows you to every browser and app:
 
 - **Never**: subtitles stay off, even forced lines a file asks to show.
 - **Only forced lines** (the starting choice): just the lines meant for everyone, such as signs or a scene in another language.
 - **When the sound isn't in my language**: full subtitles when a film plays in a language that isn't one of yours, and only forced lines when it is. Good for watching foreign films without switching subtitles on every time.
 - **Always**: full subtitles whenever a file has them in one of your languages.
 
-List your languages in the order you want them: Matinee uses the first one a file has. With none listed, it uses the language the app is in. Picking subtitles in the player changes your choice too: **Off** turns them off for next time, and picking a language puts it first.<!-- since: v0.2.4 --> The title you picked them in also [remembers the exact track](#which-sound-and-subtitles-a-video-starts-with).<!-- /since -->
+List your languages in the order you want them: Lusoria uses the first one a file has. With none listed, it uses the language the app is in. Picking subtitles in the player changes your choice too: **Off** turns them off for next time, and picking a language puts it first.<!-- since: v0.2.4 --> The title you picked them in also [remembers the exact track](#which-sound-and-subtitles-a-video-starts-with).<!-- /since -->
 
 ### How subtitles look
 
@@ -72,7 +72,7 @@ The same page sets the **size**, **color**, **edges** (a shadow or an outline th
 
 When a file's subtitles come too early or too late, open the subtitles menu while they show and use **Timing** to move them earlier or later in steps of a tenth of a second. The setting is kept for that title in this browser, and **Back to the file's timing** clears it.
 
-Most of the time you won't need to: Matinee lines subtitle files up with the audio on its own, and **Sync to audio** below **Timing** does it for any subtitles in one press. See [Syncing subtitles to the audio](/docs/watching/syncing-subtitles/).
+Most of the time you won't need to: Lusoria lines subtitle files up with the audio on its own, and **Sync to audio** below **Timing** does it for any subtitles in one press. See [Syncing subtitles to the audio](/docs/watching/syncing-subtitles/).
 
 In the [phone and TV apps](/docs/apps/phone-and-tv/) (from version 1.0.27), **Show subtitles** is under Settings, and the player's subtitles menu has **Subtitle style** (each press of a row moves on to the next size, color and so on) and **Timing**. They use the same choices as the web, and timing is kept per title on each device.
 <!-- /since -->
@@ -131,25 +131,25 @@ When a file has more than one audio track, such as another language or a directo
 <!-- since: v0.2.4 -->
 ### Which sound and subtitles a video starts with
 
-Many files carry several audio tracks, and the one marked as the file's default isn't always the one you want: a film can start with a dub in another language. Matinee picks for you instead, the same way in the browser and in every app:
+Many files carry several audio tracks, and the one marked as the file's default isn't always the one you want: a film can start with a dub in another language. Lusoria picks for you instead, the same way in the browser and in every app:
 
-1. **What you picked last time.** Change the sound or the subtitles while you watch and Matinee remembers it for that title, for your profile. Play it again on any device and it starts the way you left it. In a show, your pick carries on to the next episodes in the same language, so switching an anime to Japanese with English subtitles once is enough. Each person and profile keeps their own picks.
-2. **Your language.** Otherwise the sound is in the language Matinee shows you, which is the one under **Settings → You → Language**, or your browser's or device's when that's set to Automatic. When the file has nothing in your language, it plays in the title's original language, and failing that, the file's own default.
-3. **The best track in that language.** When a file has several tracks in the language, Matinee takes the best one: Dolby Atmos or DTS:X first, then the most channels (7.1 over 5.1 over stereo), then the better format (lossless over Dolby Digital Plus over Dolby Digital over AAC). Commentaries and audio description only play when you pick them.
+1. **What you picked last time.** Change the sound or the subtitles while you watch and Lusoria remembers it for that title, for your profile. Play it again on any device and it starts the way you left it. In a show, your pick carries on to the next episodes in the same language, so switching an anime to Japanese with English subtitles once is enough. Each person and profile keeps their own picks.
+2. **Your language.** Otherwise the sound is in the language Lusoria shows you, which is the one under **Settings → You → Language**, or your browser's or device's when that's set to Automatic. When the file has nothing in your language, it plays in the title's original language, and failing that, the file's own default.
+3. **The best track in that language.** When a file has several tracks in the language, Lusoria takes the best one: Dolby Atmos or DTS:X first, then the most channels (7.1 over 5.1 over stereo), then the better format (lossless over Dolby Digital Plus over Dolby Digital over AAC). Commentaries and audio description only play when you pick them.
 
-Subtitles start as your choices under [When subtitles come on](#when-subtitles-come-on) say, measured against the sound Matinee picked: with **When the sound isn't in my language**, an English film you hear in English starts without them.
+Subtitles start as your choices under [When subtitles come on](#when-subtitles-come-on) say, measured against the sound Lusoria picked: with **When the sound isn't in my language**, an English film you hear in English starts without them.
 
-Matinee knows a file's tracks once [media analysis](/docs/server/media-analysis/) has looked at it; until then, a new file starts with its own default. A track other than the file's default plays through the server, so a browser may convert the sound for it. The phone and TV apps switch tracks on the device itself when they can.
+Lusoria knows a file's tracks once [media analysis](/docs/server/media-analysis/) has looked at it; until then, a new file starts with its own default. A track other than the file's default plays through the server, so a browser may convert the sound for it. The phone and TV apps switch tracks on the device itself when they can.
 <!-- /since -->
 
 ## Picking up where you left off
 
-Matinee saves your place as you watch, for you alone (or your [profile](/docs/household/profiles/)). Stop on the TV and carry on in the browser, or the other way round. A title counts as watched once you're past the credits, or past 92% if Matinee can't tell where the credits start.
+Lusoria saves your place as you watch, for you alone (or your [profile](/docs/household/profiles/)). Stop on the TV and carry on in the browser, or the other way round. A title counts as watched once you're past the credits, or past 92% if Lusoria can't tell where the credits start.
 
 <!-- since: v0.1.10 -->
 ## Skip intro
 
-While a TV episode's intro plays, **Skip intro** in the bottom corner jumps past it. Matinee finds intros by itself, and can skip them for you too. See [Skipping intros](/docs/watching/skipping-intros/).
+While a TV episode's intro plays, **Skip intro** in the bottom corner jumps past it. Lusoria finds intros by itself, and can skip them for you too. See [Skipping intros](/docs/watching/skipping-intros/).
 <!-- /since -->
 
 ## Up next
@@ -158,14 +158,14 @@ When an episode's closing credits start, a card offers the next episode with a 1
 
 ![The Up next card over the end of an episode, counting down to the next one](../images/up-next.webp)
 
-After three episodes in a row with nobody touching anything, Matinee asks **Still watching?** instead of counting down. At the end of a show's last episode, it suggests a related show you haven't finished.
+After three episodes in a row with nobody touching anything, Lusoria asks **Still watching?** instead of counting down. At the end of a show's last episode, it suggests a related show you haven't finished.
 
 <!-- until: v0.1.14 -->
-Matinee finds where the credits start from the file's chapters (a chapter called *Credits*, *End Credits* or *Outro* in the second half of the file). Without one, the card shows 30 seconds before the end.
+Lusoria finds where the credits start from the file's chapters (a chapter called *Credits*, *End Credits* or *Outro* in the second half of the file). Without one, the card shows 30 seconds before the end.
 <!-- /until -->
 
 <!-- since: v0.1.14 -->
-Matinee finds where the credits start by itself: from the file's chapters, by listening for the music a season's episodes share at their end, or by looking for the picture going dark. When it can't tell, the card shows 30 seconds before the end. At the end of a movie, or when nothing comes next, **Skip credits** jumps past them instead. See [Skipping credits](/docs/watching/skipping-credits/).
+Lusoria finds where the credits start by itself: from the file's chapters, by listening for the music a season's episodes share at their end, or by looking for the picture going dark. When it can't tell, the card shows 30 seconds before the end. At the end of a movie, or when nothing comes next, **Skip credits** jumps past them instead. See [Skipping credits](/docs/watching/skipping-credits/).
 <!-- /since -->
 
 <!-- since: v0.2.18 -->
@@ -203,7 +203,7 @@ A [Wear OS watch](/docs/apps/wear-os/) or an [Apple Watch](/docs/apps/apple-watc
 
 If the server goes away while you watch, for an update, a restart or a network hiccup, the player doesn't give up. It says what's going on and picks up where you were once the server is back:
 
-- **The server is restarting** when the server said it was shutting down, which usually means an update. Matinee says so the moment it starts, and what's already loaded often carries the picture through.
+- **The server is restarting** when the server said it was shutting down, which usually means an update. Lusoria says so the moment it starts, and what's already loaded often carries the picture through.
 - **Can't reach the server** when it went quiet without saying why: it crashed, lost power, or this device lost its connection.
 
 Once the server answers again, playback carries on from the same spot. A short note says what happened: **The server was updated to** a new version, or **The server restarted**. A connection that only dropped for a moment just carries on.
@@ -218,11 +218,11 @@ Music and audiobooks do it too, in the browser and in the apps. A card at the to
 
 ## How any file gets to play
 
-Browsers and devices can't play every kind of video file, so Matinee does whatever is cheapest for each one:
+Browsers and devices can't play every kind of video file, so Lusoria does whatever is cheapest for each one:
 
 1. **Plays it as it is**, when the device can. Seeking is instant and the server does no work.
 2. **Repackages it**, when the video is H.264 but the container isn't one the device takes (an MKV in a browser, for example). This costs almost nothing.
-3. **Converts it while you watch** with FFmpeg, for everything else, such as HEVC a browser can't decode or picture subtitles to burn in. Matinee uses the server's GPU if it has one. See [Hardware transcoding](/docs/server/transcoding/).
+3. **Converts it while you watch** with FFmpeg, for everything else, such as HEVC a browser can't decode or picture subtitles to burn in. Lusoria uses the server's GPU if it has one. See [Hardware transcoding](/docs/server/transcoding/).
 
 <!-- since: v0.1.5 -->
 When an admin turns on [adaptive quality](/docs/server/streaming-quality/), the player also has a **Quality** button. **Auto** plays the file as it is and moves to a lighter stream if the connection can't keep up; you can also pick a fixed quality such as **480p**, or **Original**.

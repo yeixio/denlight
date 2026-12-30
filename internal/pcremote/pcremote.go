@@ -1,9 +1,9 @@
-// Package pcremote plays a gaming PC on the home network through Matinee:
+// Package pcremote plays a gaming PC on the home network through Lusoria:
 // the PC runs Sunshine (https://github.com/LizardByte/Sunshine), the free
-// game streaming host for Windows, Linux and macOS, and Matinee is its
+// game streaming host for Windows, Linux and macOS, and Lusoria is its
 // client, as the Moonlight apps are. This package pairs with the PC and
 // starts Steam's Big Picture there over Sunshine's HTTPS API, and
-// matinee-pcremote (games/pcremote, built on moonlight-common-c) receives
+// lusoria-pcremote (games/pcremote, built on moonlight-common-c) receives
 // the picture and sound, which go on to players through the game stream
 // (see gamestream.Remote). Everything stays on the home network.
 //
@@ -41,7 +41,7 @@ import (
 // its own web page 1 above.
 const DefaultPort = 47989
 
-// Identity is Matinee's own certificate, which Sunshine knows it by once
+// Identity is Lusoria's own certificate, which Sunshine knows it by once
 // paired.
 type Identity struct {
 	Cert string `json:"cert"` // PEM
@@ -59,7 +59,7 @@ func NewIdentity() (Identity, error) {
 	serial, _ := rand.Int(rand.Reader, big.NewInt(1<<62))
 	tmpl := &x509.Certificate{
 		SerialNumber: serial,
-		Subject:      pkix.Name{CommonName: "Matinee"},
+		Subject:      pkix.Name{CommonName: "Lusoria"},
 		NotBefore:    time.Now().Add(-time.Hour),
 		NotAfter:     time.Now().AddDate(20, 0, 0),
 	}
@@ -87,7 +87,7 @@ func (id Identity) parse() (*x509.Certificate, *rsa.PrivateKey, error) {
 	cb, _ := pem.Decode([]byte(id.Cert))
 	kb, _ := pem.Decode([]byte(id.Key))
 	if cb == nil || kb == nil {
-		return nil, nil, errors.New("Matinee's certificate is damaged: remove the PC and pair it again")
+		return nil, nil, errors.New("Lusoria's certificate is damaged: remove the PC and pair it again")
 	}
 	cert, err := x509.ParseCertificate(cb.Bytes)
 	if err != nil {
@@ -99,7 +99,7 @@ func (id Identity) parse() (*x509.Certificate, *rsa.PrivateKey, error) {
 	}
 	key, ok := k.(*rsa.PrivateKey)
 	if !ok {
-		return nil, nil, errors.New("Matinee's key isn't RSA")
+		return nil, nil, errors.New("Lusoria's key isn't RSA")
 	}
 	return cert, key, nil
 }
@@ -134,7 +134,7 @@ type Info struct {
 	MAC        string `xml:"mac" json:"-"`
 	// Codecs is the codecs it can send (ServerCodecModeSupport).
 	Codecs int `xml:"ServerCodecModeSupport" json:"-"`
-	// Paired says whether it knows Matinee: only asked over HTTPS.
+	// Paired says whether it knows Lusoria: only asked over HTTPS.
 	Paired bool `xml:"-" json:"paired"`
 	// CurrentGame is the app it's streaming, by its id, or 0.
 	CurrentGame int    `xml:"currentgame" json:"-"`
@@ -151,7 +151,7 @@ type App struct {
 	Title string `xml:"AppTitle" json:"title"`
 }
 
-// Client talks to Sunshine as Matinee.
+// Client talks to Sunshine as Lusoria.
 type Client struct {
 	Identity Identity
 	// Timeout is for one request, apart from pairing's wait for the PIN.
@@ -251,7 +251,7 @@ func lanTransport() *http.Transport {
 	return &http.Transport{DialContext: (&net.Dialer{Timeout: 5 * time.Second}).DialContext, TLSHandshakeTimeout: 10 * time.Second}
 }
 
-// getTLS asks over HTTPS, with Matinee's certificate, of a PC whose own
+// getTLS asks over HTTPS, with Lusoria's certificate, of a PC whose own
 // certificate must be the one pairing gave.
 func (c *Client) getTLS(ctx context.Context, pc PC, httpsPort int, path, rawQuery string) (root, error) {
 	cert, key, err := c.Identity.parse()
@@ -319,8 +319,8 @@ func (c *Client) do(ctx context.Context, hc *http.Client, u string) (root, error
 	return r, nil
 }
 
-// ErrNotPaired means the PC doesn't know Matinee (any more).
-var ErrNotPaired = errors.New("the PC doesn't know Matinee: pair it again")
+// ErrNotPaired means the PC doesn't know Lusoria (any more).
+var ErrNotPaired = errors.New("the PC doesn't know Lusoria: pair it again")
 
 // ErrNoAnswer means nothing answered as Sunshine at that address.
 var ErrNoAnswer = errors.New("Sunshine didn't answer at that address: check that it's running on the PC and that its firewall allows it")
@@ -399,7 +399,7 @@ func SteamApp(apps []App) (App, bool) {
 // Launch has the PC start app (or go back to it, if it's already
 // running), to stream at width × height and fps, and returns the stream's
 // address. key and keyID encrypt the player's input; launchQuery is what
-// matinee-pcremote asks for (Bridge.LaunchQuery).
+// lusoria-pcremote asks for (Bridge.LaunchQuery).
 func (c *Client) Launch(ctx context.Context, pc PC, app int, width, height, fps int, key []byte, keyID uint32, launchQuery string) (string, Info, error) {
 	info, err := c.Info(ctx, pc)
 	if err != nil {
@@ -447,7 +447,7 @@ func (c *Client) Quit(ctx context.Context, pc PC) error {
 	return err
 }
 
-// Unpair has the PC forget Matinee.
+// Unpair has the PC forget Lusoria.
 func (c *Client) Unpair(ctx context.Context, pc PC) error {
 	_, err := c.getTLS(ctx, pc, 0, "/unpair", c.query(nil))
 	return err
@@ -472,7 +472,7 @@ func (c *Client) Pair(ctx context.Context, host string, port int, pin string, wa
 		return PC{}, err
 	}
 	step := func(q url.Values, timeout time.Duration) (root, error) {
-		q.Set("devicename", "Matinee")
+		q.Set("devicename", "Lusoria")
 		q.Set("updateState", "1")
 		r, err := c.get(ctx, host, port, "/pair", q, timeout)
 		if err != nil {
@@ -553,7 +553,7 @@ func (c *Client) Pair(ctx context.Context, host string, port int, pin string, wa
 	// The PC proves it knew the PIN.
 	want := sha256.Sum256(concat(clientChallenge, serverCert.Signature, serverSecret))
 	if !bytes.Equal(want[:], serverHash) {
-		return fail(errors.New("the PIN didn't match: type the one Matinee shows into Sunshine"))
+		return fail(errors.New("the PIN didn't match: type the one Lusoria shows into Sunshine"))
 	}
 
 	// 4: our secret, signed.
@@ -571,7 +571,7 @@ func (c *Client) Pair(ctx context.Context, host string, port int, pin string, wa
 		pc.Name = host
 	}
 	// 5: the same over HTTPS, which checks both certificates.
-	r, err = c.getTLS(ctx, pc, info.HTTPSPort, "/pair", c.query(url.Values{"devicename": {"Matinee"}, "updateState": {"1"}, "phrase": {"pairchallenge"}}))
+	r, err = c.getTLS(ctx, pc, info.HTTPSPort, "/pair", c.query(url.Values{"devicename": {"Lusoria"}, "updateState": {"1"}, "phrase": {"pairchallenge"}}))
 	if err != nil || r.Paired != 1 {
 		if err == nil {
 			err = errPairing

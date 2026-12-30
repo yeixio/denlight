@@ -9,10 +9,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
-// Play something: for when nobody wants to choose, Matinee picks a movie or
+// Play something: for when nobody wants to choose, Lusoria picks a movie or
 // show the person hasn't started, from everything, one library or one
 // collection. Titles in genres they finish, and rate well, come up more
 // often, and so do well-rated titles; genres of titles they rated badly

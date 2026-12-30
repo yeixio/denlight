@@ -6,10 +6,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yeixio/matinee/internal/gamedat"
+	"github.com/yeixio/lusoria/internal/gamedat"
 )
 
-// System is a game console Matinee can play, and the emulator it uses.
+// System is a game console Lusoria can play, and the emulator it uses.
 type System struct {
 	Key  string `json:"key"`
 	Name string `json:"name"`

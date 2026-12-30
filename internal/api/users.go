@@ -4,8 +4,8 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/yeixio/matinee/internal/auth"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/auth"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // ---- passwords and accounts ----

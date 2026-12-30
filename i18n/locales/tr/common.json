@@ -265,8 +265,8 @@
       "name": "Açık",
       "description": "Mercanla sıcak kâğıt beyazı, aydınlık bir oda için."
     },
-    "matinee": {
-      "name": "Matinee",
+    "lusoria": {
+      "name": "Lusoria",
       "description": "Mercan vurgulu sıcak salon karanlığı. Evin görünümü."
     },
     "sci-fi": {
@@ -427,7 +427,7 @@
     "instrumental": "Enstrümantal",
     "lyricsFromLrclib": "Sözler LRCLIB’den",
     "gapless": "Boşluksuz çal",
-    "gaplessHeard": "Matinee bu şarkıların birbirine bağlandığını duydu, bu yüzden boşluksuz çalınıyorlar.",
+    "gaplessHeard": "Lusoria bu şarkıların birbirine bağlandığını duydu, bu yüzden boşluksuz çalınıyorlar.",
     "gaplessOn": "Boşluksuz çalıyor",
     "gaplessOff": "Şarkılar arasında boşlukla çalıyor"
   },
@@ -587,7 +587,7 @@
     "intro": "Bunu arkadaşlarınla ya da ailenle başka cihazlarda izle. Oynatma, duraklatma ve atlama herkes için eşit kalır.",
     "start": "Birlikte izlemeyi başlat",
     "share": "Bu kodu ya da bağlantıyı katılacak kişilere gönder.",
-    "shareText": "Matinee'de benimle izle, kod: {{code}}",
+    "shareText": "Lusoria'de benimle izle, kod: {{code}}",
     "copyLink": "Bağlantıyı kopyala",
     "copied": "Kopyalandı",
     "watchingWith_one": "Birlikte izleniyor: {{count}} kişi",
@@ -679,7 +679,7 @@
   "why": {
     "title": "Neden arabelleğe aldı",
     "slowDisk": "Sunucunuz bu dosyayı şu an yavaş okuyor (bir parça {{seconds}} saniye sürdü), meşgul bir ağ sürücüsünde olduğu gibi. Genellikle kendisi yetişir.",
-    "slowConvert": "Sunucunuz bu videoyu akıcı oynatacak kadar hızlı dönüştüremiyor ({{speed}}× hızda kalıyor). Öne geçmesi için bir dakika duraklatın ya da daha düşük bir kalite seçin. Matinee bir dahaki sefere daha hafif başlar.",
+    "slowConvert": "Sunucunuz bu videoyu akıcı oynatacak kadar hızlı dönüştüremiyor ({{speed}}× hızda kalıyor). Öne geçmesi için bir dakika duraklatın ya da daha düşük bir kalite seçin. Lusoria bir dahaki sefere daha hafif başlar.",
     "slowConnection": "Sunucuya bağlantınız şu an bu video için çok yavaş ({{have}} Mbps, gereken {{need}} Mbps). Daha düşük bir kalite seçin ya da Wi-Fi’ye yaklaşın.",
     "unknown": "Sunucu ve bağlantı iyi görünüyordu, ağ muhtemelen bir anlığına koptu. Kendiliğinden devam etmeli.",
     "noSpace": "Sunucunuzda bu videoyu dönüştürecek yer kalmadı. Sunucuyu yöneten kişiden disk alanı açmasını isteyin.",

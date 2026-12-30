@@ -13,8 +13,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/metadata"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/metadata"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 type fakeCovers struct{ got metadata.Query }

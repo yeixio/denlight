@@ -10,7 +10,7 @@ import { api, type EncryptionStatus } from '../api'
 // (internal/api/encryption.go), so an address behind a reverse proxy shows
 // what that proxy really does.
 
-const guide = 'https://matinee.yeix.io/docs/server/post-quantum/'
+const guide = 'https://lusoria.yeix.io/docs/server/post-quantum/'
 
 export function Encryption() {
   const { t } = useTranslation()

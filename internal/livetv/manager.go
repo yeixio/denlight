@@ -14,10 +14,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
-// How often Matinee goes back to sources and streams.
+// How often Lusoria goes back to sources and streams.
 const (
 	refreshEvery = 12 * time.Hour // playlists and guides
 	checkEvery   = 6 * time.Hour  // each channel's stream

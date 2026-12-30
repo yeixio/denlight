@@ -8,7 +8,7 @@ import (
 
 // A database made by the first release picks up later schema changes on open.
 func TestMigrateFromVersion1(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "matinee.db")
+	path := filepath.Join(t.TempDir(), "lusoria.db")
 	s, err := Open(path)
 	if err != nil {
 		t.Fatal(err)
@@ -150,7 +150,7 @@ func TestMigrateFromVersion1(t *testing.T) {
 // The home network's guest account is made once, can't sign in, and isn't
 // counted or listed as a person.
 func TestHomeGuest(t *testing.T) {
-	s, err := Open(filepath.Join(t.TempDir(), "matinee.db"))
+	s, err := Open(filepath.Join(t.TempDir(), "lusoria.db"))
 	if err != nil {
 		t.Fatal(err)
 	}

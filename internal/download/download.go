@@ -26,8 +26,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/stream"
+	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/lusoria/internal/stream"
 )
 
 const (
@@ -127,7 +127,7 @@ func forParts(it store.Item, q Quality) Quality {
 	return q
 }
 
-// Converted says whether a download's file is one Matinee made (and may delete).
+// Converted says whether a download's file is one Lusoria made (and may delete).
 func (m *Manager) Converted(d store.Download) bool {
 	return filepath.Dir(d.File) == filepath.Clean(m.Dir)
 }

@@ -1,7 +1,7 @@
 #!/bin/sh
-# Builds matinee-psremote (psremote.c), the PlayStation Remote Play bridge,
+# Builds lusoria-psremote (psremote.c), the PlayStation Remote Play bridge,
 # against chiaki-ng's library at the commit in chiaki.txt, into $1 (as
-# $1/matinee-psremote, with chiaki-ng's licence in $1/licenses/).
+# $1/lusoria-psremote, with chiaki-ng's licence in $1/licenses/).
 #
 # Built for the machine it runs on, on Debian: the Dockerfile runs it in a
 # stage of its own for each platform. Needs git, cmake, gcc, python3,
@@ -34,13 +34,13 @@ cmake -S "$src" -B "$work/build" -DCMAKE_BUILD_TYPE=Release \
 cmake --build "$work/build" --target chiaki-lib -j "$(nproc 2>/dev/null || echo 4)" >/dev/null
 
 b="$work/build"
-${CC:-gcc} -O2 -Wall -o "$out/matinee-psremote" "$here/psremote.c" \
+${CC:-gcc} -O2 -Wall -o "$out/lusoria-psremote" "$here/psremote.c" \
 	-I"$src/lib/include" -I"$b/lib/include" \
 	"$b/lib/libchiaki.a" "$b/third-party/nanopb/libprotobuf-nanopb.a" \
 	"$b/third-party/libjerasure.a" "$b/third-party/libgf_complete.a" "$b/third-party/curl/lib/libcurl.a" \
 	-Wl,-Bstatic -ljson-c -lminiupnpc -levent -lssl -lcrypto -lzstd -Wl,-Bdynamic -lz -lpthread -ldl
-strip "$out/matinee-psremote" 2>/dev/null || true
+strip "$out/lusoria-psremote" 2>/dev/null || true
 
 mkdir -p "$out/licenses"
 cp "$src/LICENSES/AGPL-3.0-only-OpenSSL.txt" "$out/licenses/chiaki-ng.txt"
-echo "matinee-psremote built with chiaki-ng $commit"
+echo "lusoria-psremote built with chiaki-ng $commit"

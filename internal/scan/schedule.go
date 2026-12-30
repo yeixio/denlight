@@ -10,7 +10,7 @@ import (
 
 // SettingScanInterval is how often every library is rescanned in full, in
 // seconds; "0" turns full rescans off. Unset, the server's
-// MATINEE_SCAN_INTERVAL applies.
+// LUSORIA_SCAN_INTERVAL applies.
 const SettingScanInterval = "scan_interval"
 
 // The intervals an admin can pick from, besides off. Shorter than
@@ -31,7 +31,7 @@ func ValidScanInterval(d time.Duration) bool {
 // admin sets how often in Settings.
 type Schedule struct {
 	Scanner *Scanner
-	// Default is how often until the admin changes it: MATINEE_SCAN_INTERVAL.
+	// Default is how often until the admin changes it: LUSORIA_SCAN_INTERVAL.
 	Default time.Duration
 	// Wait, when set, reports whether a rescan that's due should wait,
 	// because something is playing; it starts once that's over.

@@ -1,5 +1,5 @@
 // Package overseerrtest is a pretend Overseerr for tests: just enough of
-// its v1 API for what Matinee calls.
+// its v1 API for what Lusoria calls.
 package overseerrtest
 
 import (

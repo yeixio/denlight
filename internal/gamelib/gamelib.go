@@ -25,10 +25,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/gamedat"
-	"github.com/yeixio/matinee/internal/probe"
-	"github.com/yeixio/matinee/internal/scan"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/gamedat"
+	"github.com/yeixio/lusoria/internal/probe"
+	"github.com/yeixio/lusoria/internal/scan"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // KindName is the Games library's kind.
@@ -102,7 +102,7 @@ func (k *Kind) Name() string               { return KindName }
 func (k *Kind) Unprobed()                  {}
 func (k *Kind) Playable(probe.Result) bool { return true }
 
-// Wants takes the files of every system Matinee knows, and archives, which
+// Wants takes the files of every system Lusoria knows, and archives, which
 // may hold one. Which system a file is for is worked out in Index.
 func (k *Kind) Wants(path string) bool {
 	return gamedat.IsGameFile(filepath.Base(path))
@@ -161,7 +161,7 @@ func (k *Kind) Index(ctx context.Context, st *store.Store, f scan.File) (store.I
 	return it, nil
 }
 
-// SkipUnknown is why a file is left out (scan.Skip) when Matinee can't
+// SkipUnknown is why a file is left out (scan.Skip) when Lusoria can't
 // tell it's a game for a system it knows, such as a zip that holds no
 // console's game and isn't one of MAME's sets.
 const SkipUnknown = "unknown"
@@ -380,7 +380,7 @@ func (k *Kind) download(ctx context.Context, u, dst string) error {
 	if err != nil {
 		return err
 	}
-	req.Header.Set("User-Agent", "Matinee")
+	req.Header.Set("User-Agent", "Lusoria")
 	c := k.HTTP
 	if c == nil {
 		c = http.DefaultClient

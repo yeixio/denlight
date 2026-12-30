@@ -265,8 +265,8 @@
       "name": "Vaalea",
       "description": "Lämmintä paperinvalkoista ja korallia, valoisaan huoneeseen."
     },
-    "matinee": {
-      "name": "Matinee",
+    "lusoria": {
+      "name": "Lusoria",
       "description": "Lämmin teatterihämärä korallikorostuksella. Talon oma tyyli."
     },
     "sci-fi": {
@@ -427,7 +427,7 @@
     "instrumental": "Instrumentaali",
     "lyricsFromLrclib": "Sanat: LRCLIB",
     "gapless": "Toista ilman taukoja",
-    "gaplessHeard": "Matinee kuuli, että kappaleet jatkuvat toisiinsa, joten ne soivat ilman taukoja.",
+    "gaplessHeard": "Lusoria kuuli, että kappaleet jatkuvat toisiinsa, joten ne soivat ilman taukoja.",
     "gaplessOn": "Soi ilman taukoja",
     "gaplessOff": "Soi taukojen kanssa kappaleiden välillä"
   },
@@ -587,7 +587,7 @@
     "intro": "Katso tätä ystävien tai perheen kanssa muilla laitteilla. Toisto, tauko ja siirtyminen pysyvät kaikilla tahdissa.",
     "start": "Aloita yhteiskatselu",
     "share": "Lähetä tämä koodi tai linkki niille, jotka liittyvät.",
-    "shareText": "Katso kanssani Matineessa koodilla {{code}}",
+    "shareText": "Katso kanssani Lusoriassa koodilla {{code}}",
     "copyLink": "Kopioi linkki",
     "copied": "Kopioitu",
     "watchingWith_one": "Yhteiskatselu: {{count}} henkilö",
@@ -679,7 +679,7 @@
   "why": {
     "title": "Miksi toisto puskuroi",
     "slowDisk": "Palvelimesi lukee tätä tiedostoa nyt hitaasti (yksi pala kesti {{seconds}} sekuntia), kuten kiireisellä verkkolevyllä. Yleensä se ottaa kiinni itse.",
-    "slowConvert": "Palvelimesi ei ehdi muuntaa videota tarpeeksi nopeasti sujuvaan toistoon (se yltää {{speed}}× nopeuteen). Pysäytä hetkeksi, jotta se pääsee edelle, tai valitse pienempi laatu. Ensi kerralla Matinee aloittaa kevyemmin.",
+    "slowConvert": "Palvelimesi ei ehdi muuntaa videota tarpeeksi nopeasti sujuvaan toistoon (se yltää {{speed}}× nopeuteen). Pysäytä hetkeksi, jotta se pääsee edelle, tai valitse pienempi laatu. Ensi kerralla Lusoria aloittaa kevyemmin.",
     "slowConnection": "Yhteytesi palvelimeen on nyt liian hidas tälle videolle ({{have}} Mbps, tarvitaan {{need}} Mbps). Valitse pienempi laatu tai siirry lähemmäs Wi-Fiä.",
     "unknown": "Palvelin ja yhteys näyttivät olevan kunnossa, joten verkko luultavasti katkesi hetkeksi. Toiston pitäisi jatkua itsestään.",
     "noSpace": "Palvelimeltasi loppui tila tämän videon muuntamiseen. Pyydä ylläpitäjää vapauttamaan levytilaa.",

@@ -7,7 +7,7 @@ const issue = (number, state, labels, extra = {}) => ({ number, title: `Issue ${
 
 test('open and completed issues with a target make the roadmap', () => {
   const items = itemsFor(
-    'matinee',
+    'lusoria',
     [
       issue(1, 'open', ['target/v0.3', 'priority/P1']),
       issue(2, 'closed', ['target/v0.3', 'priority/P2'], { state_reason: 'completed', closed_at: '2026-11-04T10:00:00Z' }),
@@ -20,27 +20,27 @@ test('open and completed issues with a target make the roadmap', () => {
     targets,
   )
   assert.deepEqual(items, [
-    { repo: 'matinee', number: 1, title: 'Issue 1', target: 'v0.3', priority: 1 },
-    { repo: 'matinee', number: 2, title: 'Issue 2', target: 'v0.3', priority: 2, done: true, closed: '2026-11-04' },
-    { repo: 'matinee', number: 7, title: 'Issue 7', target: 'later', priority: 3 },
+    { repo: 'lusoria', number: 1, title: 'Issue 1', target: 'v0.3', priority: 1 },
+    { repo: 'lusoria', number: 2, title: 'Issue 2', target: 'v0.3', priority: 2, done: true, closed: '2026-11-04' },
+    { repo: 'lusoria', number: 7, title: 'Issue 7', target: 'later', priority: 3 },
   ])
 })
 
 test('an unknown target fails loudly', () => {
-  assert.throws(() => itemsFor('matinee', [issue(1, 'open', ['target/v9'])], targets), /target\/v9/)
+  assert.throws(() => itemsFor('lusoria', [issue(1, 'open', ['target/v9'])], targets), /target\/v9/)
 })
 
 test('open items come first by priority, done items newest first', () => {
   const items = sortItems([
-    { repo: 'matinee', number: 9, priority: 3 },
-    { repo: 'matinee', number: 8, priority: 2, done: true, closed: '2026-11-01' },
-    { repo: 'matinee-apps', number: 1, priority: 1 },
-    { repo: 'matinee', number: 7, priority: 1, done: true, closed: '2026-11-05' },
-    { repo: 'matinee', number: 2, priority: 1 },
+    { repo: 'lusoria', number: 9, priority: 3 },
+    { repo: 'lusoria', number: 8, priority: 2, done: true, closed: '2026-11-01' },
+    { repo: 'lusoria-apps', number: 1, priority: 1 },
+    { repo: 'lusoria', number: 7, priority: 1, done: true, closed: '2026-11-05' },
+    { repo: 'lusoria', number: 2, priority: 1 },
   ])
   assert.deepEqual(
     items.map((i) => `${i.repo}#${i.number}`),
-    ['matinee#2', 'matinee-apps#1', 'matinee#9', 'matinee#7', 'matinee#8'],
+    ['lusoria#2', 'lusoria-apps#1', 'lusoria#9', 'lusoria#7', 'lusoria#8'],
   )
 })
 

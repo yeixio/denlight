@@ -12,8 +12,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/arr"
-	"github.com/yeixio/matinee/internal/discovery"
+	"github.com/yeixio/lusoria/internal/arr"
+	"github.com/yeixio/lusoria/internal/discovery"
 )
 
 // Box Office (github.com/yeixio/boxoffice) finds and downloads movies and
@@ -22,12 +22,12 @@ import (
 // Radarr and Sonarr connections to it; everything else (requests, coming
 // soon, posters, notifications) then works as it does with those apps.
 //
-// Matinee looks for it on its own: at the usual addresses, then on the
+// Lusoria looks for it on its own: at the usual addresses, then on the
 // home network (Box Office announces itself as _boxoffice._tcp, and listens
 // on 7272). Box Office says who it is, without signing in, at
 // GET /api/v1/status.
 
-// boxOfficeGuesses are where Box Office usually is, as Matinee sees it: its
+// boxOfficeGuesses are where Box Office usually is, as Lusoria sees it: its
 // name in Kubernetes or Docker Compose, then the same machine.
 var boxOfficeGuesses = []string{"http://boxoffice:7272", "http://localhost:7272", "http://host.docker.internal:7272"}
 
@@ -42,7 +42,7 @@ type boxOfficeView struct {
 	Shows     bool   `json:"shows"`
 	URL       string `json:"url"`
 	HasAPIKey bool   `json:"hasApiKey"`
-	// ID and Error are from Matinee's last check, every half a minute.
+	// ID and Error are from Lusoria's last check, every half a minute.
 	ID    string `json:"id,omitempty"`
 	Error string `json:"error,omitempty"`
 }
@@ -80,7 +80,7 @@ func (s *Server) boxOfficeView(ctx context.Context) (boxOfficeView, map[arr.App]
 		}
 		saved[app] = c
 	}
-	// Until Matinee has heard from it, an app counts as Box Office only when
+	// Until Lusoria has heard from it, an app counts as Box Office only when
 	// Radarr and Sonarr both go to the same address with the same key, as
 	// they do when Box Office is connected. A real Radarr behind a proxy at
 	// /radarr has a key of its own, and stays Radarr even while it's down.
@@ -128,7 +128,7 @@ type foundBoxOffice struct {
 }
 
 // findBoxOffice is POST /integrations/boxoffice/find: the Box Offices
-// Matinee can reach, the likeliest first. It tries the usual addresses
+// Lusoria can reach, the likeliest first. It tries the usual addresses
 // while it looks on the home network, then tries what it found there.
 func (s *Server) findBoxOffice(w http.ResponseWriter, r *http.Request) {
 	guesses := s.boxOfficeGuesses(r)
@@ -194,7 +194,7 @@ func probeBoxOffices(ctx context.Context, addrs []string) []*foundBoxOffice {
 
 // boxOfficeGuesses are the addresses to look for Box Office at: where
 // Radarr or Sonarr already go, the usual ones, and boxoffice. beside
-// Matinee's own domain.
+// Lusoria's own domain.
 func (s *Server) boxOfficeGuesses(r *http.Request) []string {
 	var out []string
 	for _, app := range boxOfficeApps {
@@ -284,7 +284,7 @@ func (s *Server) checkBoxOffice(ctx context.Context, in boxOfficeConfig) (boxOff
 			return out, "", err
 		}
 		if v.URL != base || !v.HasAPIKey {
-			return out, "", badRequest("enter Box Office's API key (Box Office → Settings → Connect Matinee)")
+			return out, "", badRequest("enter Box Office's API key (Box Office → Settings → Connect Lusoria)")
 		}
 		c, _ := s.arrConfig(ctx, arr.Radarr)
 		if !v.Movies {

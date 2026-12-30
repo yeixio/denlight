@@ -315,8 +315,8 @@
       "name": "Jasny",
       "description": "Ciepła biel papieru z koralem, do jasnego pokoju."
     },
-    "matinee": {
-      "name": "Matinee",
+    "lusoria": {
+      "name": "Lusoria",
       "description": "Ciepły półmrok kina z koralowym akcentem. Styl domu."
     },
     "sci-fi": {
@@ -483,7 +483,7 @@
     "instrumental": "Instrumentalny",
     "lyricsFromLrclib": "Tekst z LRCLIB",
     "gapless": "Odtwarzaj bez przerw",
-    "gaplessHeard": "Matinee usłyszał, że te utwory przechodzą jeden w drugi, więc grają bez przerw.",
+    "gaplessHeard": "Lusoria usłyszał, że te utwory przechodzą jeden w drugi, więc grają bez przerw.",
     "gaplessOn": "Bez przerw",
     "gaplessOff": "Z przerwami między utworami"
   },
@@ -647,7 +647,7 @@
     "intro": "Oglądaj to ze znajomymi lub rodziną na innych urządzeniach. Odtwarzanie, pauza i przewijanie są zsynchronizowane dla wszystkich.",
     "start": "Zacznij oglądać razem",
     "share": "Wyślij ten kod lub link osobom, które dołączą.",
-    "shareText": "Oglądaj ze mną w Matinee, kod {{code}}",
+    "shareText": "Oglądaj ze mną w Lusoria, kod {{code}}",
     "copyLink": "Kopiuj link",
     "copied": "Skopiowano",
     "watchingWith_one": "Oglądacie razem: {{count}} osoba",
@@ -743,7 +743,7 @@
   "why": {
     "title": "Dlaczego było buforowanie",
     "slowDisk": "Twój serwer wolno czyta teraz ten plik (jeden fragment trwał {{seconds}} s), jak przy zajętym dysku sieciowym. Zwykle sam nadrabia.",
-    "slowConvert": "Twój serwer nie nadąża z konwersją tego filmu, by grał płynnie (osiąga {{speed}}× prędkości). Wstrzymaj na minutę, by zyskał przewagę, albo wybierz niższą jakość. Następnym razem Matinee zacznie lżej.",
+    "slowConvert": "Twój serwer nie nadąża z konwersją tego filmu, by grał płynnie (osiąga {{speed}}× prędkości). Wstrzymaj na minutę, by zyskał przewagę, albo wybierz niższą jakość. Następnym razem Lusoria zacznie lżej.",
     "slowConnection": "Połączenie z serwerem jest teraz za wolne dla tego filmu ({{have}} Mb/s, a potrzeba {{need}} Mb/s). Wybierz niższą jakość albo podejdź bliżej Wi-Fi.",
     "unknown": "Serwer i połączenie wyglądały dobrze, więc sieć pewnie na chwilę zanikła. Odtwarzanie powinno ruszyć samo.",
     "noSpace": "Twojemu serwerowi zabrakło miejsca na konwersję tego filmu. Poproś osobę, która nim zarządza, o zwolnienie miejsca na dysku.",

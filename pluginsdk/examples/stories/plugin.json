@@ -4,9 +4,9 @@
   "version": "1.0.0",
   "api": 1,
   "description": "Read short stories kept as text and Markdown files.",
-  "author": "The Matinee authors",
+  "author": "The Lusoria authors",
   "license": "MIT",
-  "homepage": "https://matinee.yeix.io/docs/plugins/first-plugin/",
+  "homepage": "https://lusoria.yeix.io/docs/plugins/first-plugin/",
   "icon": "icon.png",
   "server": "server.wasm",
   "libraryKinds": [

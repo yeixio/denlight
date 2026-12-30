@@ -85,7 +85,7 @@ func (m *Manager) countKeyExchange(cs tls.ConnectionState) { m.keyExchanges.add(
 
 // selfCheckName marks the handshake CheckKeyExchange makes, so it isn't
 // counted as a connection.
-const selfCheckName = "matinee-self-check.invalid"
+const selfCheckName = "lusoria-self-check.invalid"
 
 // CheckKeyExchange makes a handshake with the remote access port's own TLS
 // settings, in memory, as an up-to-date app would, and reports what they

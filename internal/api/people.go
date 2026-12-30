@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // PersonSource looks up people's biographies; metadata.TMDB is one.

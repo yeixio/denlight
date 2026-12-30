@@ -9,9 +9,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yeixio/matinee/internal/namefix"
-	"github.com/yeixio/matinee/internal/probe"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/namefix"
+	"github.com/yeixio/lusoria/internal/probe"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // ---- audiobooks ----

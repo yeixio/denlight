@@ -129,7 +129,7 @@ export function useBookTime() {
 // What a page reload resumes: the queue, paused where it was. A huge
 // shuffle keeps only the part around what's playing.
 const MAX_SAVED = 300
-const storageKey = (user?: number) => `matinee.music.${user ?? 0}`
+const storageKey = (user?: number) => `lusoria.music.${user ?? 0}`
 
 function save(user: number | undefined, q: Q.Queue, time: number, book?: Book) {
   try {
@@ -161,7 +161,7 @@ function restore(user: number | undefined): { queue: Q.Queue; time: number; book
   }
 }
 
-const VOLUME_KEY = 'matinee.music.volume'
+const VOLUME_KEY = 'lusoria.music.volume'
 
 // Why a track stopped: the file or server failed, it sat loading, or the
 // person asked to try again.

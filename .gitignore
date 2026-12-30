@@ -22,13 +22,13 @@ web/dist/*
 .vscode/
 demo-media/
 web/*.tsbuildinfo
-/matinee
+/lusoria
 
 # Arcade plugin
 plugins/arcade/test/node_modules/
 plugins/arcade/test/package-lock.json
 /.cache/
-cmd/matinee-tray/rsrc_windows_*.syso
+cmd/lusoria-tray/rsrc_windows_*.syso
 
 # Mac app
 /macos/.build/

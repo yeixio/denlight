@@ -97,7 +97,7 @@ func OpenWith(dsn string, o Options) (*Store, error) {
 
 // waitUntilReady pings conn until it answers or wait has passed, waiting a
 // little longer after each failure (1s, 2s, 4s, up to 10s, or 30s when it
-// waits forever). A PostgreSQL server that restarts with Matinee, such as
+// waits forever). A PostgreSQL server that restarts with Lusoria, such as
 // both pods being replaced at once on Kubernetes, takes a few seconds to take
 // connections, and giving up at once made the server exit and crash-loop.
 // A negative wait keeps trying until the database answers, except for an
@@ -159,7 +159,7 @@ func permanent(err error) bool {
 	return false
 }
 
-// withoutJIT turns off PostgreSQL's JIT compiler for Matinee's connections,
+// withoutJIT turns off PostgreSQL's JIT compiler for Lusoria's connections,
 // unless the URL says otherwise. Library filters are quick queries the
 // planner thinks are costly, and compiling them took far longer than
 // running them.
@@ -195,7 +195,7 @@ func (s *Store) migrate() error {
 	return t.Commit()
 }
 
-// migrateIn makes Matinee's tables, or brings them up to date, in t (which
+// migrateIn makes Lusoria's tables, or brings them up to date, in t (which
 // the caller commits).
 func migrateIn(ctx context.Context, t *tx, d dialect) error {
 	schema := schemaSQLite
@@ -220,7 +220,7 @@ func migrateIn(ctx context.Context, t *tx, d dialect) error {
 		version = 1
 	}
 	if version > len(migrations) {
-		return nil // up to date, or made by a newer Matinee
+		return nil // up to date, or made by a newer Lusoria
 	}
 	// Later changes, in order. Each runs once on databases made before it.
 	for _, m := range migrations[version-1:] {
@@ -594,8 +594,8 @@ var migrations = []string{
 	"ALTER TABLE podcast_follows ADD COLUMN auto_download INTEGER NOT NULL DEFAULT 0",
 	"ALTER TABLE podcast_follows ADD COLUMN keep_episodes INTEGER NOT NULL DEFAULT 3",
 	// 80–82: albums that play without gaps between songs (see gapless.go):
-	// the household's choice (NULL leaves it to Matinee, 1 on, 0 off), what
-	// Matinee found by listening (NULL until it has), and which files it
+	// the household's choice (NULL leaves it to Lusoria, 1 on, 0 off), what
+	// Lusoria found by listening (NULL until it has), and which files it
 	// listened to.
 	"ALTER TABLE items ADD COLUMN gapless INTEGER",
 	"ALTER TABLE items ADD COLUMN gapless_found INTEGER",
@@ -612,7 +612,7 @@ var migrations = []string{
 		looked_at BIGINT NOT NULL
 	)`,
 	// 84–86: an album's record label, from its files' tags, and whether its
-	// files were read for one (albums scanned before Matinee kept labels are
+	// files were read for one (albums scanned before Lusoria kept labels are
 	// read once; see labels.go).
 	"ALTER TABLE items ADD COLUMN label TEXT",
 	"ALTER TABLE items ADD COLUMN label_read INTEGER NOT NULL DEFAULT 0",
@@ -861,7 +861,7 @@ var migrations = []string{
 		measured_at BIGINT NOT NULL
 	)`,
 	"ALTER TABLE track_choices ADD COLUMN boost TEXT NOT NULL DEFAULT ''",
-	// 151–152: each person's Trakt sign-in, and what Matinee last knew was
+	// 151–152: each person's Trakt sign-in, and what Lusoria last knew was
 	// on their Trakt account, so sync can tell which side changed (see
 	// trakt.go).
 	`CREATE TABLE trakt_accounts (

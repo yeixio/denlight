@@ -18,7 +18,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/kube"
+	"github.com/yeixio/lusoria/internal/kube"
 )
 
 func TestParseBuild(t *testing.T) {
@@ -80,8 +80,8 @@ func env(vars map[string]string, files []string, exe string) Env {
 
 func TestDetect(t *testing.T) {
 	rel := ParseBuild("v0.2.2")
-	kube := map[string]string{"KUBERNETES_SERVICE_HOST": "10.0.0.1", "MATINEE_INSTALL": "docker"}
-	argo := map[string]string{"KUBERNETES_SERVICE_HOST": "10.0.0.1", "MATINEE_INSTALL": "helm", "MATINEE_ARGOCD_APPLICATION": "argocd/matinee"}
+	kube := map[string]string{"KUBERNETES_SERVICE_HOST": "10.0.0.1", "LUSORIA_INSTALL": "docker"}
+	argo := map[string]string{"KUBERNETES_SERVICE_HOST": "10.0.0.1", "LUSORIA_INSTALL": "helm", "LUSORIA_ARGOCD_APPLICATION": "argocd/lusoria"}
 	for _, c := range []struct {
 		name     string
 		b        Build
@@ -90,33 +90,33 @@ func TestDetect(t *testing.T) {
 		canApply bool
 		main     bool
 	}{
-		{"argo", rel, env(argo, nil, "/usr/local/bin/matinee"), KindArgoCD, true, true},
-		{"chart", rel, env(kube, nil, "/usr/local/bin/matinee"), KindKubernetes, false, true},
-		{"image", rel, env(map[string]string{"MATINEE_INSTALL": "docker"}, nil, "/usr/local/bin/matinee"), KindDocker, false, true},
-		{"other container", rel, env(nil, []string{"/run/.containerenv"}, "/usr/local/bin/matinee"), KindDocker, false, true},
-		{"deb", rel, env(map[string]string{"MATINEE_INSTALL": "package"}, []string{"/etc/debian_version"}, "/usr/bin/matinee"), KindApt, false, false},
-		{"rpm", rel, env(nil, nil, "/usr/bin/matinee"), KindDnf, false, false},
-		{"brew", rel, env(nil, nil, "/opt/homebrew/Cellar/matinee/0.2.2/bin/matinee"), KindHomebrew, false, false},
-		{"brew it can run", rel, env(nil, []string{"/opt/homebrew/bin/brew"}, "/opt/homebrew/Cellar/matinee/0.2.2/bin/matinee"), KindHomebrew, true, false},
-		{"deb with its helper", rel, env(map[string]string{"MATINEE_INSTALL": "package"}, []string{"/etc/debian_version", "/usr/lib/systemd/system/matinee-update.path", packageHelper}, "/usr/bin/matinee"), KindApt, true, false},
-		{"rpm with its helper", rel, env(nil, []string{"/lib/systemd/system/matinee-update.path", packageHelper}, "/usr/bin/matinee"), KindDnf, true, false},
-		{"deb with its helper turned off", rel, env(map[string]string{"MATINEE_INSTALL": "package"}, []string{"/etc/debian_version", "/usr/lib/systemd/system/matinee-update.path"}, "/usr/bin/matinee"), KindApt, false, false},
-		{"mac app", rel, env(nil, nil, "/Applications/Matinee Server.app/Contents/MacOS/matinee"), KindApp, false, false},
-		{"windows app", rel, env(map[string]string{"MATINEE_STOP_ON_STDIN_CLOSE": "1"}, nil, `C:\Program Files\Matinee\matinee.exe`), KindApp, false, false},
-		{"binary", rel, env(nil, nil, "/opt/matinee/matinee"), KindBinary, true, false},
-		{"from source", ParseBuild("dev"), env(nil, nil, "/home/me/matinee/bin/matinee"), KindSource, false, false},
+		{"argo", rel, env(argo, nil, "/usr/local/bin/lusoria"), KindArgoCD, true, true},
+		{"chart", rel, env(kube, nil, "/usr/local/bin/lusoria"), KindKubernetes, false, true},
+		{"image", rel, env(map[string]string{"LUSORIA_INSTALL": "docker"}, nil, "/usr/local/bin/lusoria"), KindDocker, false, true},
+		{"other container", rel, env(nil, []string{"/run/.containerenv"}, "/usr/local/bin/lusoria"), KindDocker, false, true},
+		{"deb", rel, env(map[string]string{"LUSORIA_INSTALL": "package"}, []string{"/etc/debian_version"}, "/usr/bin/lusoria"), KindApt, false, false},
+		{"rpm", rel, env(nil, nil, "/usr/bin/lusoria"), KindDnf, false, false},
+		{"brew", rel, env(nil, nil, "/opt/homebrew/Cellar/lusoria/0.2.2/bin/lusoria"), KindHomebrew, false, false},
+		{"brew it can run", rel, env(nil, []string{"/opt/homebrew/bin/brew"}, "/opt/homebrew/Cellar/lusoria/0.2.2/bin/lusoria"), KindHomebrew, true, false},
+		{"deb with its helper", rel, env(map[string]string{"LUSORIA_INSTALL": "package"}, []string{"/etc/debian_version", "/usr/lib/systemd/system/lusoria-update.path", packageHelper}, "/usr/bin/lusoria"), KindApt, true, false},
+		{"rpm with its helper", rel, env(nil, []string{"/lib/systemd/system/lusoria-update.path", packageHelper}, "/usr/bin/lusoria"), KindDnf, true, false},
+		{"deb with its helper turned off", rel, env(map[string]string{"LUSORIA_INSTALL": "package"}, []string{"/etc/debian_version", "/usr/lib/systemd/system/lusoria-update.path"}, "/usr/bin/lusoria"), KindApt, false, false},
+		{"mac app", rel, env(nil, nil, "/Applications/Lusoria Server.app/Contents/MacOS/lusoria"), KindApp, false, false},
+		{"windows app", rel, env(map[string]string{"LUSORIA_STOP_ON_STDIN_CLOSE": "1"}, nil, `C:\Program Files\Lusoria\lusoria.exe`), KindApp, false, false},
+		{"binary", rel, env(nil, nil, "/opt/lusoria/lusoria"), KindBinary, true, false},
+		{"from source", ParseBuild("dev"), env(nil, nil, "/home/me/lusoria/bin/lusoria"), KindSource, false, false},
 	} {
 		in := Detect(c.b, c.env)
 		if in.Kind != c.kind || in.CanApply != c.canApply || slices.Contains(in.Channels, ChannelMain) != c.main {
 			t.Errorf("%s: got %+v", c.name, in)
 		}
 	}
-	read := env(nil, nil, "/opt/matinee/matinee")
+	read := env(nil, nil, "/opt/lusoria/lusoria")
 	read.Writable = func(string) bool { return false }
 	if Detect(rel, read).CanApply {
 		t.Error("a binary in a folder it can't write to can't update itself")
 	}
-	if ns, name := ArgoApplication("matinee"); ns != "argocd" || name != "matinee" {
+	if ns, name := ArgoApplication("lusoria"); ns != "argocd" || name != "lusoria" {
 		t.Errorf("ArgoApplication: %s/%s", ns, name)
 	}
 }
@@ -242,7 +242,7 @@ func TestArgoFollowingEdge(t *testing.T) {
 	m.Check(ctx)
 	st := m.Status(ctx)
 	if !st.Following || st.Available != nil || len(argo.sets) != 0 {
-		t.Fatalf("following edge, Matinee shouldn't install anything: %+v %+v", st, argo.sets)
+		t.Fatalf("following edge, Lusoria shouldn't install anything: %+v %+v", st, argo.sets)
 	}
 
 	// Installing by hand pins the Application to what's running.
@@ -320,7 +320,7 @@ func tarGz(t *testing.T, name string, body []byte) []byte {
 	var buf bytes.Buffer
 	gz := gzip.NewWriter(&buf)
 	tw := tar.NewWriter(gz)
-	tw.WriteHeader(&tar.Header{Name: "matinee_0.2.3_linux_amd64/README.md", Mode: 0o644, Size: 2, Typeflag: tar.TypeReg})
+	tw.WriteHeader(&tar.Header{Name: "lusoria_0.2.3_linux_amd64/README.md", Mode: 0o644, Size: 2, Typeflag: tar.TypeReg})
 	tw.Write([]byte("hi"))
 	tw.WriteHeader(&tar.Header{Name: name, Mode: 0o755, Size: int64(len(body)), Typeflag: tar.TypeReg})
 	tw.Write(body)
@@ -330,9 +330,9 @@ func tarGz(t *testing.T, name string, body []byte) []byte {
 }
 
 func TestBinaryUpdate(t *testing.T) {
-	archive := tarGz(t, "matinee_0.2.3_linux_amd64/matinee", []byte("new matinee"))
+	archive := tarGz(t, "lusoria_0.2.3_linux_amd64/lusoria", []byte("new lusoria"))
 	sum := sha256.Sum256(archive)
-	sums := hex.EncodeToString(sum[:]) + "  matinee_0.2.3_linux_amd64.tar.gz\n"
+	sums := hex.EncodeToString(sum[:]) + "  lusoria_0.2.3_linux_amd64.tar.gz\n"
 	files := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case "/a.tar.gz":
@@ -343,12 +343,12 @@ func TestBinaryUpdate(t *testing.T) {
 	}))
 	defer files.Close()
 	f := &fakeGitHub{tag: "v0.2.3", assets: []asset{
-		{Name: "matinee_0.2.3_linux_amd64.tar.gz", URL: files.URL + "/a.tar.gz"},
+		{Name: "lusoria_0.2.3_linux_amd64.tar.gz", URL: files.URL + "/a.tar.gz"},
 		{Name: "SHA256SUMS.txt", URL: files.URL + "/sums"},
 	}}
 	dir := t.TempDir()
-	exe := filepath.Join(dir, "matinee")
-	os.WriteFile(exe, []byte("old matinee"), 0o755)
+	exe := filepath.Join(dir, "lusoria")
+	os.WriteFile(exe, []byte("old lusoria"), 0o755)
 
 	ctx := context.Background()
 	c, err := (&GitHub{Base: f.server(t).URL + "/repos/x/m"}).Find(ctx, ParseBuild("0.2.2"), ChannelRelease)
@@ -358,7 +358,7 @@ func TestBinaryUpdate(t *testing.T) {
 	if err := replaceBinary(ctx, nil, c, exe, "linux", "amd64", ""); err != nil {
 		t.Fatal(err)
 	}
-	if b, _ := os.ReadFile(exe); string(b) != "new matinee" {
+	if b, _ := os.ReadFile(exe); string(b) != "new lusoria" {
 		t.Fatalf("the binary is %q", b)
 	}
 	if fi, _ := os.Stat(exe); fi.Mode().Perm()&0o100 == 0 {
@@ -366,12 +366,12 @@ func TestBinaryUpdate(t *testing.T) {
 	}
 
 	// A download that doesn't match its checksum is never put in place.
-	os.WriteFile(exe, []byte("old matinee"), 0o755)
-	sums = strings.Repeat("0", 64) + "  matinee_0.2.3_linux_amd64.tar.gz\n"
+	os.WriteFile(exe, []byte("old lusoria"), 0o755)
+	sums = strings.Repeat("0", 64) + "  lusoria_0.2.3_linux_amd64.tar.gz\n"
 	if err := replaceBinary(ctx, nil, c, exe, "linux", "amd64", ""); err == nil || !strings.Contains(err.Error(), "checksum") {
 		t.Fatalf("a bad download: %v", err)
 	}
-	if b, _ := os.ReadFile(exe); string(b) != "old matinee" {
+	if b, _ := os.ReadFile(exe); string(b) != "old lusoria" {
 		t.Fatal("a bad download replaced the binary")
 	}
 	if entries, _ := os.ReadDir(dir); len(entries) != 1 {
@@ -384,10 +384,10 @@ func TestBinaryUpdate(t *testing.T) {
 }
 
 func TestArchiveName(t *testing.T) {
-	if n := archiveName("v1.2.3", "linux", "arm", "7"); n != "matinee_1.2.3_linux_armv7.tar.gz" {
+	if n := archiveName("v1.2.3", "linux", "arm", "7"); n != "lusoria_1.2.3_linux_armv7.tar.gz" {
 		t.Error(n)
 	}
-	if n := archiveName("1.2.3", "darwin", "arm64", ""); n != "matinee_1.2.3_darwin_arm64.tar.gz" {
+	if n := archiveName("1.2.3", "darwin", "arm64", ""); n != "lusoria_1.2.3_darwin_arm64.tar.gz" {
 		t.Error(n)
 	}
 }
@@ -418,7 +418,7 @@ func TestAutomaticWaitsForNobodyWatching(t *testing.T) {
 		Store: memStore{}, Build: ParseBuild("v0.2.2"),
 		Install:    Install{Kind: KindBinary, CanApply: true, Channels: []string{ChannelRelease}},
 		GitHub:     &GitHub{Base: f.server(t).URL + "/repos/x/m"},
-		Executable: filepath.Join(t.TempDir(), "matinee"),
+		Executable: filepath.Join(t.TempDir(), "lusoria"),
 		Busy:       func() bool { return watching },
 	}
 	if _, err := m.SaveSettings(ctx, Settings{Channel: ChannelRelease, Auto: true}); err != nil {
@@ -451,7 +451,7 @@ func TestPackageHelper(t *testing.T) {
 			if _, err := os.Stat(req); err == nil {
 				os.Remove(req)
 				time.Sleep(20 * time.Millisecond)
-				os.WriteFile(log, []byte("matinee is already the newest version\nresult: unchanged\n"), 0o644)
+				os.WriteFile(log, []byte("lusoria is already the newest version\nresult: unchanged\n"), 0o644)
 				return
 			}
 			time.Sleep(10 * time.Millisecond)

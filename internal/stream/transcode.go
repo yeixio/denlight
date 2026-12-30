@@ -23,8 +23,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/yeixio/matinee/internal/hwaccel"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/hwaccel"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 const (
@@ -227,7 +227,7 @@ type session struct {
 	lastSeen time.Time
 	// superseded is set (under Transcoder.mu) when a newer session replaces this one.
 	superseded bool
-	// killed is set (under Transcoder.mu) when Matinee stops FFmpeg itself.
+	// killed is set (under Transcoder.mu) when Lusoria stops FFmpeg itself.
 	killed bool
 	// ready is set (under Transcoder.mu) once the player has its first segment.
 	ready bool

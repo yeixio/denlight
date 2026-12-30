@@ -12,9 +12,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/mediaid"
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/store/storetest"
+	"github.com/yeixio/lusoria/internal/mediaid"
+	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/lusoria/internal/store/storetest"
 )
 
 func fakeTMDB(t *testing.T) *TMDB {
@@ -35,7 +35,7 @@ func fakeTMDB(t *testing.T) *TMDB {
 		json.NewEncoder(w).Encode(map[string]any{"results": []map[string]any{
 			{"id": 1396, "overview": "A teacher.", "first_air_date": "2008-01-20", "poster_path": "/bb.jpg", "genre_ids": []int{18, 10765}}}})
 	})
-	// Details, for genres of titles matched before Matinee kept them.
+	// Details, for genres of titles matched before Lusoria kept them.
 	mux.HandleFunc("GET /movie/949", func(w http.ResponseWriter, r *http.Request) {
 		json.NewEncoder(w).Encode(map[string]any{"id": 949, "genres": []map[string]any{{"id": 28, "name": "Action"}, {"id": 53, "name": "Thriller"}}})
 	})
@@ -184,7 +184,7 @@ func TestTMDBTrailers(t *testing.T) {
 	}
 }
 
-// Movies and shows matched before Matinee kept genres get them on the next scan.
+// Movies and shows matched before Lusoria kept genres get them on the next scan.
 func TestFetcherBackfillsGenres(t *testing.T) {
 	st := storetest.Open(t)
 	ctx := context.Background()
@@ -192,7 +192,7 @@ func TestFetcherBackfillsGenres(t *testing.T) {
 	tv, _ := st.CreateLibrary(ctx, "TV", "tv", []string{"/tv"})
 	movie, _ := st.UpsertFile(ctx, store.Item{LibraryID: movies.ID, Kind: "movie", Title: "Heat", Path: "/m/heat.mkv"})
 	show, _ := st.EnsureContainer(ctx, tv.ID, nil, "show", "Breaking Bad", nil, nil)
-	// As an earlier Matinee left them: matched, with no genres.
+	// As an earlier Lusoria left them: matched, with no genres.
 	st.ApplyMetadata(ctx, movie, &store.Metadata{TMDBID: 949})
 	st.ApplyMetadata(ctx, show, &store.Metadata{TMDBID: 1396})
 

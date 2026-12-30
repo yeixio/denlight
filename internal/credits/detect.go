@@ -20,10 +20,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/intro"
-	"github.com/yeixio/matinee/internal/probe"
-	"github.com/yeixio/matinee/internal/slowfs"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/intro"
+	"github.com/yeixio/lusoria/internal/probe"
+	"github.com/yeixio/lusoria/internal/slowfs"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Version goes up when the detector changes enough that videos it looked at

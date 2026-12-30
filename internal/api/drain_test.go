@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/scan"
-	"github.com/yeixio/matinee/internal/store/storetest"
+	"github.com/yeixio/lusoria/internal/scan"
+	"github.com/yeixio/lusoria/internal/store/storetest"
 )
 
 // Players hear that the server is restarting before it goes, from a request

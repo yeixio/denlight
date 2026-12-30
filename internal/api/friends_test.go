@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 func TestFriendInvites(t *testing.T) {

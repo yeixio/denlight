@@ -13,7 +13,7 @@ var bootID = rand.Text()[:12]
 
 // HeaderRestarting is on every answer once the server is shutting down, so
 // a player hears about it from whatever it asks next.
-const HeaderRestarting = "Matinee-Restarting"
+const HeaderRestarting = "Lusoria-Restarting"
 
 // Drain is the server starting to shut down, for an update or a restart: it
 // stops counting as ready, players waiting for commands hear at once that

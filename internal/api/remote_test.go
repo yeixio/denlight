@@ -11,8 +11,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/connect"
-	"github.com/yeixio/matinee/internal/remote"
+	"github.com/yeixio/lusoria/internal/connect"
+	"github.com/yeixio/lusoria/internal/remote"
 )
 
 func TestRemoteAccessSetting(t *testing.T) {
@@ -80,7 +80,7 @@ func TestRemoteForwardedPortSetting(t *testing.T) {
 
 func TestPublicURLIsRemoteURL(t *testing.T) {
 	c, _ := newTestServer(t, func(s *Server) {
-		s.PublicURL = "https://matinee.example.com"
+		s.PublicURL = "https://lusoria.example.com"
 		s.LookupHost = resolveTo("203.0.113.7")
 	})
 	var info struct {
@@ -88,7 +88,7 @@ func TestPublicURLIsRemoteURL(t *testing.T) {
 		RemoteReady bool
 	}
 	c.do("GET", "/api/v1/server", nil, &info)
-	if info.RemoteURL != "https://matinee.example.com" || !info.RemoteReady {
+	if info.RemoteURL != "https://lusoria.example.com" || !info.RemoteReady {
 		t.Fatalf("server %+v", info)
 	}
 	var login struct{ Token string }
@@ -96,7 +96,7 @@ func TestPublicURLIsRemoteURL(t *testing.T) {
 	c.token = login.Token
 	var set serverSettings
 	c.do("GET", "/api/v1/settings", nil, &set)
-	if set.PublicURL != "https://matinee.example.com" || set.PublicURLHomeOnly || set.Remote != nil {
+	if set.PublicURL != "https://lusoria.example.com" || set.PublicURLHomeOnly || set.Remote != nil {
 		t.Fatalf("settings %+v", set)
 	}
 }
@@ -113,10 +113,10 @@ func TestHomeOnlyPublicURL(t *testing.T) {
 		addrs []string
 		home  bool
 	}{
-		{"https://matinee.example.com", []string{"203.0.113.7"}, false},
-		{"https://matinee.example.com", []string{"192.168.1.20"}, true},
-		{"https://matinee.example.com", []string{"203.0.113.7", "10.0.0.5"}, true},
-		{"https://matinee.example.com", nil, true},
+		{"https://lusoria.example.com", []string{"203.0.113.7"}, false},
+		{"https://lusoria.example.com", []string{"192.168.1.20"}, true},
+		{"https://lusoria.example.com", []string{"203.0.113.7", "10.0.0.5"}, true},
+		{"https://lusoria.example.com", nil, true},
 		{"https://100.101.102.103:7171", nil, true},
 		{"https://[fd00::1]", nil, true},
 		{"https://198.51.100.2", nil, false},
@@ -164,7 +164,7 @@ func TestProveServer(t *testing.T) {
 	_, key, _ := ed25519.GenerateKey(nil)
 	m := &remote.Manager{Addr: "127.0.0.1:0", Dir: t.TempDir(), Handler: http.NotFoundHandler(), Log: slog.New(slog.NewTextHandler(io.Discard, nil)),
 		Connect: &connect.Client{Key: key}}
-	c, _ := newTestServer(t, func(s *Server) { s.Remote = m; s.PublicURL = "https://Matinee.example.com" })
+	c, _ := newTestServer(t, func(s *Server) { s.Remote = m; s.PublicURL = "https://Lusoria.example.com" })
 
 	nonce := []byte("0123456789abcdef0123")
 	prove := func(host string) (int, []byte, []byte) {
@@ -178,7 +178,7 @@ func TestProveServer(t *testing.T) {
 		return w.Code, out.Key, out.Signature
 	}
 
-	for _, host := range []string{"matinee.example.com", "matinee.example.com:443"} {
+	for _, host := range []string{"lusoria.example.com", "lusoria.example.com:443"} {
 		code, pub, sig := prove(host)
 		if code != http.StatusOK {
 			t.Fatalf("%s: %d", host, code)
@@ -186,7 +186,7 @@ func TestProveServer(t *testing.T) {
 		if connect.ID(pub) != m.Connect.ID() {
 			t.Fatalf("%s: key leads to %s, want %s", host, connect.ID(pub), m.Connect.ID())
 		}
-		if !ed25519.Verify(pub, connect.ProofMessage("matinee.example.com", nonce), sig) {
+		if !ed25519.Verify(pub, connect.ProofMessage("lusoria.example.com", nonce), sig) {
 			t.Fatalf("%s: signature doesn't check out", host)
 		}
 	}
@@ -196,7 +196,7 @@ func TestProveServer(t *testing.T) {
 	}
 	body, _ := json.Marshal(map[string]any{"nonce": []byte("short")})
 	r := httptest.NewRequest("POST", "/api/v1/server/proof", bytes.NewReader(body))
-	r.Host = "matinee.example.com"
+	r.Host = "lusoria.example.com"
 	w := httptest.NewRecorder()
 	c.srv.Handler().ServeHTTP(w, r)
 	if w.Code != http.StatusBadRequest {

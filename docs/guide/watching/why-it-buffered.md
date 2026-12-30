@@ -1,6 +1,6 @@
 ---
 title: Why it buffered
-description: When a video stops to buffer, Matinee works out why and says so in plain words, with a connection test and tips for admins.
+description: When a video stops to buffer, Lusoria works out why and says so in plain words, with a connection test and tips for admins.
 since: v0.2.0
 sidebar:
   order: 6

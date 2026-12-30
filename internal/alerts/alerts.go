@@ -18,7 +18,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/health"
+	"github.com/yeixio/lusoria/internal/health"
 )
 
 // Settings keys.
@@ -363,10 +363,10 @@ func (m *Manager) Started(ctx context.Context) {
 	if err != nil || !c.Rules.Restart.On || c.Channels() == 0 {
 		return
 	}
-	a := Alert{Rule: RuleRestart, Key: RuleRestart, Level: LevelInfo, Title: "Matinee started"}
+	a := Alert{Rule: RuleRestart, Key: RuleRestart, Level: LevelInfo, Title: "Lusoria started"}
 	var lines []string
 	if known && prev.Running {
-		a.Level, a.Title = LevelWarning, "Matinee restarted unexpectedly"
+		a.Level, a.Title = LevelWarning, "Lusoria restarted unexpectedly"
 		lines = append(lines, "The server stopped without shutting down cleanly, so it may have crashed, been killed, or the machine lost power. Its log from before the restart, and the crash if there was one, is under Settings → Server health → Log (pick the earlier run).")
 	} else {
 		lines = append(lines, "The server started.")
@@ -387,7 +387,7 @@ func (m *Manager) BackupFailed(ctx context.Context, err error) {
 		return
 	}
 	m.deliver(ctx, c, Alert{Rule: RuleBackup, Key: RuleBackup, Level: LevelWarning, Title: "Database backup failed",
-		Message: "Matinee couldn't back up its database: " + err.Error() + ". Backups are under Settings → Server health → Backups."})
+		Message: "Lusoria couldn't back up its database: " + err.Error() + ". Backups are under Settings → Server health → Backups."})
 }
 
 // TranscodeSpace tells the admins a video couldn't start, or stopped
@@ -763,7 +763,7 @@ func (m *Manager) remember(ctx context.Context, a Alert) {
 // Test sends a test alert to every channel in c and says how it went.
 func (m *Manager) Test(ctx context.Context, c Config) Alert {
 	a := Alert{Rule: RuleTest, Key: RuleTest, Level: LevelInfo, Title: "Test alert",
-		Message: "This is a test from Matinee. Alerts from this server will arrive here."}
+		Message: "This is a test from Lusoria. Alerts from this server will arrive here."}
 	return m.deliver(ctx, c, a)
 }
 

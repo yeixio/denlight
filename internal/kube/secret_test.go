@@ -18,15 +18,15 @@ func TestEnsureDatabaseSecret(t *testing.T) {
 			return
 		}
 		switch {
-		case r.Method == http.MethodGet && r.URL.Path == "/api/v1/namespaces/media/secrets/matinee-db":
-			if stored["matinee-db"] == nil {
+		case r.Method == http.MethodGet && r.URL.Path == "/api/v1/namespaces/media/secrets/lusoria-db":
+			if stored["lusoria-db"] == nil {
 				w.WriteHeader(http.StatusNotFound)
 			}
 		case r.Method == http.MethodPost && r.URL.Path == "/api/v1/namespaces/media/secrets":
 			var s map[string]any
 			b, _ := io.ReadAll(r.Body)
 			json.Unmarshal(b, &s)
-			stored["matinee-db"] = s
+			stored["lusoria-db"] = s
 			w.WriteHeader(http.StatusCreated)
 		default:
 			t.Errorf("unexpected %s %s", r.Method, r.URL.Path)
@@ -36,12 +36,12 @@ func TestEnsureDatabaseSecret(t *testing.T) {
 	defer ts.Close()
 
 	c := &Client{BaseURL: ts.URL, Token: "tok", HTTP: ts.Client()}
-	spec := DatabaseSecret{Namespace: "media", Name: "matinee-db", User: "matinee", Database: "matinee", Host: "matinee-postgresql"}
+	spec := DatabaseSecret{Namespace: "media", Name: "lusoria-db", User: "lusoria", Database: "lusoria", Host: "lusoria-postgresql"}
 	created, err := c.EnsureDatabaseSecret(context.Background(), spec)
 	if err != nil || !created {
 		t.Fatalf("first run: created=%v err=%v", created, err)
 	}
-	data := stored["matinee-db"]["stringData"].(map[string]any)
+	data := stored["lusoria-db"]["stringData"].(map[string]any)
 	password := data["postgres-password"].(string)
 	if len(password) != 48 {
 		t.Fatalf("password %q", password)
@@ -50,7 +50,7 @@ func TestEnsureDatabaseSecret(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got, _ := u.User.Password(); got != password || u.Host != "matinee-postgresql:5432" || u.Path != "/matinee" {
+	if got, _ := u.User.Password(); got != password || u.Host != "lusoria-postgresql:5432" || u.Path != "/lusoria" {
 		t.Fatalf("database-url %s doesn't match the password and service", u)
 	}
 

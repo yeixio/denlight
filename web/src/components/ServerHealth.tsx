@@ -152,7 +152,7 @@ function StatusLine({ h }: { h: Health }) {
                 : t('health.status.ok')}
       </span>
       <span className="text-muted">
-        {h.server.name} · {t('health.upFor', { time: span(Date.now() - h.system.started) })}{` · Matinee ${shortVersion(h.server.version)}`}
+        {h.server.name} · {t('health.upFor', { time: span(Date.now() - h.system.started) })}{` · Lusoria ${shortVersion(h.server.version)}`}
       </span>
       <span className="ms-auto text-xs text-faint">{t('health.updates')}</span>
     </div>
@@ -750,7 +750,7 @@ function Details({ h }: { h: Health }) {
   const db = h.database
   const remote = h.server.remote
   const rows: [string, ReactNode][] = [
-    [t('health.details.version'), `Matinee ${shortVersion(h.server.version)} · API v${h.server.apiVersion}`],
+    [t('health.details.version'), `Lusoria ${shortVersion(h.server.version)} · API v${h.server.apiVersion}`],
     [t('health.details.ffmpeg'), h.server.ffmpegVersion ? `${h.server.ffmpegVersion} (${h.server.ffmpeg})` : t('health.details.ffmpegMissing', { path: h.server.ffmpeg ?? 'ffmpeg' })],
     [t('health.details.system'), `${s.os}/${s.arch} · ${t('health.details.cores', { count: s.cores })}${s.hostname ? ` · ${s.hostname}` : ''}`],
     [t('health.details.started'), `${new Intl.DateTimeFormat(formatLocale(), { dateStyle: 'medium', timeStyle: 'short' }).format(s.started)} · PID ${s.pid}`],

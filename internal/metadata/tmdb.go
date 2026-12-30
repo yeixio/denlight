@@ -16,10 +16,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/i18n"
-	"github.com/yeixio/matinee/internal/mediaid"
-	"github.com/yeixio/matinee/internal/namefix"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/i18n"
+	"github.com/yeixio/lusoria/internal/mediaid"
+	"github.com/yeixio/lusoria/internal/namefix"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // TMDB looks up movies and TV on themoviedb.org. It takes either a v3 API key
@@ -326,7 +326,7 @@ func (t *TMDB) byIDs(ctx context.Context, kind string, ids mediaid.IDs) (*store.
 	return nil, nil
 }
 
-// Genres looks up the genres of a movie or show matched before Matinee kept them.
+// Genres looks up the genres of a movie or show matched before Lusoria kept them.
 func (t *TMDB) Genres(ctx context.Context, kind string, id int64) ([]string, error) {
 	path := fmt.Sprintf("/movie/%d", id)
 	if kind == "show" {
@@ -368,7 +368,7 @@ func (t *TMDB) Keywords(ctx context.Context, name string) ([]int64, error) {
 	return ids, nil
 }
 
-// TMDB's genres, by id, as Matinee names them. TV's combined genres count as
+// TMDB's genres, by id, as Lusoria names them. TV's combined genres count as
 // both (a "Sci-Fi & Fantasy" show is in Science Fiction and in Fantasy), so a
 // genre row has the movies and the shows. TV Movie, News and Talk are left out.
 var tmdbGenres = map[int][]string{

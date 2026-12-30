@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/analyze"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/analyze"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // The background analysis fills in media info and tags, shows collect their

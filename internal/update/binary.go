@@ -17,17 +17,17 @@ import (
 )
 
 // archiveName is the release archive scripts/release-binaries.sh makes for
-// this computer, such as matinee_1.2.3_linux_arm64.tar.gz.
+// this computer, such as lusoria_1.2.3_linux_arm64.tar.gz.
 func archiveName(version, goos, goarch, goarm string) string {
 	arch := goarch
 	if goarch == "arm" && goarm != "" {
 		arch += "v" + goarm
 	}
-	return fmt.Sprintf("matinee_%s_%s_%s.tar.gz", strings.TrimPrefix(version, "v"), goos, arch)
+	return fmt.Sprintf("lusoria_%s_%s_%s.tar.gz", strings.TrimPrefix(version, "v"), goos, arch)
 }
 
 // replaceBinary downloads the release's archive for this computer, checks it
-// against the release's SHA256SUMS.txt, and puts its matinee in place of
+// against the release's SHA256SUMS.txt, and puts its lusoria in place of
 // exe. The running server carries on until it restarts.
 func replaceBinary(ctx context.Context, client *http.Client, c *Candidate, exe, goos, goarch, goarm string) error {
 	name := archiveName(c.Version, goos, goarch, goarm)
@@ -47,7 +47,7 @@ func replaceBinary(ctx context.Context, client *http.Client, c *Candidate, exe, 
 	if err != nil {
 		return err
 	}
-	tmp, err := os.CreateTemp(filepath.Dir(exe), ".matinee-download-*")
+	tmp, err := os.CreateTemp(filepath.Dir(exe), ".lusoria-download-*")
 	if err != nil {
 		return err
 	}
@@ -70,7 +70,7 @@ func replaceBinary(ctx context.Context, client *http.Client, c *Candidate, exe, 
 		return err
 	}
 
-	// Unpack the new matinee beside the old one, then swap them in one rename.
+	// Unpack the new lusoria beside the old one, then swap them in one rename.
 	next := exe + ".new"
 	if err := extract(tmp, next); err != nil {
 		os.Remove(next)
@@ -92,12 +92,12 @@ func extract(archive io.Reader, to string) error {
 	for {
 		h, err := tr.Next()
 		if err == io.EOF {
-			return errors.New("the download has no matinee in it")
+			return errors.New("the download has no lusoria in it")
 		}
 		if err != nil {
 			return err
 		}
-		if h.Typeflag != tar.TypeReg || filepath.Base(h.Name) != "matinee" {
+		if h.Typeflag != tar.TypeReg || filepath.Base(h.Name) != "lusoria" {
 			continue
 		}
 		f, err := os.OpenFile(to, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0o755)

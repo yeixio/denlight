@@ -12,10 +12,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/probe"
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/subsync"
-	"github.com/yeixio/matinee/internal/subtitle"
+	"github.com/yeixio/lusoria/internal/probe"
+	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/lusoria/internal/subsync"
+	"github.com/yeixio/lusoria/internal/subtitle"
 )
 
 // Subtitles that show too early, too late or drift are lined up with the

@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/matinee/internal/metadata"
-	"github.com/yeixio/matinee/internal/scan"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/metadata"
+	"github.com/yeixio/lusoria/internal/scan"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Admins fix a movie's or show's online match from its page: search for

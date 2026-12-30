@@ -2,7 +2,7 @@
   "id": "high-contrast",
   "name": "High contrast",
   "description": "Black, white and bright yellow, for the clearest text from across the room.",
-  "author": "Matinee",
+  "author": "Lusoria",
   "scheme": "dark",
   "fonts": { "display": "inter", "body": "inter" },
   "colors": {

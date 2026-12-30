@@ -16,7 +16,7 @@ import (
 
 	"github.com/pion/webrtc/v4"
 
-	"github.com/yeixio/matinee/internal/gamedat"
+	"github.com/yeixio/lusoria/internal/gamedat"
 )
 
 // built has the runner and the lag test core, compiled for the tests; empty
@@ -28,7 +28,7 @@ func TestMain(m *testing.M) {
 	if runtime.GOOS == "linux" {
 		if _, err := exec.LookPath("cc"); err == nil {
 			src := filepath.Join("..", "..", "games")
-			a := exec.Command("cc", "-O2", "-o", filepath.Join(dir, "matinee-game-runner"), filepath.Join(src, "runner", "runner.c"), "-ldl")
+			a := exec.Command("cc", "-O2", "-o", filepath.Join(dir, "lusoria-game-runner"), filepath.Join(src, "runner", "runner.c"), "-ldl")
 			b := exec.Command("cc", "-O2", "-shared", "-fPIC", "-o", filepath.Join(dir, "lagtest.so"), filepath.Join(src, "testcore", "testcore.c"))
 			c := exec.Command("cc", "-O2", "-shared", "-fPIC", `-DLAGTEST_EXTENSIONS="tst|TST2"`, "-o", filepath.Join(dir, "custom_libretro.so"), filepath.Join(src, "testcore", "testcore.c"))
 			d := exec.Command("cc", "-O2", "-shared", "-fPIC", "-DLAGTEST_LATE_RATES", "-o", filepath.Join(dir, "laterates.so"), filepath.Join(src, "testcore", "testcore.c"))
@@ -52,7 +52,7 @@ func needBuilt(t *testing.T) {
 
 func TestRunnerFramesAndButtons(t *testing.T) {
 	needBuilt(t)
-	r, err := StartRunner(filepath.Join(built, "matinee-game-runner"), filepath.Join(built, "lagtest.so"), "", t.TempDir(), t.TempDir(), nil)
+	r, err := StartRunner(filepath.Join(built, "lusoria-game-runner"), filepath.Join(built, "lagtest.so"), "", t.TempDir(), t.TempDir(), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -102,7 +102,7 @@ func TestRunnerFramesAndButtons(t *testing.T) {
 // choppy.
 func TestRunnerLateRates(t *testing.T) {
 	needBuilt(t)
-	r, err := StartRunner(filepath.Join(built, "matinee-game-runner"), filepath.Join(built, "laterates.so"), "", t.TempDir(), t.TempDir(), nil)
+	r, err := StartRunner(filepath.Join(built, "lusoria-game-runner"), filepath.Join(built, "laterates.so"), "", t.TempDir(), t.TempDir(), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -148,7 +148,7 @@ func pixel(f []byte, x, y int) uint32 {
 // test's square turns blue when set to, and the left stick moves it.
 func TestRunnerOptionsAndSticks(t *testing.T) {
 	needBuilt(t)
-	r, err := StartRunner(filepath.Join(built, "matinee-game-runner"), filepath.Join(built, "lagtest.so"), "", t.TempDir(), t.TempDir(),
+	r, err := StartRunner(filepath.Join(built, "lusoria-game-runner"), filepath.Join(built, "lagtest.so"), "", t.TempDir(), t.TempDir(),
 		map[string]string{"lagtest_square": "blue"})
 	if err != nil {
 		t.Fatal(err)
@@ -182,12 +182,12 @@ func TestRunnerOptionsAndSticks(t *testing.T) {
 
 func TestCoreInfo(t *testing.T) {
 	needBuilt(t)
-	runner := filepath.Join(built, "matinee-game-runner")
+	runner := filepath.Join(built, "lusoria-game-runner")
 	info, err := ReadCoreInfo(context.Background(), runner, filepath.Join(built, "lagtest.so"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if info.Name != "Matinee lag test" || info.Version != "1" || len(info.Extensions) != 0 {
+	if info.Name != "Lusoria lag test" || info.Version != "1" || len(info.Extensions) != 0 {
 		t.Fatalf("info = %+v", info)
 	}
 	bad := filepath.Join(t.TempDir(), "bad_libretro.so")
@@ -199,7 +199,7 @@ func TestCoreInfo(t *testing.T) {
 
 func TestRunnerBadCore(t *testing.T) {
 	needBuilt(t)
-	_, err := StartRunner(filepath.Join(built, "matinee-game-runner"), filepath.Join(built, "nothing.so"), "", t.TempDir(), t.TempDir(), nil)
+	_, err := StartRunner(filepath.Join(built, "lusoria-game-runner"), filepath.Join(built, "nothing.so"), "", t.TempDir(), t.TempDir(), nil)
 	if err == nil {
 		t.Fatal("started without a core")
 	}
@@ -245,7 +245,7 @@ func TestStream(t *testing.T) {
 		t.Skip("needs FFmpeg")
 	}
 	tmp := t.TempDir()
-	m, err := NewManager(Config{FFmpeg: ffmpeg, Runner: filepath.Join(built, "matinee-game-runner"), CoreDir: built,
+	m, err := NewManager(Config{FFmpeg: ffmpeg, Runner: filepath.Join(built, "lusoria-game-runner"), CoreDir: built,
 		SaveDir: filepath.Join(tmp, "saves"), SystemDir: filepath.Join(tmp, "system"), WorkDir: filepath.Join(tmp, "work")},
 		slog.New(slog.NewTextHandler(io.Discard, nil)))
 	if err != nil {
@@ -333,7 +333,7 @@ func TestUserEmulators(t *testing.T) {
 	needBuilt(t)
 	cores := t.TempDir()
 	os.WriteFile(filepath.Join(cores, "gambatte_libretro.so"), []byte("stands in"), 0o644)
-	m := &Manager{cfg: Config{Runner: filepath.Join(built, "matinee-game-runner"), CoreDir: cores, UserCoreDir: filepath.Join(t.TempDir(), "mine")}}
+	m := &Manager{cfg: Config{Runner: filepath.Join(built, "lusoria-game-runner"), CoreDir: cores, UserCoreDir: filepath.Join(t.TempDir(), "mine")}}
 	if s, ok := m.SystemFor("/games/Tetris.gb"); !ok || s.Key != "gb" || s.Custom {
 		t.Fatalf("built-in system = %+v", s)
 	}
@@ -355,7 +355,7 @@ func TestUserEmulators(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if e.File != "custom_libretro.so" || e.Name != "Matinee lag test" || strings.Join(e.Extensions, " ") != ".tst .tst2" || e.BuiltIn {
+	if e.File != "custom_libretro.so" || e.Name != "Lusoria lag test" || strings.Join(e.Extensions, " ") != ".tst .tst2" || e.BuiltIn {
 		t.Fatalf("added %+v", e)
 	}
 	s, ok := m.SystemFor("/games/Thing.TST")
@@ -434,7 +434,7 @@ func TestBrokenBuiltIn(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, "gambatte_libretro.so"), []byte("not a core"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	m := &Manager{cfg: Config{Runner: filepath.Join(built, "matinee-game-runner"), CoreDir: dir}, log: slog.New(slog.NewTextHandler(io.Discard, nil))}
+	m := &Manager{cfg: Config{Runner: filepath.Join(built, "lusoria-game-runner"), CoreDir: dir}, log: slog.New(slog.NewTextHandler(io.Discard, nil))}
 	if _, ok := m.SystemFor("game.gb"); !ok {
 		t.Fatal("before the check, the emulator should count")
 	}

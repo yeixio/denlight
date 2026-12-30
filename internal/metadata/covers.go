@@ -46,7 +46,7 @@ func NewCovers(version string, mb *MusicBrainz, ol *OpenLibrary) *Covers {
 		OpenLibrary: ol,
 		ITunesURL:   "https://itunes.apple.com",
 		DeezerURL:   "https://api.deezer.com",
-		UserAgent:   "Matinee/" + version + " ( https://github.com/yeixio/matinee )",
+		UserAgent:   "Lusoria/" + version + " ( https://github.com/yeixio/lusoria )",
 		Client:      &http.Client{Timeout: 15 * time.Second},
 	}
 }

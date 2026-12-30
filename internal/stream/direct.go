@@ -19,7 +19,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 var mimeByExt = map[string]string{
@@ -130,7 +130,7 @@ var cgnat = netip.MustParsePrefix("100.64.0.0/10")
 
 // remoteUserAgent is sent with requests for remote media. Podcast hosts
 // count listens by it.
-const remoteUserAgent = "Matinee/1.0 (+https://matinee.yeix.io)"
+const remoteUserAgent = "Lusoria/1.0 (+https://lusoria.yeix.io)"
 
 // serveRemote passes media on the internet through to the player, ranges
 // and all, so players only ever talk to the server: they don't need to
@@ -210,7 +210,7 @@ func partsList(parts []store.FilePart) (string, error) {
 		}
 	}
 	sum := sha256.Sum256([]byte(b.String()))
-	dir := filepath.Join(os.TempDir(), "matinee-parts")
+	dir := filepath.Join(os.TempDir(), "lusoria-parts")
 	path := filepath.Join(dir, hex.EncodeToString(sum[:12])+".ffconcat")
 	if _, err := os.Stat(path); err == nil {
 		return path, nil

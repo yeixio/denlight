@@ -1,7 +1,7 @@
 import type { FoundSubtitle } from '../api'
 
 // Languages to look for subtitles in, as BCP 47 tags the server turns into
-// OpenSubtitles' codes: the ones Matinee speaks, and other common ones.
+// OpenSubtitles' codes: the ones Lusoria speaks, and other common ones.
 // prettier-ignore
 export const searchLanguages = [
   'en', 'es', 'es-419', 'fr', 'de', 'it', 'pt-BR', 'pt', 'nl', 'pl', 'sv', 'no', 'da', 'fi', 'is', 'cs', 'sk', 'sl', 'hr', 'sr', 'bg',

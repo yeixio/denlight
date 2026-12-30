@@ -15,7 +15,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/yeixio/matinee/internal/subsync"
+	"github.com/yeixio/lusoria/internal/subsync"
 )
 
 // ASS/SSA subtitles carry more than words: where each line goes, fonts

@@ -1,7 +1,7 @@
 # Writing plugins
 
-The guide to writing Matinee plugins is on the website:
-**[matinee.yeix.io/docs/plugins/overview](https://matinee.yeix.io/docs/plugins/overview/)**.
+The guide to writing Lusoria plugins is on the website:
+**[lusoria.yeix.io/docs/plugins/overview](https://lusoria.yeix.io/docs/plugins/overview/)**.
 Its pages live in [guide/plugins](guide/plugins):
 
 - [How plugins work](guide/plugins/overview.md)
@@ -12,7 +12,7 @@ Its pages live in [guide/plugins](guide/plugins):
 - [Testing and debugging](guide/plugins/testing.md)
 - [Publishing](guide/plugins/publishing.md)
 
-The SDK is [pluginsdk](../pluginsdk), the `matinee-plugin` tool is
-[cmd/matinee-plugin](../cmd/matinee-plugin), and
+The SDK is [pluginsdk](../pluginsdk), the `lusoria-plugin` tool is
+[cmd/lusoria-plugin](../cmd/lusoria-plugin), and
 [pluginsdk/examples/stories](../pluginsdk/examples/stories) is a small
 complete plugin.

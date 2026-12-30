@@ -14,12 +14,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/hwaccel"
-	"github.com/yeixio/matinee/internal/metadata"
-	"github.com/yeixio/matinee/internal/remote"
-	"github.com/yeixio/matinee/internal/scan"
-	"github.com/yeixio/matinee/internal/stream"
-	"github.com/yeixio/matinee/internal/tz"
+	"github.com/yeixio/lusoria/internal/hwaccel"
+	"github.com/yeixio/lusoria/internal/metadata"
+	"github.com/yeixio/lusoria/internal/remote"
+	"github.com/yeixio/lusoria/internal/scan"
+	"github.com/yeixio/lusoria/internal/stream"
+	"github.com/yeixio/lusoria/internal/tz"
 )
 
 // Devices on the home network can browse and play without signing in,
@@ -39,7 +39,7 @@ import (
 //   - Requests to the remote access port (see remote.go) never count. Some
 //     routers make forwarded connections look like they come from the
 //     router itself.
-//   - With a separate home listener (MATINEE_HOME_ADDR, which the Helm
+//   - With a separate home listener (LUSORIA_HOME_ADDR, which the Helm
 //     chart opens as a host port on the node), only requests to that
 //     listener count, never ones to the main address.
 
@@ -99,7 +99,7 @@ func directFromPrivateNetwork(r *http.Request) bool {
 // homeAccess reports whether a request may use the guest account.
 func (s *Server) homeAccess(r *http.Request) (bool, error) {
 	// Not for a page from somewhere else, such as a website open at home,
-	// unless it's one of the Matinee apps (cors.go).
+	// unless it's one of the Lusoria apps (cors.go).
 	if !s.fromHome(r) || fromWebsite(r) {
 		return false, nil
 	}
@@ -207,9 +207,9 @@ type serverSettings struct {
 	// when asked; 0 asks the router.
 	RemoteForwardedPort int `json:"remoteForwardedPort"`
 	// Remote says how remote access is doing; nil when this server can't
-	// offer it (MATINEE_REMOTE_ADDR=off). It can't be changed.
+	// offer it (LUSORIA_REMOTE_ADDR=off). It can't be changed.
 	Remote *remote.Status `json:"remote,omitempty"`
-	// PublicURL is the address set with MATINEE_PUBLIC_URL, which the apps
+	// PublicURL is the address set with LUSORIA_PUBLIC_URL, which the apps
 	// use away from home instead. It can't be changed here.
 	PublicURL string `json:"publicURL,omitempty"`
 	// PublicURLHomeOnly means PublicURL's name doesn't resolve to a public
@@ -223,10 +223,10 @@ type serverSettings struct {
 	LibraryWatch scan.WatchMode `json:"libraryWatch"`
 	// WatchPollSeconds is how often polled folders (on network shares, or
 	// all of them in poll mode) are checked for new files;
-	// MATINEE_WATCH_POLL_INTERVAL until an admin changes it.
+	// LUSORIA_WATCH_POLL_INTERVAL until an admin changes it.
 	WatchPollSeconds int `json:"watchPollSeconds"`
 	// ScanIntervalSeconds is how often every library is rescanned in full,
-	// 0 for never; MATINEE_SCAN_INTERVAL until an admin changes it.
+	// 0 for never; LUSORIA_SCAN_INTERVAL until an admin changes it.
 	// NextScan is when the next one starts (milliseconds), absent when
 	// they're off.
 	ScanIntervalSeconds int   `json:"scanIntervalSeconds"`

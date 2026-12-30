@@ -71,7 +71,7 @@ export function pickVersion(versions: Version[], o: PickOptions): Version | unde
   return versions[best]
 }
 
-const storageKey = (titleId: number) => `matinee.version.${titleId}`
+const storageKey = (titleId: number) => `lusoria.version.${titleId}`
 
 /** chosenVersion is the version picked for a title on this browser, if any. */
 export function chosenVersion(titleId: number, versions: Version[]): Version | undefined {

@@ -14,7 +14,7 @@ import { Hero, Overview } from './MusicItem'
 const PAGE = 50
 
 type Order = 'newest' | 'oldest'
-const orderKey = (show: number) => `matinee.podcasts.order.${show}`
+const orderKey = (show: number) => `lusoria.podcasts.order.${show}`
 
 // Which way round a show's episodes are listed, kept per show on this
 // browser: oldest first suits a show told in order.

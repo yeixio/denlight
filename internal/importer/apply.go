@@ -9,31 +9,31 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // maxPosterBytes is the largest poster brought over, as for covers an
 // admin uploads.
 const maxPosterBytes = 20 << 20
 
-// Plan is a snapshot matched to Matinee's files with a set of path changes.
+// Plan is a snapshot matched to Lusoria's files with a set of path changes.
 type Plan struct {
 	snap    *Snapshot
 	Changes []PathChange
-	// leaves maps the other server's item to Matinee's files for it.
+	// leaves maps the other server's item to Lusoria's files for it.
 	leaves map[int64][]store.FileRef
-	// containers maps its shows, seasons, artists and albums to Matinee's.
+	// containers maps its shows, seasons, artists and albums to Lusoria's.
 	containers map[int64]container
 	byGUID     map[string][]int64
-	// Files counts the other server's files, and Matched the ones Matinee has.
+	// Files counts the other server's files, and Matched the ones Lusoria has.
 	Files, Matched int
-	// Unmatched lists a few files Matinee doesn't have, as examples.
+	// Unmatched lists a few files Lusoria doesn't have, as examples.
 	Unmatched []string
 	// Suggested are path changes that would match more files.
 	Suggested []PathChange
 }
 
-// NewPlan matches a snapshot's files to Matinee's.
+// NewPlan matches a snapshot's files to Lusoria's.
 func NewPlan(snap *Snapshot, files []store.FileRef, changes []PathChange) *Plan {
 	known := make(map[string]store.FileRef, len(files))
 	byName := map[string][]string{}
@@ -64,7 +64,7 @@ func NewPlan(snap *Snapshot, files []store.FileRef, changes []PathChange) *Plan 
 			}
 			p.Matched++
 			p.leaves[id] = append(p.leaves[id], ref)
-			// The file's season and show (or album and artist) are Matinee's
+			// The file's season and show (or album and artist) are Lusoria's
 			// season and show for the other server's.
 			if parent := snap.Items[snap.Items[id].ParentID]; parent != nil && ref.ParentID != 0 {
 				if _, ok := p.containers[parent.ID]; !ok {
@@ -89,8 +89,8 @@ type container struct {
 	kind string
 }
 
-// rated lists Matinee's items for one of the other server's that can be
-// rated: not an audiobook's parts, which Matinee rates as the book.
+// rated lists Lusoria's items for one of the other server's that can be
+// rated: not an audiobook's parts, which Lusoria rates as the book.
 func (p *Plan) rated(id int64) []int64 {
 	var out []int64
 	for _, r := range p.leaves[id] {
@@ -104,7 +104,7 @@ func (p *Plan) rated(id int64) []int64 {
 	return out
 }
 
-// targets lists Matinee's items for one of the other server's.
+// targets lists Lusoria's items for one of the other server's.
 func (p *Plan) targets(id int64) []int64 {
 	if refs, ok := p.leaves[id]; ok {
 		out := make([]int64, len(refs))
@@ -120,13 +120,13 @@ func (p *Plan) targets(id int64) []int64 {
 }
 
 // AccountSummary is how much one account watched there, and how much of it
-// Matinee has.
+// Lusoria has.
 type AccountSummary struct {
 	Account
 	Watched    int `json:"watched"`
 	InProgress int `json:"inProgress"`
 	Rated      int `json:"rated"`
-	Found      int `json:"found"` // of those watched, on Matinee
+	Found      int `json:"found"` // of those watched, on Lusoria
 }
 
 // Accounts sums up each account's history.
@@ -163,7 +163,7 @@ func (p *Plan) Accounts() []AccountSummary {
 	return out
 }
 
-// Collections counts the collections with something Matinee has.
+// Collections counts the collections with something Lusoria has.
 func (p *Plan) Collections() int {
 	n := 0
 	for _, c := range p.snap.Collections {
@@ -185,7 +185,7 @@ type poster struct {
 	target int64
 }
 
-// posters finds the posters someone uploaded there, for items Matinee has.
+// posters finds the posters someone uploaded there, for items Lusoria has.
 func (p *Plan) posters() []poster {
 	if p.snap.Location.DataDir == "" {
 		return nil
@@ -238,7 +238,7 @@ func (p *Plan) Posters() int { return len(p.posters()) }
 
 // Options say what an import brings over, and for whom.
 type Options struct {
-	// Accounts maps the other server's accounts to Matinee's accounts or
+	// Accounts maps the other server's accounts to Lusoria's accounts or
 	// profiles; accounts left out are skipped.
 	Accounts    map[int64]int64
 	Watched     bool
@@ -253,7 +253,7 @@ type Options struct {
 type Result struct {
 	Watched         int `json:"watched"`         // marked watched
 	InProgress      int `json:"inProgress"`      // given a place to resume from
-	Kept            int `json:"kept"`            // left alone: watched more recently on Matinee
+	Kept            int `json:"kept"`            // left alone: watched more recently on Lusoria
 	Collections     int `json:"collections"`     // made or added to
 	CollectionItems int `json:"collectionItems"` // titles put in them
 	Posters         int `json:"posters"`
@@ -266,7 +266,7 @@ type bookView struct {
 }
 
 // Apply brings the history, collections and posters over. Places and
-// watched marks only replace Matinee's own when the other server's are
+// watched marks only replace Lusoria's own when the other server's are
 // newer, so running an import again, or after watching here, loses nothing.
 func (p *Plan) Apply(ctx context.Context, s *store.Store, o Options) (Result, error) {
 	var res Result
@@ -309,7 +309,7 @@ func (p *Plan) Apply(ctx context.Context, s *store.Store, o Options) (Result, er
 		}
 		at := v.LastViewed
 		if at <= 0 {
-			at = 1 // unknown: older than anything on Matinee
+			at = 1 // unknown: older than anything on Lusoria
 		}
 		for _, id := range p.byGUID[v.GUID] {
 			for _, ref := range p.leaves[id] {
@@ -414,7 +414,7 @@ func (p *Plan) Apply(ctx context.Context, s *store.Store, o Options) (Result, er
 	return res, nil
 }
 
-// rate gives Matinee's items for a record the account's rating, out of 10
+// rate gives Lusoria's items for a record the account's rating, out of 10
 // in whole half stars, unless they were rated here more recently.
 func (p *Plan) rate(ctx context.Context, s *store.Store, user int64, v View, res *Result) error {
 	r := int(math.Round(v.Rating))

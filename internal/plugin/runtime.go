@@ -144,7 +144,7 @@ func (r *runtime) instantiate(ctx context.Context, p *Plugin, mounts []mount) (*
 		WithRandSource(rand.Reader).
 		WithArgs(p.ID).
 		WithEnv("LUSORIA_PLUGIN", p.ID).
-		WithEnv("MATINEE_PLUGIN", p.ID)
+		WithEnv("LUSORIA_PLUGIN", p.ID)
 	ictx, cancel := context.WithTimeout(context.WithValue(ctx, instanceKey{}, in), callTimeout)
 	defer cancel()
 	mod, err := r.rt.InstantiateModule(ictx, p.compiled, cfg)
@@ -321,7 +321,7 @@ func (r *runtime) fetch(ctx context.Context, p *Plugin, req fetchRequest) fetchR
 		hreq.Header.Set(k, v)
 	}
 	if hreq.Header.Get("User-Agent") == "" {
-		hreq.Header.Set("User-Agent", "Matinee plugin "+p.ID+"/"+p.Version)
+		hreq.Header.Set("User-Agent", "Lusoria plugin "+p.ID+"/"+p.Version)
 	}
 	hres, err := r.client.Do(hreq)
 	if err != nil {

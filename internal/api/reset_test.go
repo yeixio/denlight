@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/tz"
+	"github.com/yeixio/lusoria/internal/tz"
 )
 
 func TestResetSettings(t *testing.T) {

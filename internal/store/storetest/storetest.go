@@ -1,5 +1,5 @@
 // Package storetest opens a throwaway database for tests: in-memory SQLite by
-// default, or a fresh PostgreSQL database when MATINEE_TEST_DATABASE_URL is set.
+// default, or a fresh PostgreSQL database when LUSORIA_TEST_DATABASE_URL is set.
 package storetest
 
 import (
@@ -11,14 +11,14 @@ import (
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 
-	"github.com/yeixio/matinee/internal/envvar"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/envvar"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 func Open(t *testing.T) *store.Store {
 	t.Helper()
 	dsn := ":memory:"
-	if admin := envvar.Get("MATINEE_TEST_DATABASE_URL"); admin != "" {
+	if admin := envvar.Get("LUSORIA_TEST_DATABASE_URL"); admin != "" {
 		dsn = freshPostgres(t, admin)
 	}
 	st, err := store.Open(dsn)
@@ -33,7 +33,7 @@ func freshPostgres(t *testing.T, admin string) string {
 	t.Helper()
 	b := make([]byte, 6)
 	rand.Read(b)
-	name := "matinee_test_" + hex.EncodeToString(b)
+	name := "lusoria_test_" + hex.EncodeToString(b)
 	conn, err := sql.Open("pgx", admin)
 	if err != nil {
 		t.Fatal(err)

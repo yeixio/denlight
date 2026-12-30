@@ -7,7 +7,7 @@ import { FindSubtitles } from './FindSubtitles'
 import { defaultSubtitles, subtitleLook, TIMING_STEP, type SubtitlePrefs } from './subtitlePrefs'
 import { activeCues, spans, type Cue } from './vtt'
 
-const prefKey = 'matinee.subtitles'
+const prefKey = 'lusoria.subtitles'
 
 // The viewer's last choice: a language code, "" for a track without one, or "off".
 export function savedPreference(): string | null {

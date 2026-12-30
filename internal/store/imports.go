@@ -2,9 +2,9 @@ package store
 
 import "context"
 
-// FileRef is a file Matinee knows and the two items above it (a season and
+// FileRef is a file Lusoria knows and the two items above it (a season and
 // show, an album and artist, a book and author), for matching another
-// server's records to Matinee's items by path (see the importer package).
+// server's records to Lusoria's items by path (see the importer package).
 type FileRef struct {
 	ID              int64
 	Path            string

@@ -308,7 +308,7 @@ func (s *session) candidates(ctx context.Context, ours []string) ([]remoteCandid
 	}
 	var theirs []remoteCandidate
 	if err := json.Unmarshal([]byte(raw), &theirs); err != nil {
-		return nil, errors.New("the Xbox sent addresses Matinee can't read")
+		return nil, errors.New("the Xbox sent addresses Lusoria can't read")
 	}
 	return theirs, nil
 }

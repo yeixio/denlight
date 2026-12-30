@@ -28,7 +28,7 @@ export function themeCSS(t: Theme): string {
 
 // The applied theme is kept so index.html can put it on before the first
 // paint, without a flash of the default look.
-const storageKey = 'matinee-theme'
+const storageKey = 'lusoria-theme'
 
 export function applyTheme(t: Theme) {
   const css = themeCSS(t)

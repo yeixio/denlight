@@ -315,8 +315,8 @@
       "name": "Světlý",
       "description": "Teplá papírová bílá s korálovou, do světlé místnosti."
     },
-    "matinee": {
-      "name": "Matinee",
+    "lusoria": {
+      "name": "Lusoria",
       "description": "Teplé divadelní šero s korálovým akcentem. Vzhled domu."
     },
     "sci-fi": {
@@ -483,7 +483,7 @@
     "instrumental": "Instrumentální",
     "lyricsFromLrclib": "Text z LRCLIB",
     "gapless": "Přehrávat bez mezer",
-    "gaplessHeard": "Matinee slyšel, že tyto skladby na sebe navazují, takže hrají bez mezer.",
+    "gaplessHeard": "Lusoria slyšel, že tyto skladby na sebe navazují, takže hrají bez mezer.",
     "gaplessOn": "Hraje bez mezer",
     "gaplessOff": "Hraje s mezerami mezi skladbami"
   },
@@ -647,7 +647,7 @@
     "intro": "Sledujte to s přáteli nebo rodinou na jiných zařízeních. Přehrávání, pauza i přeskakování zůstávají pro všechny sladěné.",
     "start": "Začít sledovat společně",
     "share": "Pošlete tento kód nebo odkaz těm, kdo se připojí.",
-    "shareText": "Sleduj se mnou v Matinee, kód {{code}}",
+    "shareText": "Sleduj se mnou v Lusoria, kód {{code}}",
     "copyLink": "Kopírovat odkaz",
     "copied": "Zkopírováno",
     "watchingWith_one": "Sledujete společně: {{count}} osoba",
@@ -743,7 +743,7 @@
   "why": {
     "title": "Proč se načítalo",
     "slowDisk": "Váš server teď čte tento soubor pomalu (jeden kousek trval {{seconds}} s), jako u vytíženého síťového disku. Obvykle to dožene sám.",
-    "slowConvert": "Váš server nestíhá převádět toto video dost rychle na plynulé přehrávání (zvládá {{speed}}× rychlost). Pozastavte na minutu, ať získá náskok, nebo zvolte nižší kvalitu. Příště Matinee začne s lehčí verzí.",
+    "slowConvert": "Váš server nestíhá převádět toto video dost rychle na plynulé přehrávání (zvládá {{speed}}× rychlost). Pozastavte na minutu, ať získá náskok, nebo zvolte nižší kvalitu. Příště Lusoria začne s lehčí verzí.",
     "slowConnection": "Vaše připojení k serveru je teď na toto video příliš pomalé ({{have}} Mb/s, potřeba je {{need}} Mb/s). Zvolte nižší kvalitu nebo se přesuňte blíž k Wi-Fi.",
     "unknown": "Server i připojení vypadaly v pořádku, síť asi na chvíli vypadla. Přehrávání by mělo pokračovat samo.",
     "noSpace": "Vašemu serveru došlo místo na převod tohoto videa. Požádejte toho, kdo ho spravuje, o uvolnění místa na disku.",

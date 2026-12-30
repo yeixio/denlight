@@ -59,7 +59,7 @@ const sun = (w, h, x, y, r, core, halo) =>
   `<defs>${glow('halo', halo)}</defs><circle cx="${x * w}" cy="${y * h}" r="${r * Math.min(w, h) * 3}" fill="url(#halo)"/><circle cx="${x * w}" cy="${y * h}" r="${r * Math.min(w, h)}" fill="${core}"/>`
 
 const scenes = {
-  // The Long Matinee: a lighthouse on an island at dusk, its beam across the sea.
+  // The Long Lusoria: a lighthouse on an island at dusk, its beam across the sea.
   101: (w, h) => {
     const m = Math.min(w, h)
     const lx = w * 0.3

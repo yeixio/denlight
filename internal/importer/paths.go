@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-// PathChange turns the start of the other server's paths into Matinee's:
+// PathChange turns the start of the other server's paths into Lusoria's:
 // the same share may be /data/movies to one and /mnt/media/movies to the
 // other.
 type PathChange struct {
@@ -44,7 +44,7 @@ func under(p, from string) (int, bool) {
 }
 
 // MapPath applies the change with the longest matching start, and writes
-// the rest of the path with the separators Matinee's side uses.
+// the rest of the path with the separators Lusoria's side uses.
 func MapPath(p string, changes []PathChange) string {
 	best, n := -1, 0
 	for i, c := range changes {
@@ -113,7 +113,7 @@ func splitPath(p string) []string {
 }
 
 // SuggestChanges looks at the files that don't match and finds the path
-// changes that would match them: a Matinee file with the same name and the
+// changes that would match them: a Lusoria file with the same name and the
 // same folders above it, up to where the two paths differ. It returns the
 // changes that each find at least two files (or one, when that's all there
 // is), most files first.

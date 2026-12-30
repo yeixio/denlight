@@ -18,7 +18,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // A player being abused (seeking back and forth as fast as the remote

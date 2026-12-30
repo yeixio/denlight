@@ -10,9 +10,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/auth"
-	"github.com/yeixio/matinee/internal/rating"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/auth"
+	"github.com/yeixio/lusoria/internal/rating"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Profiles let people who share a sign-in, or the home network's guest

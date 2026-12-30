@@ -14,9 +14,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/matinee/internal/gamedat"
-	"github.com/yeixio/matinee/internal/scan"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/gamedat"
+	"github.com/yeixio/lusoria/internal/scan"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Arcade games are MAME sets: one zip (or 7z) per machine, named by MAME's

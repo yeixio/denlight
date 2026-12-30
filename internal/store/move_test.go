@@ -15,20 +15,20 @@ import (
 )
 
 // moveDSN is a new, empty database of the kind: a SQLite file, or a fresh
-// PostgreSQL database when MATINEE_TEST_DATABASE_URL is set (the test is
+// PostgreSQL database when LUSORIA_TEST_DATABASE_URL is set (the test is
 // skipped otherwise).
 func moveDSN(t *testing.T, kind string) string {
 	t.Helper()
 	if kind == "sqlite" {
-		return filepath.Join(t.TempDir(), "matinee.db")
+		return filepath.Join(t.TempDir(), "lusoria.db")
 	}
-	admin := os.Getenv("MATINEE_TEST_DATABASE_URL")
+	admin := os.Getenv("LUSORIA_TEST_DATABASE_URL")
 	if admin == "" {
-		t.Skip("MATINEE_TEST_DATABASE_URL isn't set")
+		t.Skip("LUSORIA_TEST_DATABASE_URL isn't set")
 	}
 	b := make([]byte, 6)
 	rand.Read(b)
-	name := "matinee_move_" + hex.EncodeToString(b)
+	name := "lusoria_move_" + hex.EncodeToString(b)
 	conn, err := sql.Open("pgx", admin)
 	if err != nil {
 		t.Fatal(err)
@@ -253,10 +253,10 @@ func TestMoveRefuses(t *testing.T) {
 	if err := s.CheckMoveTarget(ctx, t.TempDir()); err == nil || !strings.Contains(err.Error(), "folder") {
 		t.Errorf("folder: %v", err)
 	}
-	if err := s.CheckMoveTarget(ctx, "matinee.db"); err == nil {
+	if err := s.CheckMoveTarget(ctx, "lusoria.db"); err == nil {
 		t.Error("a relative path was taken")
 	}
-	if err := s.CheckMoveTarget(ctx, "postgres://matinee:x@127.0.0.1:1/matinee?connect_timeout=1"); err == nil || !strings.Contains(err.Error(), "reach") {
+	if err := s.CheckMoveTarget(ctx, "postgres://lusoria:x@127.0.0.1:1/lusoria?connect_timeout=1"); err == nil || !strings.Contains(err.Error(), "reach") {
 		t.Errorf("unreachable: %v", err)
 	}
 }
@@ -282,10 +282,10 @@ func TestMoveFailureLeavesNothing(t *testing.T) {
 }
 
 func TestDescribe(t *testing.T) {
-	if got := Describe("postgres://matinee:secret@tower:5432/matinee?sslmode=disable"); strings.Contains(got, "secret") || !strings.Contains(got, "tower:5432/matinee") {
+	if got := Describe("postgres://lusoria:secret@tower:5432/lusoria?sslmode=disable"); strings.Contains(got, "secret") || !strings.Contains(got, "tower:5432/lusoria") {
 		t.Errorf("describe = %q", got)
 	}
-	if got := Describe("/data/matinee.db"); got != "/data/matinee.db" {
+	if got := Describe("/data/lusoria.db"); got != "/data/lusoria.db" {
 		t.Errorf("describe = %q", got)
 	}
 }

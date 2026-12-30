@@ -6,21 +6,21 @@ sidebar:
   order: 5
 ---
 
-With the iPhone app, Matinee shows up in CarPlay with your music and audiobooks. You can browse and play from the car's screen, and use the car's buttons or the steering wheel to pause and skip. Videos never play in the car.
+With the iPhone app, Lusoria shows up in CarPlay with your music and audiobooks. You can browse and play from the car's screen, and use the car's buttons or the steering wheel to pause and skip. Videos never play in the car.
 
 This needs the iPhone app version 1.0.16 or later, signed in to your server. There's nothing to set up on the server.
 
 ## Getting started
 
-1. Sign in to your server in the Matinee app on your iPhone. The car uses the same server and the same account, or the profile you picked. Signing in again isn't needed for the car.
+1. Sign in to your server in the Lusoria app on your iPhone. The car uses the same server and the same account, or the profile you picked. Signing in again isn't needed for the car.
 2. Connect your iPhone to the car, by cable or wirelessly.
-3. Tap **Matinee** on the CarPlay home screen.
+3. Tap **Lusoria** on the CarPlay home screen.
 
-Your iPhone can stay in your pocket with the app closed: CarPlay starts Matinee by itself, and finds your server on its own, at home or away (see [Watching away from home](/docs/server/remote-access/)). If you watch at home without signing in, as the shared Home account, sign in on the iPhone first: the Home account only works on your home network.
+Your iPhone can stay in your pocket with the app closed: CarPlay starts Lusoria by itself, and finds your server on its own, at home or away (see [Watching away from home](/docs/server/remote-access/)). If you watch at home without signing in, as the shared Home account, sign in on the iPhone first: the Home account only works on your home network.
 
 ## What's in the car
 
-Matinee has up to four tabs along the top of the car's screen:
+Lusoria has up to four tabs along the top of the car's screen:
 
 - **Listen now**: the books you're partway through, then the albums you've played lately.
 - **Music**: **Shuffle all**, your **Playlists**, every **Artist** and **Album**, and the albums added lately. Pick an album to see its songs; pick a song to play the album from there. Pick a playlist to play it from the top. Playlists need app version 1.0.19 or later.
@@ -34,7 +34,7 @@ Matinee has up to four tabs along the top of the car's screen:
 Cars show four tabs at most. With music, audiobooks, podcasts and downloads all there, the **Downloads** tab makes room: your downloads still play from the other tabs, marked as downloaded, and the tab comes back when the car has no signal. Episodes you downloaded on the iPhone play in the car too.
 <!-- /since -->
 
-Picking something opens CarPlay's **Now Playing** screen, with the cover, the time and the buttons. Tap **Now Playing** on the CarPlay home screen or in Matinee to get back to it.
+Picking something opens CarPlay's **Now Playing** screen, with the cover, the time and the buttons. Tap **Now Playing** on the CarPlay home screen or in Lusoria to get back to it.
 
 ## Listening to a book
 
@@ -52,14 +52,14 @@ An episode plays like a book: it starts where you left off on any device, with t
 
 The car and the iPhone share one player. If music is playing on the iPhone when you get in, the car shows it and its buttons control it. With the app open on the iPhone, what you pick in the car plays there too, so the iPhone shows the same song or book.
 
-If the server restarts, or the car loses its connection for a while, Matinee keeps trying for a few minutes and picks up where it was. Downloads play without the server at all.
+If the server restarts, or the car loses its connection for a while, Lusoria keeps trying for a few minutes and picks up where it was. Downloads play without the server at all.
 
 ### With no signal
 
-Where the car has no connection, Matinee still shows the lists you've opened on this drive, with what needs your server greyed out. Your downloads stay playable. When the signal comes back, the lists fill in again by themselves.
+Where the car has no connection, Lusoria still shows the lists you've opened on this drive, with what needs your server greyed out. Your downloads stay playable. When the signal comes back, the lists fill in again by themselves.
 
 ## Something isn't working
 
-- **"Open Matinee on your phone and sign in"**: the iPhone app isn't signed in, or it's using the Home account away from home. Sign in on the iPhone; the car picks it up by itself.
+- **"Open Lusoria on your phone and sign in"**: the iPhone app isn't signed in, or it's using the Home account away from home. Sign in on the iPhone; the car picks it up by itself.
 - **"Can't reach the server"**: the car can't reach your server from where it is. Tap **Try again**, check that the server can be reached away from home, or play your downloads.
-- **Matinee isn't on the CarPlay home screen**: update the app to the latest version from the App Store. On the iPhone, open **Settings → General → CarPlay**, pick your car and check that Matinee isn't hidden.
+- **Lusoria isn't on the CarPlay home screen**: update the app to the latest version from the App Store. On the iPhone, open **Settings → General → CarPlay**, pick your car and check that Lusoria isn't hidden.

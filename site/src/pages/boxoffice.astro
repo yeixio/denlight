@@ -1,7 +1,7 @@
 ---
 // The Box Office page: what Box Office (github.com/yeixio/boxoffice) is and how
-// it works with Matinee. Box Office has no website of its own, so this is the
-// page search engines and Matinee's visitors find it by. Keep it in step with
+// it works with Lusoria. Box Office has no website of its own, so this is the
+// page search engines and Lusoria's visitors find it by. Keep it in step with
 // Box Office's README; the screenshots are copied from its docs/images.
 import '@fontsource-variable/inter'
 import '@fontsource-variable/fraunces'
@@ -15,11 +15,11 @@ import requests from '../assets/boxoffice/requests.webp'
 
 const base = import.meta.env.BASE_URL
 const github = 'https://github.com/yeixio/boxoffice'
-const matinee = 'https://github.com/yeixio/matinee'
+const lusoria = 'https://github.com/yeixio/lusoria'
 // Every release's build has this page; only the one at the root is for search.
 const url = new URL('/boxoffice/', Astro.site).href
 const description =
-  'Box Office is a free, open source, self-hosted manager for your movie and TV library: one app in place of Radarr, Sonarr and NZBGet, made to work with Matinee.'
+  'Box Office is a free, open source, self-hosted manager for your movie and TV library: one app in place of Radarr, Sonarr and NZBGet, made to work with Lusoria.'
 
 const features = [
   {
@@ -42,17 +42,17 @@ const features = [
   },
   {
     title: 'Requests from family and friends',
-    body: 'Box Office has its own request site, in place of Overseerr. People sign in with their Matinee account, ask for a movie or show, and follow it from waiting for approval to ready to watch.',
+    body: 'Box Office has its own request site, in place of Overseerr. People sign in with their Lusoria account, ask for a movie or show, and follow it from waiting for approval to ready to watch.',
     image: requests,
     alt: 'Requests from the request site waiting for approval in Box Office',
   },
 ]
 
 const together = [
-  ['One connection', 'In Matinee, open Settings, then Add-ons, and connect Box Office. Matinee finds it on your network by itself in most setups.'],
-  ['Requests and coming soon', 'People ask for movies and shows in Matinee’s web player and apps, an admin approves, and Box Office finds them.'],
-  ['Problems fix themselves', 'When someone reports a wrong movie, the wrong language, or broken picture or sound in Matinee, Box Office blocks that copy and gets another.'],
-  ['Notifications', 'Matinee tells the person who asked when their title is found and when it’s ready to watch.'],
+  ['One connection', 'In Lusoria, open Settings, then Add-ons, and connect Box Office. Lusoria finds it on your network by itself in most setups.'],
+  ['Requests and coming soon', 'People ask for movies and shows in Lusoria’s web player and apps, an admin approves, and Box Office finds them.'],
+  ['Problems fix themselves', 'When someone reports a wrong movie, the wrong language, or broken picture or sound in Lusoria, Box Office blocks that copy and gets another.'],
+  ['Notifications', 'Lusoria tells the person who asked when their title is found and when it’s ready to watch.'],
 ]
 
 const structuredData = {
@@ -74,12 +74,12 @@ const structuredData = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Box Office: one app in place of Radarr, Sonarr and NZBGet | Matinee</title>
+    <title>Box Office: one app in place of Radarr, Sonarr and NZBGet | Lusoria</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
     {base !== '/' && <meta name="robots" content="noindex, follow" />}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Matinee" />
+    <meta property="og:site_name" content="Lusoria" />
     <meta property="og:title" content="Box Office: a self-hosted manager for your movie and TV library" />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
@@ -93,11 +93,11 @@ const structuredData = {
     <main>
       <section class="hero">
         <p class="eyebrow">Free, open source, self-hosted</p>
-        <h1>Box Office gets them.<br /><em>Matinee plays them.</em></h1>
+        <h1>Box Office gets them.<br /><em>Lusoria plays them.</em></h1>
         <p class="lede">
           Box Office is a manager for your own movie and TV library: one app in place of Radarr, Sonarr and NZBGet. It
           keeps track of what you have and what you're waiting for, downloads from the Usenet services you connect it
-          to, checks each file, and files it into tidy folders that Matinee, Plex or Jellyfin can play.
+          to, checks each file, and files it into tidy folders that Lusoria, Plex or Jellyfin can play.
         </p>
         <div class="ctas">
           <a class="button primary" href={`${github}#try-it-in-one-line`}>Try Box Office</a>
@@ -122,9 +122,9 @@ const structuredData = {
       </section>
 
       <section class="together">
-        <h2>Better with Matinee</h2>
+        <h2>Better with Lusoria</h2>
         <p class="lede">
-          Box Office works on its own, and it's built to sit next to Matinee. The guide has{' '}
+          Box Office works on its own, and it's built to sit next to Lusoria. The guide has{' '}
           <a href={`${base}docs/server/radarr-and-sonarr/#box-office`}>how to connect them</a>.
         </p>
         <div class="pairs">
@@ -160,10 +160,10 @@ const structuredData = {
     </main>
 
     <footer>
-      <span>Box Office and Matinee are free software under the AGPL 3.0 or later.</span>
+      <span>Box Office and Lusoria are free software under the AGPL 3.0 or later.</span>
       <span>Made by <a href="https://yeix.io">Yeix</a> in Juneau, Alaska.</span>
       <span>
-        <a href={`${base}docs/`}>Guide</a> · <a href={`${base}download/`}>Download</a> · <a href={github}>Box Office on GitHub</a> · <a href={matinee}>Matinee on GitHub</a>
+        <a href={`${base}docs/`}>Guide</a> · <a href={`${base}download/`}>Download</a> · <a href={github}>Box Office on GitHub</a> · <a href={lusoria}>Lusoria on GitHub</a>
       </span>
     </footer>
   </body>

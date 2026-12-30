@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/matinee/internal/auth"
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/version"
+	"github.com/yeixio/lusoria/internal/auth"
+	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/lusoria/internal/version"
 )
 
 // deviceCodeTTL is how long a code shown on a device stays usable.
@@ -41,11 +41,14 @@ func (s *Server) serverInfo(w http.ResponseWriter, r *http.Request) {
 	}
 	serverID, lookupURL := s.lookup(r.Context())
 	writeJSON(w, http.StatusOK, map[string]any{
+		// Still "matinee", the project's name before it was renamed:
+		// apps from before then check it. Apps since accept "lusoria" too;
+		// switch once few old ones are left (planned for mid-2027).
 		"product":    "matinee",
 		"version":    version.Version,
 		"apiVersion": APIVersion,
 		"needsSetup": n == 0,
-		"name":       cmp.Or(s.Name, "Matinee"),
+		"name":       cmp.Or(s.Name, "Lusoria"),
 		"uuid":       s.UUID,
 		// This device may browse and play without signing in.
 		"homeAccess": home,

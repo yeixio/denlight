@@ -278,7 +278,7 @@ func TestDetectWithoutHardware(t *testing.T) {
 	if _, err := m.list(t.Context(), "-encoders"); err != nil {
 		t.Skip("ffmpeg not installed")
 	}
-	t.Setenv("MATINEE_VAAPI_DEVICE", "/nonexistent/renderD128")
+	t.Setenv("LUSORIA_VAAPI_DEVICE", "/nonexistent/renderD128")
 	m.Detect(t.Context())
 	s := m.Status()
 	if s.Detecting {
@@ -351,7 +351,7 @@ func TestDetectDecodeWithoutChip(t *testing.T) {
 	if _, err := m.hwaccels(t.Context()); err != nil {
 		t.Skip("ffmpeg not installed")
 	}
-	t.Setenv("MATINEE_VAAPI_DEVICE", "/nonexistent/renderD128")
+	t.Setenv("LUSORIA_VAAPI_DEVICE", "/nonexistent/renderD128")
 	if a := m.detectDecode(t.Context(), t.TempDir()); a != nil {
 		t.Logf("found %+v", a) // a runner may really have one
 	}

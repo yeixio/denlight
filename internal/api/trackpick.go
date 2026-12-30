@@ -6,10 +6,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/yeixio/matinee/i18n"
-	"github.com/yeixio/matinee/internal/probe"
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/subtitle"
+	"github.com/yeixio/lusoria/i18n"
+	"github.com/yeixio/lusoria/internal/probe"
+	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/lusoria/internal/subtitle"
 )
 
 // Which sound and subtitle tracks a video starts with, worked out here so
@@ -18,7 +18,7 @@ import (
 //   - What the person picked for this title last time, if anything. An
 //     episode's pick carries over to the rest of its show, and a version's
 //     to the title's other versions, by language.
-//   - Else the sound in the person's language (the one Matinee shows them,
+//   - Else the sound in the person's language (the one Lusoria shows them,
 //     see languages.go), else in the title's original language, else the
 //     file's own default. Among tracks in that language, the best: Atmos or
 //     DTS:X, then the most channels, then the better format, then the
@@ -239,7 +239,7 @@ func betterSubtitle(a, b subtitle.Track) int {
 }
 
 // wantedSubtitleLanguages are the person's subtitle languages, else the
-// language Matinee shows them.
+// language Lusoria shows them.
 func wantedSubtitleLanguages(p *subtitlePrefs, appLanguage string) []string {
 	list := []string{appLanguage}
 	if p != nil && len(p.Languages) > 0 {

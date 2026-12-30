@@ -14,9 +14,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/yeixio/matinee/internal/auth"
-	"github.com/yeixio/matinee/internal/live"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/auth"
+	"github.com/yeixio/lusoria/internal/live"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Remote control and the live feed (see internal/live).

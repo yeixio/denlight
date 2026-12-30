@@ -240,8 +240,8 @@
       "name": "Terang",
       "description": "Putih kertas hangat dengan koral, untuk ruangan terang."
     },
-    "matinee": {
-      "name": "Matinee",
+    "lusoria": {
+      "name": "Lusoria",
       "description": "Gelap teater yang hangat dengan aksen koral. Tampilan khas."
     },
     "sci-fi": {
@@ -399,7 +399,7 @@
     "instrumental": "Instrumental",
     "lyricsFromLrclib": "Lirik dari LRCLIB",
     "gapless": "Putar tanpa jeda",
-    "gaplessHeard": "Matinee mendengar lagu-lagu ini menyambung satu sama lain, jadi diputar tanpa jeda.",
+    "gaplessHeard": "Lusoria mendengar lagu-lagu ini menyambung satu sama lain, jadi diputar tanpa jeda.",
     "gaplessOn": "Diputar tanpa jeda",
     "gaplessOff": "Diputar dengan jeda antar lagu"
   },
@@ -557,7 +557,7 @@
     "intro": "Tonton ini bersama teman atau keluarga di perangkat lain. Putar, jeda, dan lompat tetap sinkron untuk semua orang.",
     "start": "Mulai nonton bareng",
     "share": "Kirim kode atau tautan ini ke siapa pun yang ikut menonton.",
-    "shareText": "Nonton bareng aku di Matinee, kode {{code}}",
+    "shareText": "Nonton bareng aku di Lusoria, kode {{code}}",
     "copyLink": "Salin tautan",
     "copied": "Disalin",
     "watchingWith_other": "Nonton bareng: {{count}} orang",
@@ -647,7 +647,7 @@
   "why": {
     "title": "Mengapa terjadi buffering",
     "slowDisk": "Server Anda sedang lambat membaca file ini (satu bagian butuh {{seconds}} detik), seperti pada drive jaringan yang sibuk. Biasanya ia mengejar sendiri.",
-    "slowConvert": "Server Anda tidak bisa mengonversi video ini cukup cepat agar lancar (hanya {{speed}}× kecepatan). Jeda semenit agar ia unggul, atau pilih kualitas lebih rendah. Lain kali Matinee mulai lebih ringan.",
+    "slowConvert": "Server Anda tidak bisa mengonversi video ini cukup cepat agar lancar (hanya {{speed}}× kecepatan). Jeda semenit agar ia unggul, atau pilih kualitas lebih rendah. Lain kali Lusoria mulai lebih ringan.",
     "slowConnection": "Koneksi Anda ke server terlalu lambat untuk video ini sekarang ({{have}} Mbps, butuh {{need}} Mbps). Pilih kualitas lebih rendah, atau mendekatlah ke Wi-Fi.",
     "unknown": "Server dan koneksi tampak baik, jadi jaringan mungkin putus sesaat. Pemutaran akan lanjut sendiri.",
     "noSpace": "Server Anda kehabisan ruang untuk mengonversi video ini. Minta pengelolanya mengosongkan ruang disk.",

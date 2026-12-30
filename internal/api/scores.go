@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/matinee/internal/metadata"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/metadata"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Scores: once an admin enters an OMDb key under Settings → Content →
@@ -17,7 +17,7 @@ import (
 // metadata.FetchScores); this is the key.
 
 // SettingOMDbKey holds the OMDb key an admin entered. It wins over
-// MATINEE_OMDB_KEY.
+// LUSORIA_OMDB_KEY.
 const SettingOMDbKey = "omdb_api_key"
 
 // checkIMDbID is a title every OMDb key can look up, to check a key with.

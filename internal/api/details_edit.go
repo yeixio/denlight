@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/yeixio/matinee/internal/scan"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/scan"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Admins can edit a movie's, show's or episode's details by hand; edited

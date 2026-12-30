@@ -6,9 +6,9 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/arr"
-	"github.com/yeixio/matinee/internal/arr/arrtest"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/arr"
+	"github.com/yeixio/lusoria/internal/arr/arrtest"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 type pairingEnv struct {
@@ -47,7 +47,7 @@ func pairingSetup(t *testing.T) pairingEnv {
 	return e
 }
 
-// Radarr and Sonarr that aren't Box Office get none of it: Matinee works as
+// Radarr and Sonarr that aren't Box Office get none of it: Lusoria works as
 // it always has.
 func TestPairingNotOfferedWithoutBoxOffice(t *testing.T) {
 	e := pairingSetup(t)

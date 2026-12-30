@@ -13,9 +13,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/matinee/internal/livetv"
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/stream"
+	"github.com/yeixio/lusoria/internal/livetv"
+	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/lusoria/internal/stream"
 )
 
 // Live TV (see internal/livetv and store/livetv.go): admins add playlists of
@@ -409,7 +409,7 @@ func (s *Server) liveSourceError(w http.ResponseWriter, r *http.Request, err err
 	case errors.Is(err, livetv.ErrNotPlaylist):
 		writeError(w, http.StatusBadRequest, "that address isn't a channel playlist (M3U)")
 	case errors.Is(err, livetv.ErrNoChannels):
-		writeError(w, http.StatusBadRequest, "that playlist has no channels Matinee can play")
+		writeError(w, http.StatusBadRequest, "that playlist has no channels Lusoria can play")
 	case errors.Is(err, livetv.ErrRefreshing):
 		writeError(w, http.StatusConflict, "that source is being refreshed already")
 	case errors.As(err, &se) || err != nil:

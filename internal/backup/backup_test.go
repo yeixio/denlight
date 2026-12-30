@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 func open(t *testing.T, path string, o store.Options) *store.Store {
@@ -23,10 +23,10 @@ func open(t *testing.T, path string, o store.Options) *store.Store {
 func TestMakeListPrune(t *testing.T) {
 	dir := t.TempDir()
 	ctx := context.Background()
-	db := open(t, filepath.Join(dir, "matinee.db"), store.Options{})
+	db := open(t, filepath.Join(dir, "lusoria.db"), store.Options{})
 	defer db.Close()
 	clock := time.Date(2026, 11, 4, 5, 30, 0, 0, time.UTC)
-	m := &Manager{Store: db, Dir: filepath.Join(dir, "backups"), DBPath: filepath.Join(dir, "matinee.db"), now: func() time.Time { return clock }}
+	m := &Manager{Store: db, Dir: filepath.Join(dir, "backups"), DBPath: filepath.Join(dir, "lusoria.db"), now: func() time.Time { return clock }}
 	m.SaveSettings(ctx, Settings{EveryHours: 24, Keep: 2})
 
 	// Due at once, then not again for a day.
@@ -51,7 +51,7 @@ func TestMakeListPrune(t *testing.T) {
 	if _, err := m.Make(ctx, ReasonManual); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := m.Path("../matinee.db"); err == nil {
+	if _, err := m.Path("../lusoria.db"); err == nil {
 		t.Fatal("a path out of the folder")
 	}
 	if err := store.CheckSQLite(ctx, filepath.Join(m.Dir, list[0].Name)); err != nil {
@@ -63,7 +63,7 @@ func TestMakeListPrune(t *testing.T) {
 func TestUpgradeAndRestore(t *testing.T) {
 	dir := t.TempDir()
 	ctx := context.Background()
-	path := filepath.Join(dir, "matinee.db")
+	path := filepath.Join(dir, "lusoria.db")
 	backups := filepath.Join(dir, "backups")
 	db := open(t, path, store.Options{})
 	db.SetSetting(ctx, "marker", "before")

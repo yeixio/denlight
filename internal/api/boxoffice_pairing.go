@@ -10,12 +10,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/matinee/internal/arr"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/arr"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // More with Box Office: when Radarr or Sonarr goes to a Box Office that
-// offers them (its status's boxOfficeFeatures), Matinee adds
+// offers them (its status's boxOfficeFeatures), Lusoria adds
 //
 //   - titles coming soon, with how far their download has got and when
 //     it should be done ("progress"), shown to everyone, with Notify me;
@@ -28,7 +28,7 @@ import (
 // request setting (straight to Box Office when requests are added right
 // away, or waiting for an admin), and Settings can make them always wait
 // for an admin. Without such a Box Office none of this is offered, and
-// Matinee works as it does with Radarr and Sonarr.
+// Lusoria works as it does with Radarr and Sonarr.
 
 // settingAsksNeedApproval is "true" when editions and copies always wait
 // for an admin, whatever the request setting says. Off by default.

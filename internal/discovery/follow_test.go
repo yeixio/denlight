@@ -16,7 +16,7 @@ import (
 )
 
 // The announcement follows the server: it starts when this node serves
-// Matinee, stops when the server leaves, and starts again when it's back.
+// Lusoria, stops when the server leaves, and starts again when it's back.
 func TestFollowAnnouncesOnlyWhileServing(t *testing.T) {
 	oldReg := register
 	t.Cleanup(func() { register = oldReg })
@@ -113,11 +113,11 @@ func TestServingAt(t *testing.T) {
 		t.Fatal("missed the server at the second address")
 	}
 
-	notMatinee := httptest.NewServer(http.NotFoundHandler())
-	defer notMatinee.Close()
-	host, port = hostPort(t, notMatinee.URL)
+	notLusoria := httptest.NewServer(http.NotFoundHandler())
+	defer notLusoria.Close()
+	host, port = hostPort(t, notLusoria.URL)
 	if servingAt(context.Background(), []string{host}, port) {
-		t.Fatal("took a server without /healthz for Matinee")
+		t.Fatal("took a server without /healthz for Lusoria")
 	}
 
 	closed := httptest.NewServer(http.NotFoundHandler())

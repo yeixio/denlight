@@ -4,9 +4,9 @@ import { clearLocalSettings } from './ResetSettings'
 describe('clearLocalSettings', () => {
   it('clears this browser’s choices and keeps what’s playing and per-title fixes', () => {
     localStorage.clear()
-    for (const k of ['matinee.language', 'matinee.audioDelay', 'matinee.books.speed.3', 'matinee.audioDelay.42', 'matinee.music.3', 'matinee.subtitleTiming.42'])
+    for (const k of ['lusoria.language', 'lusoria.audioDelay', 'lusoria.books.speed.3', 'lusoria.audioDelay.42', 'lusoria.music.3', 'lusoria.subtitleTiming.42'])
       localStorage.setItem(k, '1')
     clearLocalSettings()
-    expect(Object.keys(localStorage).sort()).toEqual(['matinee.audioDelay.42', 'matinee.music.3', 'matinee.subtitleTiming.42'])
+    expect(Object.keys(localStorage).sort()).toEqual(['lusoria.audioDelay.42', 'lusoria.music.3', 'lusoria.subtitleTiming.42'])
   })
 })

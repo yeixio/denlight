@@ -14,9 +14,9 @@ import (
 	"time"
 
 	"github.com/coder/websocket"
-	"github.com/yeixio/matinee/internal/gamehost"
-	"github.com/yeixio/matinee/internal/gamelib"
-	"github.com/yeixio/matinee/internal/gamestream"
+	"github.com/yeixio/lusoria/internal/gamehost"
+	"github.com/yeixio/lusoria/internal/gamelib"
+	"github.com/yeixio/lusoria/internal/gamestream"
 )
 
 // Game streaming, first version: an admin picks a game file (or the lag
@@ -198,7 +198,7 @@ const steamPCStartTimeout = 60 * time.Second
 
 // gameHostDesktop passes on the game host's desktop, a web page showing its
 // screen where an admin signs in to Steam and installs games. It controls
-// the whole computer, so it's for admins, from Matinee's own pages only.
+// the whole computer, so it's for admins, from Lusoria's own pages only.
 func (s *Server) gameHostDesktop(w http.ResponseWriter, r *http.Request) {
 	if s.GameHost == nil {
 		writeError(w, http.StatusNotFound, "no game host is set up")

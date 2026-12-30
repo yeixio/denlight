@@ -27,7 +27,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/yeixio/matinee/internal/connect"
+	"github.com/yeixio/lusoria/internal/connect"
 )
 
 // Status is what Settings shows about remote access.
@@ -55,7 +55,7 @@ type Status struct {
 	// Findable means the connect service knows the current address, so
 	// the apps find this server even after the address changes.
 	Findable bool `json:"findable,omitempty"`
-	// Connect is the Matinee Connect subscription that pays for that;
+	// Connect is the Lusoria Connect subscription that pays for that;
 	// nil when the server uses a service that needs none.
 	Connect            *ConnectStatus `json:"connect,omitempty"`
 	CertificateExpires *time.Time     `json:"certificateExpires,omitempty"`
@@ -81,7 +81,7 @@ type Manager struct {
 	// Connect is the service the apps look this server up with; nil for
 	// none, which also rules out a port forwarded by hand.
 	Connect *connect.Client
-	// Billing is where Matinee Connect is bought, for Yeix's service;
+	// Billing is where Lusoria Connect is bought, for Yeix's service;
 	// nil for one that needs no subscription.
 	Billing *connect.Billing
 
@@ -299,11 +299,11 @@ func (m *Manager) setUp(ctx context.Context) (Status, error) {
 	r := m.router
 	if r == nil && forwarded != 0 {
 		if m.Connect == nil {
-			return st, errors.New("a port forwarded by hand needs the connect service, which this server has turned off (MATINEE_CONNECT_URL)")
+			return st, errors.New("a port forwarded by hand needs the connect service, which this server has turned off (LUSORIA_CONNECT_URL)")
 		}
 		pass := m.pass()
 		if m.needsPass() && pass == "" {
-			return st, errors.New("checking a port forwarded by hand needs Matinee Connect. Subscribe below, or turn on UPnP or NAT-PMP in the router's settings and set Router port back to asking the router")
+			return st, errors.New("checking a port forwarded by hand needs Lusoria Connect. Subscribe below, or turn on UPnP or NAT-PMP in the router's settings and set Router port back to asking the router")
 		}
 		r = &forwardedPort{ext: forwarded, internal: m.port, check: func(ctx context.Context, port int) (netip.Addr, bool, error) {
 			return m.Connect.Check(ctx, port, m.pass())
@@ -322,7 +322,7 @@ func (m *Manager) setUp(ctx context.Context) (Status, error) {
 			if m.Connect != nil {
 				msg += ", or forward port 443 to port " + strconv.Itoa(m.port) + " on this computer yourself and pick it under Router port"
 			}
-			return st, errors.New(msg + ". If Matinee runs in a container, give it the host's network")
+			return st, errors.New(msg + ". If Lusoria runs in a container, give it the host's network")
 		}
 		m.router = r
 	}

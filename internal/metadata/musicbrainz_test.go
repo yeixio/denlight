@@ -11,13 +11,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/store/storetest"
+	"github.com/yeixio/lusoria/internal/store/storetest"
 )
 
 func fakeMusicBrainz(t *testing.T) *MusicBrainz {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /ws/2/artist", func(w http.ResponseWriter, r *http.Request) {
-		if !strings.HasPrefix(r.UserAgent(), "Matinee/") {
+		if !strings.HasPrefix(r.UserAgent(), "Lusoria/") {
 			w.WriteHeader(http.StatusForbidden)
 			return
 		}

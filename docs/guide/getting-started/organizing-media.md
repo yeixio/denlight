@@ -1,11 +1,11 @@
 ---
 title: Organizing your media
-description: How to name movie, TV, music and audiobook folders and files so Matinee recognizes them, plus artwork, subtitles, trailers and extras.
+description: How to name movie, TV, music and audiobook folders and files so Lusoria recognizes them, plus artwork, subtitles, trailers and extras.
 sidebar:
   order: 3
 ---
 
-Matinee names everything from your folder and file names, then looks the titles up online. A few simple conventions get you a tidy library with the right artwork.
+Lusoria names everything from your folder and file names, then looks the titles up online. A few simple conventions get you a tidy library with the right artwork.
 
 ## Movies
 
@@ -13,10 +13,10 @@ Give each movie its own folder named `Title (Year)`, with the video inside:
 
 ```
 Movies/
-├── The Long Matinee (2024)/
-│   ├── The Long Matinee (2024).mkv
-│   ├── The Long Matinee (2024).en.srt
-│   ├── The Long Matinee (2024)-trailer.mp4
+├── The Long Lusoria (2024)/
+│   ├── The Long Lusoria (2024).mkv
+│   ├── The Long Lusoria (2024).en.srt
+│   ├── The Long Lusoria (2024)-trailer.mp4
 │   └── poster.jpg
 └── Harbor Lights (2019)/
     └── Harbor Lights (2019).mp4
@@ -46,7 +46,7 @@ The movie streams through your server, which joins the parts as it plays. Downlo
 <!-- since: v0.2.4 -->
 ## Pin a match with an id
 
-When a title keeps matching the wrong film or show, put its id in the folder or file name. Matinee then looks it up by the id instead of searching by name:
+When a title keeps matching the wrong film or show, put its id in the folder or file name. Lusoria then looks it up by the id instead of searching by name:
 
 ```
 Movies/
@@ -70,7 +70,7 @@ Radarr and Sonarr can add these to folder names for you (the `{TmdbId}`, `{ImdbI
 <!-- since: v0.2.1 -->
 ### Several versions of a movie
 
-Keep as many copies of a movie as you like in its folder, such as a 4K copy for the TV and a 1080p one for phones, or the theatrical cut next to the extended one. Matinee shows them as one movie with a version for each file. Name the cut in the file name, after the year, and Matinee shows it on the version:
+Keep as many copies of a movie as you like in its folder, such as a 4K copy for the TV and a 1080p one for phones, or the theatrical cut next to the extended one. Lusoria shows them as one movie with a version for each file. Name the cut in the file name, after the year, and Lusoria shows it on the version:
 
 ```
 Movies/
@@ -80,7 +80,7 @@ Movies/
     └── Harbor Lights (2019) {edition-Director's Cut}.mkv
 ```
 
-`{edition-…}` takes any name. Matinee also knows the usual ones written plainly, such as `Harbor Lights (2019) - Extended Edition.mkv`, `Harbor Lights (2019) [Theatrical].mkv` or `Harbor.Lights.2019.Directors.Cut.1080p.mkv`.
+`{edition-…}` takes any name. Lusoria also knows the usual ones written plainly, such as `Harbor Lights (2019) - Extended Edition.mkv`, `Harbor Lights (2019) [Theatrical].mkv` or `Harbor.Lights.2019.Directors.Cut.1080p.mkv`.
 
 Two copies of an episode in its season folder, such as `Crumb Street - S01E01 720p.mkv` and `Crumb Street - S01E01 1080p.mkv`, are versions of that episode in the same way.
 
@@ -134,19 +134,19 @@ TV/
     └── Frieren Episode 30.mkv
 ```
 
-Matinee files them under season 1 until the show is matched online, then moves each to the season it's in, looked up from TMDB. Admins can choose how a show's episodes are split into seasons: open the show, choose **Edit details**, and pick an **Episode order**:
+Lusoria files them under season 1 until the show is matched online, then moves each to the season it's in, looked up from TMDB. Admins can choose how a show's episodes are split into seasons: open the show, choose **Edit details**, and pick an **Episode order**:
 
 - **As they aired** (the default): the seasons TMDB lists for the show.
 - **DVD and Blu-ray sets**: the seasons of the disc sets, when TMDB has a DVD order for the show. Shows without one keep the aired seasons.
 - **One long season, numbered from the first**: every episode in one season, numbered as the files are.
 
-A number like `Crumb Street - 104.mkv` can mean season 1, episode 4. Matinee reads it that way when the show has no 104th episode, or when the show isn't from Japan, and as the 104th episode otherwise. Write `0104` to always mean the 104th episode. A four-digit number that looks like a year, such as `2019`, is never read as an episode.
+A number like `Crumb Street - 104.mkv` can mean season 1, episode 4. Lusoria reads it that way when the show has no 104th episode, or when the show isn't from Japan, and as the 104th episode otherwise. Write `0104` to always mean the 104th episode. A four-digit number that looks like a year, such as `2019`, is never read as an episode.
 
 Inside a season folder, `Season 2/Crumb Street - 05.mkv` is episode 5 of season 2.
 
 ### Daily shows
 
-Talk shows and the news are usually named by the day they aired. Matinee files each under a season for its year, in date order, and finds the episode online by its date:
+Talk shows and the news are usually named by the day they aired. Lusoria files each under a season for its year, in date order, and finds the episode online by its date:
 
 ```
 TV/
@@ -163,7 +163,7 @@ A file that holds two or more episodes names the first and the last: `Crumb Stre
 
 ### Shows with the same name
 
-Put the year in the show's folder name, `Crumb Street (1998)` and `Crumb Street (2021)`, and Matinee keeps them as two shows and looks each up as the one from that year. A show folder without a year joins the show it names.
+Put the year in the show's folder name, `Crumb Street (1998)` and `Crumb Street (2021)`, and Lusoria keeps them as two shows and looks each up as the one from that year. A show folder without a year joins the show it names.
 <!-- /since -->
 
 ## Music
@@ -180,7 +180,7 @@ Music/
         └── 02 Velvet Seats.flac
 ```
 
-Matinee reads the tags in your music files (artist, album, track number, title) and falls back to the folder and file names. Covers can also be embedded in the files.
+Lusoria reads the tags in your music files (artist, album, track number, title) and falls back to the folder and file names. Covers can also be embedded in the files.
 
 <!-- since: v0.1.2 -->
 ## Audiobooks
@@ -227,7 +227,7 @@ Cover names for albums and books can be in any case and can end in `.jpg`, `.jpe
 
 <!-- since: v0.2.4 -->
 
-If another tool already wrote `.nfo` files for your library, Matinee reads them after each scan and uses their title, year, description, genres, rating and artwork:
+If another tool already wrote `.nfo` files for your library, Lusoria reads them after each scan and uses their title, year, description, genres, rating and artwork:
 
 | File | Where | Used for |
 | --- | --- | --- |
@@ -237,7 +237,7 @@ If another tool already wrote `.nfo` files for your library, Matinee reads them 
 
 The cast and crew in a file's `<actor>`, `<director>`, `<writer>` and `<credits>` entries show on the title's page, each with a page of their own listing what else they're in. A photo comes from the actor's `<thumb>`, or from the `.actors` folder next to the file (`.actors/Jane_Doe.jpg`), as Kodi keeps them. An actor's `<tmdbid>` links them to the same person in titles matched online.
 
-A TMDB, IMDb or TVDB id in a movie's or show's `.nfo` file pins the match, the same as an id in its folder name. A file with only a link to the title's page works too. A show keeps the title and year of its folder, so name the folder the way you want the show called. Change an `.nfo` file and Matinee picks up the change on its next scan.
+A TMDB, IMDb or TVDB id in a movie's or show's `.nfo` file pins the match, the same as an id in its folder name. A file with only a link to the title's page works too. A show keeps the title and year of its folder, so name the folder the way you want the show called. Change an `.nfo` file and Lusoria picks up the change on its next scan.
 
 Each library has a **Details** setting in **Settings → Libraries**:
 
@@ -319,4 +319,4 @@ Commentary tracks belong inside the movie's file. Mark the track as a commentary
 
 ## Extras that confuse the scan
 
-Matinee skips hidden files and folders (starting with `.`). Keep samples and other stray videos out of library folders, or they'll show up as titles of their own.
+Lusoria skips hidden files and folders (starting with `.`). Keep samples and other stray videos out of library folders, or they'll show up as titles of their own.

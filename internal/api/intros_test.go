@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/analyze"
-	"github.com/yeixio/matinee/internal/intro"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/analyze"
+	"github.com/yeixio/lusoria/internal/intro"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // After the analysis, the server finds the intro the season's episodes

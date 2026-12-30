@@ -1,4 +1,4 @@
-// The languages Matinee can show, from the shared catalog in i18n/ at the
+// The languages Lusoria can show, from the shared catalog in i18n/ at the
 // repository root (see i18n/README.md).
 import listed from '../../../i18n/languages.json'
 

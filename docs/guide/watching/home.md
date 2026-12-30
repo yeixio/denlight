@@ -1,11 +1,11 @@
 ---
 title: Home
-description: What's on Home, how Continue watching works, and the rows Matinee builds for you.
+description: What's on Home, how Continue watching works, and the rows Lusoria builds for you.
 sidebar:
   order: 1
 ---
 
-Home is where Matinee opens. It's built for the person (or [profile](/docs/household/profiles/)) watching, so everyone in the house sees their own.
+Home is where Lusoria opens. It's built for the person (or [profile](/docs/household/profiles/)) watching, so everyone in the house sees their own.
 
 ![Home with a title featured at the top and Continue watching below](../images/home.webp)
 

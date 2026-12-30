@@ -12,8 +12,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/overseerr"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/overseerr"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Overseerr, connected by an admin, fills the Discover tab: what's trending
@@ -497,7 +497,7 @@ func (s *Server) discoverSearch(w http.ResponseWriter, r *http.Request) {
 
 // requestUser is the Overseerr user a request is made as: the one with
 // the same name as the person asking or their account, else the admin's
-// pick (the key's owner for Matinee's admins).
+// pick (the key's owner for Lusoria's admins).
 func (s *Server) requestUser(ctx context.Context, cl *overseerr.Client, c overseerr.Config, u store.User) (int, error) {
 	users, err := cached(&s.discoverCache, "users", 10*time.Minute, func(ctx context.Context) ([]overseerr.User, error) {
 		return cl.Users(ctx)

@@ -8,7 +8,7 @@
 set -euo pipefail
 
 tag="$1"
-repo="${GITHUB_REPOSITORY:-yeixio/matinee}"
+repo="${GITHUB_REPOSITORY:-yeixio/lusoria}"
 owner="${repo%%/*}"
 version="${tag#v}"
 
@@ -21,13 +21,13 @@ cat <<NOTES
 ### Install
 
 - **Docker:** \`docker pull ghcr.io/${repo}:${version}\`
-- **Kubernetes:** \`helm install matinee oci://ghcr.io/${owner}/charts/matinee --version ${version}\`
-- **Homebrew (macOS, Linux):** \`brew tap yeixio/matinee https://github.com/yeixio/matinee && brew install yeixio/matinee/matinee\`
-- **Debian, Ubuntu, Fedora, RHEL:** add the apt or dnf repository as the [README](https://github.com/${repo}#debian-and-ubuntu) shows, or install the \`.deb\` or \`.rpm\` below. Either runs Matinee as a service on port 7171.
+- **Kubernetes:** \`helm install lusoria oci://ghcr.io/${owner}/charts/lusoria --version ${version}\`
+- **Homebrew (macOS, Linux):** \`brew tap yeixio/lusoria https://github.com/yeixio/lusoria && brew install yeixio/lusoria/lusoria\`
+- **Debian, Ubuntu, Fedora, RHEL:** add the apt or dnf repository as the [README](https://github.com/${repo}#debian-and-ubuntu) shows, or install the \`.deb\` or \`.rpm\` below. Either runs Lusoria as a service on port 7171.
 NOTES
 # The Mac app is attached only when it was signed (see mac.yml).
-if [ -n "${MAC_APP:-}" ] || gh release view "$tag" -R "$repo" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx Matinee-Server.dmg; then
-  echo "- **Mac app:** download \`Matinee-Server.dmg\` below and drag Matinee Server to Applications. It runs the server from the menu bar and updates itself (macOS 13 or later)."
+if [ -n "${MAC_APP:-}" ] || gh release view "$tag" -R "$repo" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx Lusoria-Server.dmg; then
+  echo "- **Mac app:** download \`Lusoria-Server.dmg\` below and drag Lusoria Server to Applications. It runs the server from the menu bar and updates itself (macOS 13 or later)."
 fi
 cat <<NOTES
 - **Single binary:** download the archive for your system below. FFmpeg must be on the PATH.

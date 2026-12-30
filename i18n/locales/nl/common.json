@@ -265,8 +265,8 @@
       "name": "Licht",
       "description": "Warm papierwit met koraal, voor een lichte kamer."
     },
-    "matinee": {
-      "name": "Matinee",
+    "lusoria": {
+      "name": "Lusoria",
       "description": "Warm bioscoopdonker met een koraalaccent. De huisstijl."
     },
     "sci-fi": {
@@ -427,7 +427,7 @@
     "instrumental": "Instrumentaal",
     "lyricsFromLrclib": "Songtekst van LRCLIB",
     "gapless": "Zonder pauzes afspelen",
-    "gaplessHeard": "Matinee hoorde dat deze nummers in elkaar overlopen, dus ze spelen zonder pauzes.",
+    "gaplessHeard": "Lusoria hoorde dat deze nummers in elkaar overlopen, dus ze spelen zonder pauzes.",
     "gaplessOn": "Speelt zonder pauzes",
     "gaplessOff": "Speelt met pauzes tussen nummers"
   },
@@ -587,7 +587,7 @@
     "intro": "Kijk dit met vrienden of familie op andere apparaten. Afspelen, pauzeren en doorspoelen blijven voor iedereen gelijk.",
     "start": "Samen kijken starten",
     "share": "Stuur deze code of link naar wie meekijkt.",
-    "shareText": "Kijk met me mee op Matinee met code {{code}}",
+    "shareText": "Kijk met me mee op Lusoria met code {{code}}",
     "copyLink": "Link kopiëren",
     "copied": "Gekopieerd",
     "watchingWith_one": "Samen kijken: {{count}} persoon",
@@ -679,7 +679,7 @@
   "why": {
     "title": "Waarom het bufferde",
     "slowDisk": "Je server leest dit bestand nu traag (een stuk duurde {{seconds}} seconden), zoals bij een drukke netwerkschijf. Meestal haalt hij het vanzelf in.",
-    "slowConvert": "Je server kan deze video niet snel genoeg omzetten om soepel af te spelen (hij haalt {{speed}}× snelheid). Pauzeer een minuut zodat hij voorsprong krijgt, of kies een lagere kwaliteit. De volgende keer begint Matinee lichter.",
+    "slowConvert": "Je server kan deze video niet snel genoeg omzetten om soepel af te spelen (hij haalt {{speed}}× snelheid). Pauzeer een minuut zodat hij voorsprong krijgt, of kies een lagere kwaliteit. De volgende keer begint Lusoria lichter.",
     "slowConnection": "Je verbinding met de server is nu te traag voor deze video ({{have}} Mbps, en hij heeft {{need}} Mbps nodig). Kies een lagere kwaliteit of ga dichter bij de wifi zitten.",
     "unknown": "Server en verbinding zagen er goed uit, dus het netwerk viel waarschijnlijk even weg. Het gaat vanzelf verder.",
     "noSpace": "Je server heeft geen ruimte meer om deze video om te zetten. Vraag wie hem beheert om schijfruimte vrij te maken.",

@@ -11,7 +11,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/probe"
+	"github.com/yeixio/lusoria/internal/probe"
 )
 
 func times(l Lyrics) []int64 {
@@ -111,13 +111,13 @@ func lrclib(t *testing.T, handler http.HandlerFunc) (*LRCLIB, *atomic.Int32) {
 	var calls atomic.Int32
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		calls.Add(1)
-		if r.Header.Get("User-Agent") != "Matinee test" {
+		if r.Header.Get("User-Agent") != "Lusoria test" {
 			t.Errorf("user agent %q", r.Header.Get("User-Agent"))
 		}
 		handler(w, r)
 	}))
 	t.Cleanup(srv.Close)
-	return &LRCLIB{Base: srv.URL, UserAgent: "Matinee test", Dir: t.TempDir()}, &calls
+	return &LRCLIB{Base: srv.URL, UserAgent: "Lusoria test", Dir: t.TempDir()}, &calls
 }
 
 func TestFind(t *testing.T) {

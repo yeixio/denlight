@@ -17,7 +17,7 @@ import (
 
 	"github.com/fsnotify/fsnotify"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // Watching picks up new, changed and removed files a few seconds after they
@@ -32,7 +32,7 @@ import (
 //     the share from another computer never sends this machine a notification.
 //
 // Neither sees a file rewritten in place under the same name on a share, so
-// the periodic full rescan (MATINEE_SCAN_INTERVAL) stays on as the backstop.
+// the periodic full rescan (LUSORIA_SCAN_INTERVAL) stays on as the backstop.
 
 // WatchMode says how library folders are watched.
 type WatchMode string
@@ -52,7 +52,7 @@ const (
 const SettingWatch = "library_watch"
 
 // SettingWatchPoll is how often polled folders are checked, in seconds.
-// Unset, the server's MATINEE_WATCH_POLL_INTERVAL applies.
+// Unset, the server's LUSORIA_WATCH_POLL_INTERVAL applies.
 const SettingWatchPoll = "watch_poll"
 
 // How often an admin can have polled folders checked.

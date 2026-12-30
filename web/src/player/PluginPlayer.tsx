@@ -25,13 +25,13 @@ export function PluginPlayer({ item, player, onExit }: { item: ItemDetail; playe
     const onMessage = (e: MessageEvent) => {
       if (!frame.current || e.source !== frame.current.contentWindow) return
       const msg = e.data as FromPlayer
-      if (msg?.matinee !== 1) return
+      if (msg?.lusoria !== 1 && msg?.matinee !== 1) return
       if (msg.type === 'ready') {
-        send({ matinee: 1, type: 'start', item: playerItem(item), language: i18n.language })
+        send({ lusoria: 1, matinee: 1, type: 'start', item: playerItem(item), language: i18n.language })
       } else if (msg.type === 'request' && typeof msg.id === 'number') {
         answer(bridge, msg.method, msg.params).then(
-          ([result, transfer]) => send({ matinee: 1, type: 'response', id: msg.id, result }, transfer),
-          (err: unknown) => send({ matinee: 1, type: 'response', id: msg.id, error: err instanceof Error ? err.message : String(err) }),
+          ([result, transfer]) => send({ lusoria: 1, matinee: 1, type: 'response', id: msg.id, result }, transfer),
+          (err: unknown) => send({ lusoria: 1, matinee: 1, type: 'response', id: msg.id, error: err instanceof Error ? err.message : String(err) }),
         )
       }
     }

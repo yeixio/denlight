@@ -20,7 +20,7 @@ Each extra shows a picture from partway in, its length, and what kind it is. A f
 
 ## Commentaries
 
-Many discs come with a commentary from the director or cast as an extra audio track. When the movie's file has one marked as a commentary, or with "commentary" in its name, it shows first in **Extras**. Click it to play the movie with that track. Matinee finds these tracks with [media analysis](/docs/server/media-analysis/), so a new file shows its commentaries once it has been looked at.
+Many discs come with a commentary from the director or cast as an extra audio track. When the movie's file has one marked as a commentary, or with "commentary" in its name, it shows first in **Extras**. Click it to play the movie with that track. Lusoria finds these tracks with [media analysis](/docs/server/media-analysis/), so a new file shows its commentaries once it has been looked at.
 
 You can also switch tracks while you watch: the **Audio** button (the letters next to Watch together) lists every audio track in the file, such as other languages and commentaries. Another track plays through the server, which sends just that track, so playback starts again from the same spot.
 

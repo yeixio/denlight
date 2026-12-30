@@ -8,11 +8,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/gamestream"
-	"github.com/yeixio/matinee/internal/xboxremote"
+	"github.com/yeixio/lusoria/internal/gamestream"
+	"github.com/yeixio/lusoria/internal/xboxremote"
 )
 
-// Xbox remote play (preview): an admin signs Matinee in to their Xbox
+// Xbox remote play (preview): an admin signs Lusoria in to their Xbox
 // account once, then plays any of its consoles that have remote play on,
 // from any player, as a game streamed like the others. Microsoft's
 // servers start the session; the picture then comes straight from the
@@ -27,7 +27,7 @@ func (s *Server) xboxRoutes() []route {
 }
 
 // xboxKey is the setting the sign-in is kept in. Its refresh token is
-// what lets Matinee start remote play, so it never leaves the server.
+// what lets Lusoria start remote play, so it never leaves the server.
 const xboxKey = "xbox"
 
 type xboxSetup struct {
@@ -174,7 +174,7 @@ func (s *Server) startXboxSignIn(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, code)
 }
 
-// removeXboxAccount signs Matinee out of Xbox.
+// removeXboxAccount signs Lusoria out of Xbox.
 func (s *Server) removeXboxAccount(w http.ResponseWriter, r *http.Request) {
 	s.xboxPending.mu.Lock()
 	if s.xboxPending.cancel != nil {

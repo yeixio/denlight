@@ -43,14 +43,14 @@ func writeRuntimeMetrics(b *metricsWriter) {
 	copy(samples, runtimeSamples)
 	metrics.Read(samples)
 	if v := samples[0].Value; v.Kind() == metrics.KindUint64 {
-		b.gauge("matinee_heap_live_bytes", "Memory held by live Go objects in the server; one that only grows is a leak.", float64(v.Uint64()))
+		b.gauge("lusoria_heap_live_bytes", "Memory held by live Go objects in the server; one that only grows is a leak.", float64(v.Uint64()))
 	}
 	if v := samples[1].Value; v.Kind() == metrics.KindUint64 {
-		b.help("matinee_gc_cycles_total", "counter", "Go garbage collections since the server started.")
-		b.sample("matinee_gc_cycles_total", float64(v.Uint64()))
+		b.help("lusoria_gc_cycles_total", "counter", "Go garbage collections since the server started.")
+		b.sample("lusoria_gc_cycles_total", float64(v.Uint64()))
 	}
 	if n, ok := openFiles(); ok {
-		b.gauge("matinee_open_files", "Files and connections the server has open; one that only grows is a leak.", float64(n))
+		b.gauge("lusoria_open_files", "Files and connections the server has open; one that only grows is a leak.", float64(n))
 	}
 }
 

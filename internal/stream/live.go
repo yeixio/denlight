@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/yeixio/matinee/internal/hwaccel"
+	"github.com/yeixio/lusoria/internal/hwaccel"
 )
 
 // LiveInput is a live TV channel that doesn't stream as HLS, such as an

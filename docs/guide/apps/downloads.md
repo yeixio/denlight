@@ -77,4 +77,4 @@ Signing out removes downloads from the phone.
 
 ## For admins
 
-Prepared downloads take room in the server's data folder (or the downloads volume in the [Helm chart](/docs/server/kubernetes/)) until the phone has them. Matinee deletes the files it made once every device has had them for a while, and when a download is removed.
+Prepared downloads take room in the server's data folder (or the downloads volume in the [Helm chart](/docs/server/kubernetes/)) until the phone has them. Lusoria deletes the files it made once every device has had them for a while, and when a download is removed.

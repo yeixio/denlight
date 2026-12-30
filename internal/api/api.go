@@ -1,4 +1,4 @@
-// Package api is Matinee's HTTP API and the host for the web player.
+// Package api is Lusoria's HTTP API and the host for the web player.
 package api
 
 import (
@@ -20,43 +20,43 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/yeixio/matinee/internal/alerts"
-	"github.com/yeixio/matinee/internal/analyze"
-	"github.com/yeixio/matinee/internal/artwork"
-	"github.com/yeixio/matinee/internal/auth"
-	"github.com/yeixio/matinee/internal/backup"
-	"github.com/yeixio/matinee/internal/diagnose"
-	"github.com/yeixio/matinee/internal/download"
-	"github.com/yeixio/matinee/internal/gamehost"
-	"github.com/yeixio/matinee/internal/gamelib"
-	"github.com/yeixio/matinee/internal/gamestream"
-	"github.com/yeixio/matinee/internal/health"
-	"github.com/yeixio/matinee/internal/hwaccel"
-	"github.com/yeixio/matinee/internal/live"
-	"github.com/yeixio/matinee/internal/livetv"
-	"github.com/yeixio/matinee/internal/lyrics"
-	"github.com/yeixio/matinee/internal/metadata"
-	"github.com/yeixio/matinee/internal/netstate"
-	"github.com/yeixio/matinee/internal/pcremote"
-	"github.com/yeixio/matinee/internal/plugin"
-	"github.com/yeixio/matinee/internal/podcast"
-	"github.com/yeixio/matinee/internal/probe"
-	"github.com/yeixio/matinee/internal/psremote"
-	"github.com/yeixio/matinee/internal/radio"
-	"github.com/yeixio/matinee/internal/remote"
-	"github.com/yeixio/matinee/internal/scan"
-	"github.com/yeixio/matinee/internal/slowfs"
-	"github.com/yeixio/matinee/internal/spectrum"
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/stream"
-	"github.com/yeixio/matinee/internal/subtitle"
-	"github.com/yeixio/matinee/internal/thumbs"
-	"github.com/yeixio/matinee/internal/together"
-	"github.com/yeixio/matinee/internal/trakt"
-	"github.com/yeixio/matinee/internal/traktsync"
-	"github.com/yeixio/matinee/internal/update"
-	"github.com/yeixio/matinee/internal/version"
-	"github.com/yeixio/matinee/internal/xboxremote"
+	"github.com/yeixio/lusoria/internal/alerts"
+	"github.com/yeixio/lusoria/internal/analyze"
+	"github.com/yeixio/lusoria/internal/artwork"
+	"github.com/yeixio/lusoria/internal/auth"
+	"github.com/yeixio/lusoria/internal/backup"
+	"github.com/yeixio/lusoria/internal/diagnose"
+	"github.com/yeixio/lusoria/internal/download"
+	"github.com/yeixio/lusoria/internal/gamehost"
+	"github.com/yeixio/lusoria/internal/gamelib"
+	"github.com/yeixio/lusoria/internal/gamestream"
+	"github.com/yeixio/lusoria/internal/health"
+	"github.com/yeixio/lusoria/internal/hwaccel"
+	"github.com/yeixio/lusoria/internal/live"
+	"github.com/yeixio/lusoria/internal/livetv"
+	"github.com/yeixio/lusoria/internal/lyrics"
+	"github.com/yeixio/lusoria/internal/metadata"
+	"github.com/yeixio/lusoria/internal/netstate"
+	"github.com/yeixio/lusoria/internal/pcremote"
+	"github.com/yeixio/lusoria/internal/plugin"
+	"github.com/yeixio/lusoria/internal/podcast"
+	"github.com/yeixio/lusoria/internal/probe"
+	"github.com/yeixio/lusoria/internal/psremote"
+	"github.com/yeixio/lusoria/internal/radio"
+	"github.com/yeixio/lusoria/internal/remote"
+	"github.com/yeixio/lusoria/internal/scan"
+	"github.com/yeixio/lusoria/internal/slowfs"
+	"github.com/yeixio/lusoria/internal/spectrum"
+	"github.com/yeixio/lusoria/internal/store"
+	"github.com/yeixio/lusoria/internal/stream"
+	"github.com/yeixio/lusoria/internal/subtitle"
+	"github.com/yeixio/lusoria/internal/thumbs"
+	"github.com/yeixio/lusoria/internal/together"
+	"github.com/yeixio/lusoria/internal/trakt"
+	"github.com/yeixio/lusoria/internal/traktsync"
+	"github.com/yeixio/lusoria/internal/update"
+	"github.com/yeixio/lusoria/internal/version"
+	"github.com/yeixio/lusoria/internal/xboxremote"
 )
 
 type Server struct {
@@ -150,7 +150,7 @@ type Server struct {
 	// Remote keeps remote access going (see remote.go); nil when this
 	// server doesn't offer it.
 	Remote *remote.Manager
-	// PublicURL is the address set with MATINEE_PUBLIC_URL, if any.
+	// PublicURL is the address set with LUSORIA_PUBLIC_URL, if any.
 	PublicURL string
 	// LookupHost resolves PublicURL's host; nil uses the system resolver.
 	LookupHost  func(ctx context.Context, host string) ([]string, error)
@@ -244,7 +244,7 @@ type Server struct {
 	Database DatabaseInfo
 	// Updates looks for newer versions and installs them where it can.
 	Updates *update.Manager
-	// Restart stops the server and starts it again (cmd/matinee); nil
+	// Restart stops the server and starts it again (cmd/lusoria); nil
 	// when it can't restart itself.
 	Restart    func()
 	restarting atomic.Bool
@@ -1956,7 +1956,7 @@ func (s *Server) startHLS(w http.ResponseWriter, r *http.Request) {
 }
 
 // subtitleTracks lists a video's subtitle tracks. Files scanned before
-// Matinee looked for embedded subtitles are probed now, once.
+// Lusoria looked for embedded subtitles are probed now, once.
 func (s *Server) subtitleTracks(ctx context.Context, it store.Item) []subtitle.Track {
 	var embedded []probe.Subtitle
 	raw, ok, err := s.Store.SubtitleStreams(ctx, it.ID)
@@ -2062,7 +2062,7 @@ func (s *Server) webHandler() http.Handler {
 	if s.Web == nil {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			w.Write([]byte("<!doctype html><title>Matinee</title><p>The web player isn't built. Run <code>make web</code>, then rebuild the server.</p>"))
+			w.Write([]byte("<!doctype html><title>Lusoria</title><p>The web player isn't built. Run <code>make web</code>, then rebuild the server.</p>"))
 		})
 	}
 	files := http.FileServerFS(s.Web)

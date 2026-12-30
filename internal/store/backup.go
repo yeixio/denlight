@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-// ErrBackupUnsupported: Matinee copies SQLite databases itself; a
+// ErrBackupUnsupported: Lusoria copies SQLite databases itself; a
 // PostgreSQL database is backed up with pg_dump.
 var ErrBackupUnsupported = errors.New("backups are made for SQLite; back up PostgreSQL with pg_dump")
 
@@ -20,7 +20,7 @@ type Options struct {
 	// backed up first. An error stops the start.
 	BeforeMigrate func(s *Store, from, to int) error
 	// Wait is how long to keep trying a PostgreSQL server that doesn't
-	// answer yet, such as one starting at the same time as Matinee. Zero
+	// answer yet, such as one starting at the same time as Lusoria. Zero
 	// tries once; a negative wait keeps trying until it answers, unless it
 	// says the password, user or database is wrong.
 	Wait time.Duration
@@ -42,7 +42,7 @@ func (s *Store) Backup(ctx context.Context, path string) error {
 	return err
 }
 
-// SchemaTarget is the schema version this Matinee migrates databases to.
+// SchemaTarget is the schema version this Lusoria migrates databases to.
 func SchemaTarget() int { return len(migrations) + 1 }
 
 // schemaVersion is the database's schema version, 0 for a new one.
@@ -55,7 +55,7 @@ func (s *Store) schemaVersion(ctx context.Context) int {
 }
 
 // CopySQLite copies the SQLite database at from (with anything still in its
-// write-ahead log) to the new file to, without Matinee having it open.
+// write-ahead log) to the new file to, without Lusoria having it open.
 func CopySQLite(ctx context.Context, from, to string) error {
 	if _, err := os.Stat(from); err != nil {
 		return err
@@ -71,7 +71,7 @@ func CopySQLite(ctx context.Context, from, to string) error {
 	return nil
 }
 
-// CheckSQLite says whether the file at path is a SQLite database Matinee
+// CheckSQLite says whether the file at path is a SQLite database Lusoria
 // made, as one being restored must be.
 func CheckSQLite(ctx context.Context, path string) error {
 	conn, err := sql.Open("sqlite", "file:"+path+"?mode=ro")
@@ -88,7 +88,7 @@ func CheckSQLite(ctx context.Context, path string) error {
 	}
 	var n int
 	if err := conn.QueryRowContext(ctx, "SELECT COUNT(*) FROM schema_version").Scan(&n); err != nil {
-		return errors.New("not a Matinee database")
+		return errors.New("not a Lusoria database")
 	}
 	return nil
 }

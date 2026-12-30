@@ -1,0 +1,14 @@
+[Unit]
+Description=Install a Lusoria update an admin asked for in Settings
+Documentation=https://lusoria.yeix.io/docs/server/updates/
+
+# The server (user lusoria) asks by making this file. The update service
+# only ever upgrades the lusoria package from this system's own
+# repositories. To install updates only by hand:
+#   systemctl disable --now lusoria-update.path
+[Path]
+PathExists=/var/lib/lusoria/update/request
+Unit=lusoria-update.service
+
+[Install]
+WantedBy=multi-user.target

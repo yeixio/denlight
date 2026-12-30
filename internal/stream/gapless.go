@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/matinee/internal/hwaccel"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/lusoria/internal/hwaccel"
+	"github.com/yeixio/lusoria/internal/store"
 )
 
 // MaxGapless is the most songs one gapless stream joins.

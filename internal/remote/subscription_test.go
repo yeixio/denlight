@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/connect"
+	"github.com/yeixio/lusoria/internal/connect"
 )
 
-// TestSubscription buys Matinee Connect through pretend billing and
+// TestSubscription buys Lusoria Connect through pretend billing and
 // Stripe: the checkout is unpaid at first, then paid, and the server gets
 // a pass the service accepts.
 func TestSubscription(t *testing.T) {
@@ -36,7 +36,7 @@ func TestSubscription(t *testing.T) {
 		if paid.Load() {
 			status, payment = "complete", "paid"
 		}
-		fmt.Fprintf(w, `{"status":%q,"payment_status":%q,"metadata":{"product":"matinee-connect","server":%q},
+		fmt.Fprintf(w, `{"status":%q,"payment_status":%q,"metadata":{"product":"lusoria-connect","server":%q},
 			"subscription":{"status":"active","current_period_start":%d,"current_period_end":%d}}`, status, payment, id, time.Now().Unix(), end)
 	}))
 	defer stripe.Close()

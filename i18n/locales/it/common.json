@@ -290,8 +290,8 @@
       "name": "Chiaro",
       "description": "Bianco carta caldo con corallo, per una stanza luminosa."
     },
-    "matinee": {
-      "name": "Matinee",
+    "lusoria": {
+      "name": "Lusoria",
       "description": "Il buio caldo del cinema con un tocco di corallo. Lo stile di casa."
     },
     "sci-fi": {
@@ -455,7 +455,7 @@
     "instrumental": "Strumentale",
     "lyricsFromLrclib": "Testo da LRCLIB",
     "gapless": "Riproduci senza pause",
-    "gaplessHeard": "Matinee ha sentito che questi brani sono legati tra loro, quindi suonano senza pause.",
+    "gaplessHeard": "Lusoria ha sentito che questi brani sono legati tra loro, quindi suonano senza pause.",
     "gaplessOn": "Senza pause",
     "gaplessOff": "Con pause tra i brani"
   },
@@ -617,7 +617,7 @@
     "intro": "Guarda questo con amici o familiari su altri dispositivi. Riproduzione, pausa e salti restano sincronizzati per tutti.",
     "start": "Avvia Guarda insieme",
     "share": "Invia questo codice o link a chi si unisce.",
-    "shareText": "Guarda con me su Matinee con il codice {{code}}",
+    "shareText": "Guarda con me su Lusoria con il codice {{code}}",
     "copyLink": "Copia link",
     "copied": "Copiato",
     "watchingWith_one": "Guardate insieme: {{count}} persona",
@@ -711,7 +711,7 @@
   "why": {
     "title": "Perché si è fermato a caricare",
     "slowDisk": "Il tuo server sta leggendo questo file lentamente (un pezzo ha richiesto {{seconds}} secondi), come succede con un disco di rete occupato. Di solito si rimette in pari da solo.",
-    "slowConvert": "Il tuo server non riesce a convertire questo video abbastanza in fretta per una riproduzione fluida (arriva a {{speed}}× la velocità). Metti in pausa un minuto per dargli vantaggio, o scegli una qualità più bassa. La prossima volta Matinee partirà più leggero.",
+    "slowConvert": "Il tuo server non riesce a convertire questo video abbastanza in fretta per una riproduzione fluida (arriva a {{speed}}× la velocità). Metti in pausa un minuto per dargli vantaggio, o scegli una qualità più bassa. La prossima volta Lusoria partirà più leggero.",
     "slowConnection": "La connessione al server è troppo lenta per questo video ora ({{have}} Mbps, ne servono {{need}}). Scegli una qualità più bassa o avvicinati al Wi-Fi.",
     "unknown": "Server e connessione sembravano a posto, quindi la rete è probabilmente caduta un attimo. Dovrebbe riprendere da sola.",
     "noSpace": "Il tuo server ha finito lo spazio per convertire questo video. Chiedi a chi lo gestisce di liberare spazio su disco.",
