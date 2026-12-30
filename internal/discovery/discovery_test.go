@@ -63,20 +63,27 @@ type fakeServer struct{ shut chan struct{} }
 
 func (f fakeServer) Shutdown() { close(f.shut) }
 
-// A failed announce is tried again until it works, instead of ending Run.
+// A failed announce is tried again until it works, instead of ending Run,
+// and the server is announced under the current and the old service type.
 func TestRunRetries(t *testing.T) {
 	oldReg, oldFirst := register, retryFirst
 	t.Cleanup(func() { register, retryFirst = oldReg, oldFirst })
 	retryFirst = time.Millisecond
 	tries := 0
+	var announced []string
+	var servers []fakeServer
 	up := make(chan struct{})
-	srv := fakeServer{shut: make(chan struct{})}
-	register = func(string, string, string, int, []string, []net.Interface) (shutdowner, error) {
+	register = func(_, service, _ string, _ int, _ []string, _ []net.Interface) (shutdowner, error) {
 		tries++
 		if tries < 3 {
 			return nil, errors.New("no multicast interface")
 		}
-		close(up)
+		announced = append(announced, service)
+		srv := fakeServer{shut: make(chan struct{})}
+		servers = append(servers, srv)
+		if len(announced) == len(services) {
+			close(up)
+		}
 		return srv, nil
 	}
 	ctx, cancel := context.WithCancel(context.Background())
@@ -91,8 +98,35 @@ func TestRunRetries(t *testing.T) {
 	if err := <-done; err != nil {
 		t.Fatal(err)
 	}
-	<-srv.shut
-	if tries != 3 {
-		t.Errorf("tries = %d, want 3", tries)
+	for _, srv := range servers {
+		<-srv.shut
+	}
+	if tries != 4 {
+		t.Errorf("tries = %d, want 4", tries)
+	}
+	if !slices.Equal(announced, []string{"_lusoria._tcp", "_matinee._tcp"}) {
+		t.Errorf("announced as %v", announced)
+	}
+}
+
+// When one service type can't be announced, the other is taken back and
+// both are tried again together.
+func TestRegisterAllTakesBackOnFailure(t *testing.T) {
+	oldReg := register
+	t.Cleanup(func() { register = oldReg })
+	first := fakeServer{shut: make(chan struct{})}
+	register = func(_, service, _ string, _ int, _ []string, _ []net.Interface) (shutdowner, error) {
+		if service == OldService {
+			return nil, errors.New("refused")
+		}
+		return first, nil
+	}
+	if _, err := registerAll("x", Announcement{Port: 1}, nil); err == nil {
+		t.Fatal("want an error")
+	}
+	select {
+	case <-first.shut:
+	default:
+		t.Fatal("the first announcement was left running")
 	}
 }

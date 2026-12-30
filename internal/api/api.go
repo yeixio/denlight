@@ -977,7 +977,9 @@ func (s *Server) logout(w http.ResponseWriter, r *http.Request) {
 	if token := auth.Token(r); token != "" {
 		s.Store.DeleteSession(r.Context(), token)
 	}
-	http.SetCookie(w, &http.Cookie{Name: auth.CookieName, Value: "", Path: "/", MaxAge: -1})
+	for _, name := range auth.CookieNames {
+		http.SetCookie(w, &http.Cookie{Name: name, Value: "", Path: "/", MaxAge: -1})
+	}
 	w.WriteHeader(http.StatusNoContent)
 }
 

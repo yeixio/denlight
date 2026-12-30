@@ -54,14 +54,18 @@ func newRuntime(ctx context.Context, cacheDir string, client *http.Client, log *
 		rt.Close(ctx)
 		return nil, err
 	}
-	_, err := rt.NewHostModuleBuilder("matinee").
-		NewFunctionBuilder().WithFunc(r.hostLog).Export("log").
-		NewFunctionBuilder().WithFunc(r.hostFetch).Export("fetch").
-		NewFunctionBuilder().WithFunc(r.hostTake).Export("take").
-		Instantiate(ctx)
-	if err != nil {
-		rt.Close(ctx)
-		return nil, err
+	// Plugins import the host's functions from "lusoria", or from
+	// "matinee" when built with the SDK from before the rename.
+	for _, module := range abiNames {
+		_, err := rt.NewHostModuleBuilder(module).
+			NewFunctionBuilder().WithFunc(r.hostLog).Export("log").
+			NewFunctionBuilder().WithFunc(r.hostFetch).Export("fetch").
+			NewFunctionBuilder().WithFunc(r.hostTake).Export("take").
+			Instantiate(ctx)
+		if err != nil {
+			rt.Close(ctx)
+			return nil, err
+		}
 	}
 	return r, nil
 }
@@ -75,13 +79,30 @@ func (r *runtime) compile(ctx context.Context, wasm []byte) (wazero.CompiledModu
 		return nil, err
 	}
 	exports := mod.ExportedFunctions()
-	for _, name := range []string{"matinee_malloc", "matinee_free", "matinee_handle"} {
-		if _, ok := exports[name]; !ok {
+	prefix := abiPrefix(func(name string) bool { _, ok := exports[name]; return ok })
+	for _, name := range []string{"malloc", "free", "handle"} {
+		if _, ok := exports[prefix+name]; !ok {
 			mod.Close(ctx)
-			return nil, fmt.Errorf("the server module doesn't export %s; build it with the Matinee plugin SDK", name)
+			return nil, fmt.Errorf("the server module doesn't export %s; build it with the plugin SDK", abiNames[0]+"_"+name)
 		}
 	}
 	return mod, nil
+}
+
+// abiNames are the names a plugin's module may use for the host's functions
+// and its own exports: the current one, then the one from before the
+// project was renamed.
+var abiNames = []string{"lusoria", "matinee"}
+
+// abiPrefix is the prefix of a module's exported functions, such as
+// "lusoria_" in lusoria_handle, going by which names it exports.
+func abiPrefix(exports func(string) bool) string {
+	for _, n := range abiNames {
+		if exports(n + "_handle") {
+			return n + "_"
+		}
+	}
+	return abiNames[0] + "_"
 }
 
 // mount is a host folder a plugin instance sees.
@@ -122,6 +143,7 @@ func (r *runtime) instantiate(ctx context.Context, p *Plugin, mounts []mount) (*
 		WithSysWalltime().WithSysNanotime().WithSysNanosleep().
 		WithRandSource(rand.Reader).
 		WithArgs(p.ID).
+		WithEnv("LUSORIA_PLUGIN", p.ID).
 		WithEnv("MATINEE_PLUGIN", p.ID)
 	ictx, cancel := context.WithTimeout(context.WithValue(ctx, instanceKey{}, in), callTimeout)
 	defer cancel()
@@ -167,9 +189,10 @@ func (in *instance) call(ctx context.Context, method string, params, out any) er
 	}
 	ctx, cancel := context.WithTimeout(context.WithValue(ctx, instanceKey{}, in), callTimeout)
 	defer cancel()
-	malloc := in.mod.ExportedFunction("matinee_malloc")
-	free := in.mod.ExportedFunction("matinee_free")
-	handle := in.mod.ExportedFunction("matinee_handle")
+	prefix := abiPrefix(func(name string) bool { return in.mod.ExportedFunction(name) != nil })
+	malloc := in.mod.ExportedFunction(prefix + "malloc")
+	free := in.mod.ExportedFunction(prefix + "free")
+	handle := in.mod.ExportedFunction(prefix + "handle")
 	res, err := malloc.Call(ctx, uint64(len(req)))
 	if err != nil {
 		return in.crashed(err)

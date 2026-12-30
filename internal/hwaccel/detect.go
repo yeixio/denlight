@@ -15,6 +15,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/yeixio/matinee/internal/envvar"
 )
 
 // Preferences besides a Kind: let Matinee pick, or always use the CPU.
@@ -355,7 +357,7 @@ func devices(k Kind) []string {
 	if k != VAAPI && !(k == QSV && runtime.GOOS == "linux") {
 		return []string{""}
 	}
-	if d := os.Getenv("MATINEE_VAAPI_DEVICE"); d != "" {
+	if d := envvar.Get("MATINEE_VAAPI_DEVICE"); d != "" {
 		return []string{d}
 	}
 	nodes, _ := filepath.Glob("/dev/dri/renderD*")

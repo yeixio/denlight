@@ -13,10 +13,11 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/yeixio/matinee/internal/envvar"
 	"github.com/yeixio/matinee/internal/gamehost"
 )
 
-func env(name, def string) string { return cmp.Or(os.Getenv(name), def) }
+func env(name, def string) string { return cmp.Or(envvar.Get(name), def) }
 
 func main() {
 	home, _ := os.UserHomeDir()

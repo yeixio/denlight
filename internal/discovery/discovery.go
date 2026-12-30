@@ -14,7 +14,15 @@ import (
 )
 
 // Service is the DNS-SD service type the apps browse for.
-const Service = "_matinee._tcp"
+const Service = "_lusoria._tcp"
+
+// OldService is the service type from before the project was renamed. The
+// server announces itself under it too, so apps that haven't updated yet
+// still find it.
+const OldService = "_matinee._tcp"
+
+// services are the types Run announces under.
+var services = []string{Service, OldService}
 
 // Announcement is what the apps see in their list of servers nearby.
 type Announcement struct {
@@ -51,11 +59,13 @@ func Run(ctx context.Context, a Announcement, log *slog.Logger) error {
 	name := instanceName(a)
 	delay := retryFirst
 	for {
-		server, err := register(name, Service, "local.", a.Port, a.TXT(), homeInterfaces())
+		servers, err := registerAll(name, a, homeInterfaces())
 		if err == nil {
 			log.Info("announcing on the local network", "name", name, "port", a.Port, "url", a.URL)
 			<-ctx.Done()
-			server.Shutdown()
+			for _, s := range servers {
+				s.Shutdown()
+			}
 			return nil
 		}
 		log.Warn("can't announce on the local network yet; trying again", "err", err, "retry_in", delay)
@@ -82,6 +92,22 @@ var (
 	retryFirst = 2 * time.Second
 	retryMax   = time.Minute
 )
+
+// registerAll announces a under every service type, or none of them.
+func registerAll(name string, a Announcement, ifaces []net.Interface) ([]shutdowner, error) {
+	var servers []shutdowner
+	for _, service := range services {
+		s, err := register(name, service, "local.", a.Port, a.TXT(), ifaces)
+		if err != nil {
+			for _, s := range servers {
+				s.Shutdown()
+			}
+			return nil, err
+		}
+		servers = append(servers, s)
+	}
+	return servers, nil
+}
 
 // register is zeroconf.Register, swapped in tests.
 var register = func(instance, service, domain string, port int, text []string, ifaces []net.Interface) (shutdowner, error) {

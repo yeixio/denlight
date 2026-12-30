@@ -7,18 +7,18 @@ import (
 	"database/sql"
 	"encoding/hex"
 	"net/url"
-	"os"
 	"testing"
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 
+	"github.com/yeixio/matinee/internal/envvar"
 	"github.com/yeixio/matinee/internal/store"
 )
 
 func Open(t *testing.T) *store.Store {
 	t.Helper()
 	dsn := ":memory:"
-	if admin := os.Getenv("MATINEE_TEST_DATABASE_URL"); admin != "" {
+	if admin := envvar.Get("MATINEE_TEST_DATABASE_URL"); admin != "" {
 		dsn = freshPostgres(t, admin)
 	}
 	st, err := store.Open(dsn)

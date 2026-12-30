@@ -2,10 +2,10 @@ package main
 
 import (
 	"log/slog"
-	"os"
 	"strings"
 	"sync/atomic"
 
+	"github.com/yeixio/matinee/internal/envvar"
 	"github.com/yeixio/matinee/internal/kube"
 	"github.com/yeixio/matinee/internal/store"
 	"github.com/yeixio/matinee/internal/update"
@@ -67,7 +67,7 @@ func newRestart(stop func()) func() {
 }
 
 func envOr(key, def string) string {
-	if v := strings.TrimSpace(os.Getenv(key)); v != "" {
+	if v := strings.TrimSpace(envvar.Get(key)); v != "" {
 		return v
 	}
 	return def

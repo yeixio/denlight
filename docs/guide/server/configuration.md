@@ -66,6 +66,10 @@ Most of Matinee is set up in the web player under **Settings**. A few things abo
 | Mac app | **Settings → Edit advanced settings** in its menu (`~/Library/Application Support/Matinee Server/matinee.env`), then **Restart server** |
 | Helm | `env:` in your values |
 
+<!-- since: v0.2.19 -->
+Every setting can also start with `LUSORIA_` instead of `MATINEE_`, such as `LUSORIA_ADDR`. When both are set, the `LUSORIA_` one is used. Settings you already have keep working as they are.
+<!-- /since -->
+
 | Variable | Default | What it does |
 | --- | --- | --- |
 | `MATINEE_ADDR` | `:7171` | Listen address |

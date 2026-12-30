@@ -5,6 +5,8 @@ import (
 	"net"
 	"os"
 	"strings"
+
+	"github.com/yeixio/matinee/internal/envvar"
 )
 
 // readEnvFile reads matinee.env: KEY=value lines handed to the server, the
@@ -33,15 +35,21 @@ func readEnvFile(path string) []string {
 	return env
 }
 
-// lookupEnv finds a setting in env, the last one winning as it does for the server.
+// lookupEnv finds a setting in env, the last one winning as it does for the
+// server, under its LUSORIA_* name or else its older MATINEE_* one.
 func lookupEnv(env []string, key string) string {
-	v := ""
-	for _, kv := range env {
-		if k, val, _ := strings.Cut(kv, "="); k == key {
-			v = val
+	for _, name := range envvar.Names(key) {
+		v := ""
+		for _, kv := range env {
+			if k, val, _ := strings.Cut(kv, "="); k == name {
+				v = val
+			}
+		}
+		if v != "" {
+			return v
 		}
 	}
-	return v
+	return ""
 }
 
 // localURL is where this computer reaches a server listening on addr

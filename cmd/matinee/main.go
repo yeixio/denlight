@@ -32,6 +32,7 @@ import (
 	"github.com/yeixio/matinee/internal/credits"
 	"github.com/yeixio/matinee/internal/discovery"
 	"github.com/yeixio/matinee/internal/download"
+	"github.com/yeixio/matinee/internal/envvar"
 	"github.com/yeixio/matinee/internal/gamehost"
 	"github.com/yeixio/matinee/internal/gamelib"
 	"github.com/yeixio/matinee/internal/gamestream"
@@ -94,12 +95,15 @@ func run() (err error) {
 		return err
 	}
 	level := slog.LevelInfo
-	if os.Getenv("MATINEE_DEBUG") != "" {
+	if envvar.Get("MATINEE_DEBUG") != "" {
 		level = slog.LevelDebug
 	}
 	// The admin dashboard shows the latest log lines too (internal/health).
 	logs := health.NewLogs(health.DefaultLines)
 	log := slog.New(logs.Handler(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: level})))
+	if old := envvar.OldNamesUsed(); len(old) > 0 {
+		log.Info("some settings use their old MATINEE_ names; they keep working, and the new names start with LUSORIA_ instead", "settings", strings.Join(old, ", "))
+	}
 	monitor := health.NewMonitor(logs)
 	// Each run's log is saved in the data folder too, crash included, so
 	// what happened before a crash or a restart (even in an earlier
@@ -156,7 +160,7 @@ func run() (err error) {
 	// Windows has no SIGTERM, so the Windows tray app (cmd/matinee-tray)
 	// stops the server by closing its stdin. That also stops it if the tray
 	// app dies.
-	if os.Getenv("MATINEE_STOP_ON_STDIN_CLOSE") == "1" {
+	if envvar.Get("MATINEE_STOP_ON_STDIN_CLOSE") == "1" {
 		go func() {
 			io.Copy(io.Discard, os.Stdin)
 			stop()
@@ -386,7 +390,7 @@ func run() (err error) {
 	apiServer.Updates = updates
 	updates.BeforeApply = func(ctx context.Context, v string) { apiServer.AnnounceRestart(ctx, "update", v) }
 	apiServer.Restart = newRestart(stop)
-	apiServer.Database = api.DatabaseInfo{DSN: opened.dsn, Configured: opened.configured, DataDir: cfg.DataDir, Kubernetes: os.Getenv("MATINEE_INSTALL") == "helm" || os.Getenv("KUBERNETES_SERVICE_HOST") != ""}
+	apiServer.Database = api.DatabaseInfo{DSN: opened.dsn, Configured: opened.configured, DataDir: cfg.DataDir, Kubernetes: envvar.Get("MATINEE_INSTALL") == "helm" || os.Getenv("KUBERNETES_SERVICE_HOST") != ""}
 	go updates.Run(ctx)
 	if _, problems := theme.Load(cfg.ThemeDir()); len(problems) > 0 {
 		for _, p := range problems {
@@ -600,8 +604,8 @@ func initDBSecret() error {
 func announce() error {
 	fs := flag.NewFlagSet("announce", flag.ContinueOnError)
 	var a discovery.Announcement
-	fs.StringVar(&a.URL, "url", os.Getenv("MATINEE_PUBLIC_URL"), "the server's address, such as https://matinee.example.com")
-	fs.StringVar(&a.Name, "name", cmp.Or(os.Getenv("MATINEE_SERVER_NAME"), "Matinee"), "the name the apps show")
+	fs.StringVar(&a.URL, "url", envvar.Get("MATINEE_PUBLIC_URL"), "the server's address, such as https://matinee.example.com")
+	fs.StringVar(&a.Name, "name", cmp.Or(envvar.Get("MATINEE_SERVER_NAME"), "Matinee"), "the name the apps show")
 	homePort := fs.Int("home-port", 0, "a port on this host that serves Matinee to the home network (the server's MATINEE_HOME_ADDR)")
 	follow := fs.Bool("follow", false, "with -home-port, announce only while Matinee answers on that port here, for an announcer on every node")
 	if err := fs.Parse(os.Args[2:]); err != nil {

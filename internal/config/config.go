@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/yeixio/matinee/internal/connect"
+	"github.com/yeixio/matinee/internal/envvar"
 )
 
 // DefaultTMDBKey is the project's own TMDB key, linked into official builds with
@@ -124,7 +125,8 @@ func (c Config) PluginDir() string { return filepath.Join(c.DataDir, "plugins") 
 // ThemeDir holds an admin's own theme files (docs/themes.md).
 func (c Config) ThemeDir() string { return filepath.Join(c.DataDir, "themes") }
 
-// Load reads flags, falling back to MATINEE_* environment variables, then defaults.
+// Load reads flags, falling back to LUSORIA_* (or the older MATINEE_*)
+// environment variables, then defaults.
 func Load(args []string) (Config, error) {
 	fs := flag.NewFlagSet("matinee", flag.ContinueOnError)
 	c := Config{}
@@ -215,7 +217,7 @@ func Load(args []string) (Config, error) {
 }
 
 func envInt(key string, def int) int {
-	if v, err := strconv.Atoi(os.Getenv(key)); err == nil {
+	if v, err := strconv.Atoi(envvar.Get(key)); err == nil {
 		return v
 	}
 	return def
@@ -272,10 +274,7 @@ func exeDir(name string) string {
 }
 
 func env(key, def string) string {
-	if v, ok := os.LookupEnv(key); ok && v != "" {
-		return v
-	}
-	return def
+	return envvar.Or(key, def)
 }
 
 // ParseSize reads a size such as 50Gi, 45G, 500Mi or 1073741824 (bytes),
