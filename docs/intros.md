@@ -1,6 +1,6 @@
 # Skip intro
 
-While a TV episode's intro plays, every Matinee player offers **Skip intro**,
+While a TV episode's intro plays, every Denlight player offers **Skip intro**,
 which jumps to where the intro ends. This page is the shared behaviour for
 the server, the web player and the apps. The user guide is
 [docs/guide/watching/skipping-intros.md](guide/watching/skipping-intros.md).
@@ -73,4 +73,4 @@ the intro" for a moment. Seeking back into the intro after that plays it.
 `PUT /me/playback` keeps choices the body leaves out, so apps that predate
 `skipIntros` don't turn it off.
 
-Rules live in web/src/player/intro.ts and matinee-apps mobile/src/intro.ts.
+Rules live in web/src/player/intro.ts and denlight-apps mobile/src/intro.ts.

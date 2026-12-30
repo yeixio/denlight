@@ -1,5 +1,5 @@
 ---
-// The Download page: every way to get the Matinee server, with links that
+// The Download page: every way to get the Denlight server, with links that
 // follow the newest release. The Mac and Windows installers have no version
 // in their names, so they use GitHub's releases/latest/download links. The
 // Linux packages and archives do, so they're built from DOCS_LATEST, the
@@ -11,7 +11,7 @@ import SiteNav from '../components/SiteNav.astro'
 
 const base = import.meta.env.BASE_URL
 const guide = (path = '') => `${base}docs/${path}`
-const github = 'https://github.com/yeixio/matinee'
+const github = 'https://github.com/yeixio/denlight'
 const latestDownload = (file: string) => `${github}/releases/latest/download/${file}`
 
 const latest = import.meta.env.DOCS_LATEST ?? ''
@@ -21,38 +21,38 @@ const version = latest.replace(/^v/, '')
 const versioned = (file: string) => (latest ? `${github}/releases/download/${latest}/${file.replaceAll('{v}', version)}` : `${github}/releases/latest`)
 
 const debs = [
-  { label: 'amd64', note: 'most PCs and servers', file: 'matinee_{v}_amd64.deb' },
-  { label: 'arm64', note: 'Raspberry Pi 4 and 5, Arm servers', file: 'matinee_{v}_arm64.deb' },
-  { label: 'armhf', note: 'older Raspberry Pis and NAS boxes', file: 'matinee_{v}_armhf.deb' },
+  { label: 'amd64', note: 'most PCs and servers', file: 'denlight_{v}_amd64.deb' },
+  { label: 'arm64', note: 'Raspberry Pi 4 and 5, Arm servers', file: 'denlight_{v}_arm64.deb' },
+  { label: 'armhf', note: 'older Raspberry Pis and NAS boxes', file: 'denlight_{v}_armhf.deb' },
 ]
 const rpms = [
-  { label: 'x86_64', note: 'most PCs and servers', file: 'matinee-{v}-1.x86_64.rpm' },
-  { label: 'aarch64', note: 'Arm servers', file: 'matinee-{v}-1.aarch64.rpm' },
+  { label: 'x86_64', note: 'most PCs and servers', file: 'denlight-{v}-1.x86_64.rpm' },
+  { label: 'aarch64', note: 'Arm servers', file: 'denlight-{v}-1.aarch64.rpm' },
 ]
 const archives = [
-  { label: 'Linux amd64', file: 'matinee_{v}_linux_amd64.tar.gz' },
-  { label: 'Linux arm64', file: 'matinee_{v}_linux_arm64.tar.gz' },
-  { label: 'Linux armv7', file: 'matinee_{v}_linux_armv7.tar.gz' },
-  { label: 'macOS Apple silicon', file: 'matinee_{v}_darwin_arm64.tar.gz' },
-  { label: 'macOS Intel', file: 'matinee_{v}_darwin_amd64.tar.gz' },
-  { label: 'Windows x64', file: 'matinee_{v}_windows_amd64.zip' },
-  { label: 'Windows Arm', file: 'matinee_{v}_windows_arm64.zip' },
+  { label: 'Linux amd64', file: 'denlight_{v}_linux_amd64.tar.gz' },
+  { label: 'Linux arm64', file: 'denlight_{v}_linux_arm64.tar.gz' },
+  { label: 'Linux armv7', file: 'denlight_{v}_linux_armv7.tar.gz' },
+  { label: 'macOS Apple silicon', file: 'denlight_{v}_darwin_arm64.tar.gz' },
+  { label: 'macOS Intel', file: 'denlight_{v}_darwin_amd64.tar.gz' },
+  { label: 'Windows x64', file: 'denlight_{v}_windows_amd64.zip' },
+  { label: 'Windows Arm', file: 'denlight_{v}_windows_arm64.zip' },
 ]
 
 const apt = `sudo install -d -m 0755 /etc/apt/keyrings
-curl -fsSL https://raw.githubusercontent.com/yeixio/matinee/packages/matinee.asc | sudo tee /etc/apt/keyrings/matinee.asc > /dev/null
-echo "deb [signed-by=/etc/apt/keyrings/matinee.asc] https://raw.githubusercontent.com/yeixio/matinee/packages/apt stable main" | sudo tee /etc/apt/sources.list.d/matinee.list
-sudo apt-get update && sudo apt-get install matinee`
-const dnf = `sudo curl -fsSL https://raw.githubusercontent.com/yeixio/matinee/packages/matinee.repo -o /etc/yum.repos.d/matinee.repo
-sudo dnf install matinee`
-const docker = `docker run -d --name matinee -p 7171:7171 \\
+curl -fsSL https://raw.githubusercontent.com/yeixio/denlight/packages/denlight.asc | sudo tee /etc/apt/keyrings/denlight.asc > /dev/null
+echo "deb [signed-by=/etc/apt/keyrings/denlight.asc] https://raw.githubusercontent.com/yeixio/denlight/packages/apt stable main" | sudo tee /etc/apt/sources.list.d/denlight.list
+sudo apt-get update && sudo apt-get install denlight`
+const dnf = `sudo curl -fsSL https://raw.githubusercontent.com/yeixio/denlight/packages/denlight.repo -o /etc/yum.repos.d/denlight.repo
+sudo dnf install denlight`
+const docker = `docker run -d --name denlight -p 7171:7171 \\
   -v ./data:/data \\
   -v /path/to/movies:/media/movies:ro \\
-  ghcr.io/yeixio/matinee:latest`
-const brew = `brew tap yeixio/matinee https://github.com/yeixio/matinee
-brew install yeixio/matinee/matinee
-brew services start matinee`
-const helm = `helm install matinee oci://ghcr.io/yeixio/charts/matinee \\
+  ghcr.io/yeixio/denlight:latest`
+const brew = `brew tap yeixio/denlight https://github.com/yeixio/denlight
+brew install yeixio/denlight/denlight
+brew services start denlight`
+const helm = `helm install denlight oci://ghcr.io/yeixio/charts/denlight \\
   -f my-values.yaml`
 ---
 
@@ -61,13 +61,13 @@ const helm = `helm install matinee oci://ghcr.io/yeixio/charts/matinee \\
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Download | Matinee media server</title>
-    <meta name="description" content="Download Matinee, the free, open source, self-hosted media server: the Mac app, the Windows installer, Debian, Ubuntu and Fedora packages, Docker, Homebrew and Helm." />
+    <title>Download | Denlight media server</title>
+    <meta name="description" content="Download Denlight, the free, open source, self-hosted media server: the Mac app, the Windows installer, Debian, Ubuntu and Fedora packages, Docker, Homebrew and Helm." />
     <link rel="canonical" href={new URL('/download/', Astro.site).href} />
     {base !== '/' && <meta name="robots" content="noindex, follow" />}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Matinee" />
-    <meta property="og:title" content="Download Matinee" />
+    <meta property="og:site_name" content="Denlight" />
+    <meta property="og:title" content="Download Denlight" />
     <meta property="og:description" content="The free, open source, self-hosted media server for Mac, Windows and Linux." />
     <meta name="theme-color" content="#100d12" />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
@@ -78,7 +78,7 @@ const helm = `helm install matinee oci://ghcr.io/yeixio/charts/matinee \\
     <main>
       <section class="download-hero">
         <p class="eyebrow">Download</p>
-        <h1>Get the Matinee server</h1>
+        <h1>Get the Denlight server</h1>
         <p class="lede">
           Free and open source, for Mac, Windows and Linux. Install it on the computer that has your movies, shows and
           music, then open <code>http://your-server:7171</code> and follow the setup.
@@ -99,13 +99,13 @@ const helm = `helm install matinee oci://ghcr.io/yeixio/charts/matinee \\
             <span class="for-you">For this computer</span>
             <h2>Mac</h2>
             <p>
-              Matinee Server runs from the menu bar with FFmpeg included, and updates itself. macOS 13 or later, Apple
+              Denlight Server runs from the menu bar with FFmpeg included, and updates itself. macOS 13 or later, Apple
               silicon and Intel.
             </p>
           </div>
           <div class="get">
-            <a class="button primary" href={latestDownload('Matinee-Server.dmg')}>Download for Mac</a>
-            <span class="small">Matinee-Server.dmg · <a href={guide('getting-started/mac/')}>Guide</a></span>
+            <a class="button primary" href={latestDownload('Denlight-Server.dmg')}>Download for Mac</a>
+            <span class="small">Denlight-Server.dmg · <a href={guide('getting-started/mac/')}>Guide</a></span>
           </div>
         </article>
 
@@ -113,15 +113,15 @@ const helm = `helm install matinee oci://ghcr.io/yeixio/charts/matinee \\
           <div class="copy">
             <span class="for-you">For this computer</span>
             <h2>Windows 10 and 11</h2>
-            <p>An installer with FFmpeg included. Matinee runs from an icon next to the clock and starts when you sign in.</p>
+            <p>An installer with FFmpeg included. Denlight runs from an icon next to the clock and starts when you sign in.</p>
           </div>
           <div class="get">
-            <a class="button primary" id="windows-download" href={latestDownload('Matinee-Setup-x64.exe')} data-arm={latestDownload('Matinee-Setup-arm64.exe')}>
+            <a class="button primary" id="windows-download" href={latestDownload('Denlight-Setup-x64.exe')} data-arm={latestDownload('Denlight-Setup-arm64.exe')}>
               Download for Windows
             </a>
             <span class="small">
-              <a href={latestDownload('Matinee-Setup-x64.exe')}>x64</a> (Intel and AMD) ·{' '}
-              <a href={latestDownload('Matinee-Setup-arm64.exe')}>Arm</a> · <a href={guide('getting-started/windows/')}>Guide</a>
+              <a href={latestDownload('Denlight-Setup-x64.exe')}>x64</a> (Intel and AMD) ·{' '}
+              <a href={latestDownload('Denlight-Setup-arm64.exe')}>Arm</a> · <a href={guide('getting-started/windows/')}>Guide</a>
             </span>
           </div>
         </article>
@@ -131,8 +131,8 @@ const helm = `helm install matinee oci://ghcr.io/yeixio/charts/matinee \\
             <span class="for-you">For this computer</span>
             <h2>Linux</h2>
             <p>
-              Add the Matinee repository and the server updates along with the rest of the system. The package installs a{' '}
-              <code>matinee</code> service that starts right away and on every boot.
+              Add the Denlight repository and the server updates along with the rest of the system. The package installs a{' '}
+              <code>denlight</code> service that starts right away and on every boot.
             </p>
           </div>
           <div class="linux-grid">
@@ -206,7 +206,7 @@ const helm = `helm install matinee oci://ghcr.io/yeixio/charts/matinee \\
         </ul>
         <p class="small">
           <a href={latest ? versioned('SHA256SUMS.txt') : `${github}/releases/latest`}>SHA256 checksums</a> · Packages are signed
-          with the key "Matinee packages &lt;hello@yeix.io&gt;",{' '}
+          with the key "Denlight packages &lt;hello@yeix.io&gt;",{' '}
           <code>4EE3 3F8C EE07 6BB0 C9A7 C559 21F5 BE9F 726A 2895</code> ·{' '}
           <a href={guide('getting-started/install/#from-source')}>Build from source</a>
         </p>
@@ -221,7 +221,7 @@ const helm = `helm install matinee oci://ghcr.io/yeixio/charts/matinee \\
     </main>
 
     <footer>
-      <span>Matinee is free software under the AGPL 3.0 or later.</span>
+      <span>Denlight is free software under the AGPL 3.0 or later.</span>
       <span>Made by <a href="https://yeix.io">Yeix</a> in Juneau, Alaska.</span>
       <span>
         <a href={`${base}docs/`}>Guide</a> · <a href={`${base}roadmap/`}>Roadmap</a> · <a href={`${github}/releases`}>Releases</a> ·{' '}

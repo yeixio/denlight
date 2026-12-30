@@ -6,13 +6,13 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/backup"
+	"github.com/yeixio/denlight/internal/backup"
 )
 
 // Admins list, make, download and restore database backups.
 func TestBackups(t *testing.T) {
 	admin, _, db := newTestServerStore(t, func(s *Server) {
-		s.Backups = &backup.Manager{Store: s.Store, Dir: filepath.Join(s.MediaRoot, "backups"), DBPath: filepath.Join(s.MediaRoot, "matinee.db")}
+		s.Backups = &backup.Manager{Store: s.Store, Dir: filepath.Join(s.MediaRoot, "backups"), DBPath: filepath.Join(s.MediaRoot, "denlight.db")}
 	})
 	admin.do("POST", "/api/v1/setup", credentials{"admin", "correct horse"}, nil)
 	admin, _ = tryLogin(t, admin, "admin", "correct horse")
@@ -55,7 +55,7 @@ func TestBackups(t *testing.T) {
 	if res.StatusCode != http.StatusOK || string(head) != "SQLite format 3\x00" {
 		t.Fatalf("download: %d %q", res.StatusCode, head)
 	}
-	if code := admin.do("GET", "/api/v1/admin/backups/..%2fmatinee.db", nil, nil); code != http.StatusNotFound {
+	if code := admin.do("GET", "/api/v1/admin/backups/..%2fdenlight.db", nil, nil); code != http.StatusNotFound {
 		t.Fatalf("a path out of the folder: %d", code)
 	}
 

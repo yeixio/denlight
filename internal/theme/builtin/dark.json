@@ -2,7 +2,7 @@
   "id": "dark",
   "name": "Dark",
   "description": "True black and crisp white. Easy on the eyes, and on an OLED screen.",
-  "author": "Matinee",
+  "author": "Denlight",
   "scheme": "dark",
   "fonts": { "display": "inter", "body": "inter" },
   "colors": {

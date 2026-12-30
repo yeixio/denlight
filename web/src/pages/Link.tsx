@@ -12,7 +12,7 @@ const pretty = (code: string) => (code.length > 4 ? `${code.slice(0, 4)}-${code.
 
 export function DeviceIcon({ platform, className = 'size-5' }: { platform: string; className?: string }) {
   if (platform === 'homeassistant') return <House className={className} />
-  // Cars with Android built in sign themselves in (the Matinee car app).
+  // Cars with Android built in sign themselves in (the Denlight car app).
   if (platform === 'car') return <Car className={className} />
   return /tv/.test(platform) ? <Tv className={className} /> : <Smartphone className={className} />
 }

@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // A Chromecast plays from a page on Google's servers, so media must allow any origin.

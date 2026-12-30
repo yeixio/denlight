@@ -1,5 +1,5 @@
 // Package psremote plays a PlayStation 4 or 5 on the home network through
-// Matinee, with Remote Play: matinee-psremote (games/psremote, built on
+// Denlight, with Remote Play: denlight-psremote (games/psremote, built on
 // chiaki-ng) pairs with the console and receives its picture and sound,
 // and this package turns them into the RTP packets the game stream sends
 // on to players (see gamestream.Remote). The stream stays between the
@@ -24,9 +24,9 @@ import (
 	"time"
 )
 
-// Bridge runs matinee-psremote.
+// Bridge runs denlight-psremote.
 type Bridge struct {
-	// Path is matinee-psremote's.
+	// Path is denlight-psremote's.
 	Path string
 }
 
@@ -167,7 +167,7 @@ func (b *Bridge) Pair(ctx context.Context, host string, ps5 bool, account, pin s
 		RPKey     string `json:"rpKey"`
 		Target    int    `json:"target"`
 	}
-	env := []string{"MATINEE_PS_ACCOUNT=" + account, "MATINEE_PS_PIN=" + strings.TrimSpace(pin)}
+	env := []string{"DENLIGHT_PS_ACCOUNT=" + account, "DENLIGHT_PS_PIN=" + strings.TrimSpace(pin)}
 	if err := b.run(ctx, 45*time.Second, env, &res, "regist", host, ps(ps5)); err != nil {
 		return Console{}, err
 	}
@@ -180,7 +180,7 @@ func (b *Bridge) Pair(ctx context.Context, host string, ps5 bool, account, pin s
 
 // Wake wakes the console from rest mode.
 func (b *Bridge) Wake(ctx context.Context, c Console) error {
-	return b.run(ctx, 10*time.Second, []string{"MATINEE_PS_REGIST_KEY=" + c.RegistKey}, nil, "wake", c.Host, ps(c.PS5))
+	return b.run(ctx, 10*time.Second, []string{"DENLIGHT_PS_REGIST_KEY=" + c.RegistKey}, nil, "wake", c.Host, ps(c.PS5))
 }
 
 // WakeAndWait wakes the console if it's resting and waits until it's on,

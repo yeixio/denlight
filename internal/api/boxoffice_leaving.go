@@ -6,8 +6,8 @@ import (
 	"slices"
 	"time"
 
-	"github.com/yeixio/matinee/internal/arr"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/arr"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Box Office's clean-up rules list watched titles as leaving soon before

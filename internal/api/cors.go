@@ -23,13 +23,13 @@ import (
 // scheme only the Mac app serves. At home they are a device like the Apple
 // TV, so they get the home network's guest account the same way.
 var appOrigins = map[string]bool{
-	"http://app.matinee.example":  true, // Windows and Xbox (packaging/desktop/windows in matinee-apps)
-	"https://app.matinee.example": true, // Windows and Xbox test builds before 1.0.62
-	"matinee-app://app":           true, // Mac (packaging/desktop/mac)
+	"http://app.denlight.example":  true, // Windows and Xbox (packaging/desktop/windows in denlight-apps)
+	"https://app.denlight.example": true, // Windows and Xbox test builds before 1.0.62
+	"denlight-app://app":           true, // Mac (packaging/desktop/mac)
 }
 
 // fromWebsite reports whether a request comes from another origin's page
-// that isn't one of the Matinee apps.
+// that isn't one of the Denlight apps.
 func fromWebsite(r *http.Request) bool {
 	return crossOrigin(r) && !appOrigins[strings.ToLower(r.Header.Get("Origin"))]
 }

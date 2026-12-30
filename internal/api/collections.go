@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Collections (see store.SavedCollection) and box sets. Anyone can look at

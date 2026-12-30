@@ -1,0 +1,75 @@
+{{- if .Values.metrics.prometheusRule.enabled }}
+{{- $job := include "denlight.fullname" . }}
+# Alerts that playback is getting slow or the server is leaking, from the
+# numbers in /metrics. See the guide's Monitoring page for what each means.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: {{ include "denlight.fullname" . }}
+  labels:
+    {{- include "denlight.labels" . | nindent 4 }}
+    {{- with .Values.metrics.prometheusRule.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  groups:
+    - name: denlight
+      rules:
+        - alert: DenlightDown
+          expr: up{job="{{ $job }}"} == 0
+          for: 5m
+          labels: {severity: critical}
+          annotations:
+            summary: Denlight isn't answering Prometheus.
+        - alert: DenlightSlowStarts
+          # 9 in 10 plays and far seeks should start within this many seconds.
+          expr: histogram_quantile(0.9, sum by (le) (rate(denlight_transcode_start_seconds_bucket{job="{{ $job }}"}[15m]))) > {{ .Values.metrics.prometheusRule.slowStartSeconds }}
+          for: 15m
+          labels: {severity: warning}
+          annotations:
+            summary: "Transcodes take {{ "{{" }} $value | humanize {{ "}}" }}s to start (9 in 10 within that)."
+        - alert: DenlightBuffering
+          # Share of transcoded pieces players waited more than 5 s for.
+          expr: |
+            (sum(rate(denlight_segment_wait_seconds_bucket{job="{{ $job }}",le="+Inf"}[10m])) - sum(rate(denlight_segment_wait_seconds_bucket{job="{{ $job }}",le="5"}[10m])))
+              / sum(rate(denlight_segment_wait_seconds_count{job="{{ $job }}"}[10m])) > 0.05
+          for: 10m
+          labels: {severity: warning}
+          annotations:
+            summary: "Players waited over 5 s for {{ "{{" }} $value | humanizePercentage {{ "}}" }} of transcoded pieces."
+        - alert: DenlightTranscodesTooSlow
+          expr: max(denlight_transcodes_slow{job="{{ $job }}"}) > 0
+          for: 5m
+          labels: {severity: warning}
+          annotations:
+            summary: "{{ "{{" }} $value {{ "}}" }} transcodes make video slower than it plays; their players will buffer."
+        - alert: DenlightFFmpegNotStopping
+          # FFmpegs left running after their transcodes ended.
+          expr: max(denlight_ffmpeg_processes{job="{{ $job }}"} - denlight_transcodes_active{job="{{ $job }}"}) > 0
+          for: 5m
+          labels: {severity: warning}
+          annotations:
+            summary: "{{ "{{" }} $value {{ "}}" }} FFmpeg processes outlived their transcodes."
+        - alert: DenlightGoroutinesGrowing
+          expr: max(denlight_goroutines{job="{{ $job }}"}) > {{ .Values.metrics.prometheusRule.maxGoroutines }}
+          for: 30m
+          labels: {severity: warning}
+          annotations:
+            summary: "Denlight runs {{ "{{" }} $value {{ "}}" }} goroutines; something isn't finishing."
+        - alert: DenlightOpenFilesGrowing
+          expr: max(denlight_open_files{job="{{ $job }}"}) > {{ .Values.metrics.prometheusRule.maxOpenFiles }}
+          for: 30m
+          labels: {severity: warning}
+          annotations:
+            summary: "Denlight has {{ "{{" }} $value {{ "}}" }} files open; something isn't closing them."
+        - alert: DenlightMemoryGrowing
+          # Live memory that keeps climbing for hours is a leak, not a cache.
+          expr: max(denlight_heap_live_bytes{job="{{ $job }}"}) > {{ .Values.metrics.prometheusRule.maxHeapBytes }} and deriv(denlight_heap_live_bytes{job="{{ $job }}"}[6h]) > 0
+          for: 1h
+          labels: {severity: warning}
+          annotations:
+            summary: "Denlight holds {{ "{{" }} $value | humanize1024 {{ "}}" }}B and it keeps growing."
+        {{- with .Values.metrics.prometheusRule.extraRules }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+{{- end }}

@@ -3,17 +3,17 @@ package api
 import (
 	"net/http"
 
-	"github.com/yeixio/matinee/internal/alerts"
-	"github.com/yeixio/matinee/internal/hwaccel"
-	"github.com/yeixio/matinee/internal/scan"
-	"github.com/yeixio/matinee/internal/tz"
+	"github.com/yeixio/denlight/internal/alerts"
+	"github.com/yeixio/denlight/internal/hwaccel"
+	"github.com/yeixio/denlight/internal/scan"
+	"github.com/yeixio/denlight/internal/tz"
 )
 
 // Reset to default (Settings, at the bottom of every group): settings go
 // back to what a new server or account starts with, so a server tuned
 // into a corner works the way it should again.
 //
-// What's reset is how Matinee behaves. What's kept is what took work to
+// What's reset is how Denlight behaves. What's kept is what took work to
 // set up or guards the server: libraries, accounts, profiles and friends,
 // keys (TMDB, OMDb, OpenSubtitles, Podcast Index, the Trakt app), connections (Radarr, Sonarr,
 // Overseerr, Box Office, game hosts, alert email and webhooks), remote

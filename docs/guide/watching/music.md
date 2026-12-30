@@ -40,19 +40,19 @@ Internet radio stations live in your music library too, on the **Radio** tab. Cl
 
 ![The Radio tab: your stations, then trance stations found in the station directory](../images/radio.webp)
 
-To add stations, search **Find stations** by name or pick a genre, then click **Add** next to one. The station directory is [Radio Browser](https://www.radio-browser.info/), a free list of stations kept by its community. A station that isn't listed can be added under **Add by stream address**: paste the address of its stream (Icecast or SHOUTcast), or of a `.pls` or `.m3u` playlist from the station's website, and give it a name if you like. Matinee checks the stream plays before adding it. Hover over a station to rename or remove it.
+To add stations, search **Find stations** by name or pick a genre, then click **Add** next to one. The station directory is [Radio Browser](https://www.radio-browser.info/), a free list of stations kept by its community. A station that isn't listed can be added under **Add by stream address**: paste the address of its stream (Icecast or SHOUTcast), or of a `.pls` or `.m3u` playlist from the station's website, and give it a name if you like. Denlight checks the stream plays before adding it. Hover over a station to rename or remove it.
 
 ![A station playing in the full player, with the song that's on](../images/radio-playing.webp)
 
 From version 1.0.25 the phone apps have the **Radio** tab too: tap a station to play it, find and add stations below yours, and hold a station to remove it. The station and its song show on the lock screen and in the car. On a TV, the **Radio** tab plays the stations you've added, with the song that's on in the player.
 
-Everyone who can see the library can listen; the household's grown-ups add, rename and remove stations. The server plays each station for you, so stations work from anywhere you reach Matinee, and the stream's address stays on the server. Stations that only stream as HLS (`.m3u8`) can't be added yet. A stream on your own network, rather than the internet, needs `MATINEE_PODCASTS_HOME_NETWORK=true` (see [Configuration](/docs/server/configuration/)).
+Everyone who can see the library can listen; the household's grown-ups add, rename and remove stations. The server plays each station for you, so stations work from anywhere you reach Denlight, and the stream's address stays on the server. Stations that only stream as HLS (`.m3u8`) can't be added yet. A stream on your own network, rather than the internet, needs `DENLIGHT_PODCASTS_HOME_NETWORK=true` (see [Configuration](/docs/server/configuration/)).
 <!-- /since -->
 
 <!-- since: v0.1.1 -->
 ## Music keeps playing while you browse
 
-The player sits along the bottom of every page, so you can look around Matinee, or pick the next album, without stopping the song. It has shuffle, back, play, next, repeat, the volume, and a bar to move around the song. Repeat goes from off, to the whole queue, to just this song.
+The player sits along the bottom of every page, so you can look around Denlight, or pick the next album, without stopping the song. It has shuffle, back, play, next, repeat, the volume, and a bar to move around the song. Repeat goes from off, to the whole queue, to just this song.
 
 On a phone, the player sits above the tabs with the song, play and next. Tap it for the full player.
 
@@ -62,7 +62,7 @@ To stop the music and put the player away, click **×** at the right end of the 
 ![On a phone, the player above the tabs with play, next and × (phone)](../images/phone-music-player.webp)
 <!-- /since -->
 
-The media keys on your keyboard, headphones and lock screen work too, and show the song and its cover. Matinee remembers what you were listening to: come back later and it's ready where you stopped.
+The media keys on your keyboard, headphones and lock screen work too, and show the song and its cover. Denlight remembers what you were listening to: come back later and it's ready where you stopped.
 
 ## The full player and the queue
 
@@ -79,7 +79,7 @@ The **Lyrics** button at the top of the full player shows the song's words inste
 
 ![The full player showing a song's words, the line being sung lit up](../images/lyrics.webp)
 
-Matinee looks for a song's words in these places, and uses the first timed ones it finds:
+Denlight looks for a song's words in these places, and uses the first timed ones it finds:
 
 1. A `.lrc` file next to the song with the same name, such as `01 Opening Credits.lrc` beside `01 Opening Credits.flac`. A `.txt` file with the same name works too, for words without times.
 2. The song's own tags. Most taggers can save lyrics into the file, timed or not.
@@ -113,11 +113,11 @@ Shuffle mixes what's left in the queue and keeps the song that's playing; turnin
 <!-- since: v0.1.14 -->
 ## Albums without gaps
 
-Some albums are made to play straight through, with no gap between songs: DJ mixes, live albums, and albums where one song runs into the next. Matinee plays the songs of these albums as one continuous stream, so the music never stops between them. The song names, the time and the queue still move along song by song, and next, back and the seek bar work as usual.
+Some albums are made to play straight through, with no gap between songs: DJ mixes, live albums, and albums where one song runs into the next. Denlight plays the songs of these albums as one continuous stream, so the music never stops between them. The song names, the time and the queue still move along song by song, and next, back and the seek bar work as usual.
 
-Matinee finds these albums by itself. It reads the tags first (a gapless flag from iTunes, a release type of DJ mix or live, or a title or genre like **DJ Mix** or **Mixed by**), and otherwise listens to where songs meet: on a continuous album, one song is still playing when the next one starts. It does this in the background after a scan, an album at a time, alongside the [media analysis](/docs/server/media-analysis/).
+Denlight finds these albums by itself. It reads the tags first (a gapless flag from iTunes, a release type of DJ mix or live, or a title or genre like **DJ Mix** or **Mixed by**), and otherwise listens to where songs meet: on a continuous album, one song is still playing when the next one starts. It does this in the background after a scan, an album at a time, alongside the [media analysis](/docs/server/media-analysis/).
 
-To decide for yourself, use the **Play without gaps** button on the album's page. It's lit when the album plays without gaps; hover over it to see when Matinee turned it on for you. Turn it on or off, and Matinee remembers it for that album, for everyone in your household, on every device. Setting it back to what Matinee heard leaves the decision to Matinee again.
+To decide for yourself, use the **Play without gaps** button on the album's page. It's lit when the album plays without gaps; hover over it to see when Denlight turned it on for you. Turn it on or off, and Denlight remembers it for that album, for everyone in your household, on every device. Setting it back to what Denlight heard leaves the decision to Denlight again.
 
 ![An album page with Play without gaps turned on](../images/album-gapless.webp)
 
@@ -171,7 +171,7 @@ From version 1.0.24 the phone apps show lyrics too: tap the microphone at the to
 <!-- since: v0.1.3 -->
 ## The visualizer
 
-The visualizer fills the screen with the song that's playing: bars that jump with it, a halo round the cover, or rings that pulse with the beat. Open it with the visualizer button at the top of the full player. The left and right arrow keys, or the button at the top right, change the look, and Matinee remembers the one you pick. **Space** pauses, and **Esc** closes it. The buttons and the song's name fade away after a few seconds; move the mouse to bring them back.
+The visualizer fills the screen with the song that's playing: bars that jump with it, a halo round the cover, or rings that pulse with the beat. Open it with the visualizer button at the top of the full player. The left and right arrow keys, or the button at the top right, change the look, and Denlight remembers the one you pick. **Space** pauses, and **Esc** closes it. The buttons and the song's name fade away after a few seconds; move the mouse to bring them back.
 
 ![The visualizer's bars](../images/visualizer.webp)
 
@@ -222,7 +222,7 @@ Updating or restarting the server doesn't lose your music. What's already loaded
 
 ## Covers and artist photos
 
-Matinee uses `cover.jpg` or `folder.jpg` in an album's folder, or a cover embedded in the music files, and `artist.jpg` in an artist's folder. Anything missing comes from MusicBrainz, the Cover Art Archive and Wikidata, which need no key. To use only your own files, set `MATINEE_MUSICBRAINZ=false`.
+Denlight uses `cover.jpg` or `folder.jpg` in an album's folder, or a cover embedded in the music files, and `artist.jpg` in an artist's folder. Anything missing comes from MusicBrainz, the Cover Art Archive and Wikidata, which need no key. To use only your own files, set `DENLIGHT_MUSICBRAINZ=false`.
 
 <!-- since: v0.1.3 -->
 
@@ -232,7 +232,7 @@ Albums tagged as a compilation without an album artist are filed under **Various
 
 ### Finding missing covers
 
-When covers are missing, check the album's folder first: a cover added after the album was scanned is picked up on the next scan. To look again for everything that's missing, an admin opens **Settings → Libraries**, finds the music library, and clicks **Find artwork**. Matinee scans the library's folders and looks up every artist and album without a picture of its own on MusicBrainz again, even ones it couldn't match before. Covers show up as they're found; with a big library that takes a while, since MusicBrainz answers about one question a second.
+When covers are missing, check the album's folder first: a cover added after the album was scanned is picked up on the next scan. To look again for everything that's missing, an admin opens **Settings → Libraries**, finds the music library, and clicks **Find artwork**. Denlight scans the library's folders and looks up every artist and album without a picture of its own on MusicBrainz again, even ones it couldn't match before. Covers show up as they're found; with a big library that takes a while, since MusicBrainz answers about one question a second.
 
 ![Find artwork on a music library in Settings](../images/find-artwork.webp)
 
@@ -243,9 +243,9 @@ Online lookups go by the album and artist names in your tags. An edition note li
 <!-- since: v0.1.7 -->
 ### How albums are matched online
 
-Files tagged with MusicBrainz Picard, Lidarr or beets carry the MusicBrainz id of their album, and Matinee uses it to find the exact album, and the cover of the very release you have. That's the surest way to get every cover: tag your music with one of them, or turn on tag writing in Lidarr.
+Files tagged with MusicBrainz Picard, Lidarr or beets carry the MusicBrainz id of their album, and Denlight uses it to find the exact album, and the cover of the very release you have. That's the surest way to get every cover: tag your music with one of them, or turn on tag writing in Lidarr.
 
-Without ids, Matinee goes by the names in your tags and copes with messy ones:
+Without ids, Denlight goes by the names in your tags and copes with messy ones:
 
 - Notes about the copy, like "(CD 2)", "- Disk 1", "(SAMPLE)", "(Promo)" or "[FLAC]", come off the title.
 - The artist's name comes off the start or end, so "Perfecto Fluoro- Oakenfold" is found as "Perfecto Fluoro".
@@ -263,14 +263,14 @@ When an album has the wrong cover, or none, an admin can pick one. In the browse
 
 ![Picking a cover for an album](../images/cover-picker.webp)
 
-Matinee looks online for covers to pick from, with no key needed:
+Denlight looks online for covers to pick from, with no key needed:
 
 - **Cover Art Archive:** the front cover of each edition MusicBrainz knows about, with its date, country and format, so you can pick the CD, the vinyl or the deluxe edition.
 - **Apple and Deezer:** their store covers for albums with that name by that artist.
 
 Click one to use it. If none is right, paste the address of an image you found online and click **Use**, or, in the browser, **Upload an image** from your computer (JPEG, PNG, WebP or GIF, up to 20 MB).
 
-The server keeps the cover you pick, so it stays through scans, restarts and updates, even when a `cover.jpg` turns up in the album's folder later. To undo it, open the picker again and click **Use the automatic cover**: Matinee looks in the folder, the files and online again, as it does for any album.
+The server keeps the cover you pick, so it stays through scans, restarts and updates, even when a `cover.jpg` turns up in the album's folder later. To undo it, open the picker again and click **Use the automatic cover**: Denlight looks in the folder, the files and online again, as it does for any album.
 
 TVs show the cover you picked, but picking one happens in the browser or a phone app.
 
@@ -278,7 +278,7 @@ TVs show the cover you picked, but picking one happens in the browser or a phone
 
 ## Tags
 
-Artist, album, track number and title come from the tags in your files, so tag them with your favorite tagger before adding them. Without tags, Matinee uses the [folder and file names](/docs/getting-started/organizing-media/#music).
+Artist, album, track number and title come from the tags in your files, so tag them with your favorite tagger before adding them. Without tags, Denlight uses the [folder and file names](/docs/getting-started/organizing-media/#music).
 
 <!-- since: v0.1.7 -->
 ### Soundtracks and compilations

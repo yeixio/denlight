@@ -10,7 +10,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Auto-play: when an episode's credits start (or near its end), players

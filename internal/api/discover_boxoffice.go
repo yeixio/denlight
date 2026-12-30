@@ -9,9 +9,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/arr"
-	"github.com/yeixio/matinee/internal/overseerr"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/arr"
+	"github.com/yeixio/denlight/internal/overseerr"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Box Office in place of Overseerr: when Radarr or Sonarr goes to a Box
@@ -40,7 +40,7 @@ func (s *Server) boxOfficeDiscovery(ctx context.Context) (*arr.Client, bool) {
 	return nil, false
 }
 
-// Matinee's row ids, and Box Office's for the same rows.
+// Denlight's row ids, and Box Office's for the same rows.
 var boxOfficeRowIDs = map[string]string{
 	"trending":        "trending",
 	"popular-movies":  "popular-movies",
@@ -50,7 +50,7 @@ var boxOfficeRowIDs = map[string]string{
 	"for-you":         "for-you",
 }
 
-// boxOfficeHaveRow is Matinee's id for one of Box Office's "Because you
+// boxOfficeHaveRow is Denlight's id for one of Box Office's "Because you
 // have …" rows (because-{movie,series}-{tmdb id}): have-{movie,show}-{tmdb
 // id}. ok is false for any other row.
 func boxOfficeHaveRow(boID string) (id string, ok bool) {
@@ -68,7 +68,7 @@ func boxOfficeHaveRow(boID string) (id string, ok bool) {
 	return "have-" + kind + "-" + num, true
 }
 
-// boxOfficeRowID is Box Office's id for one of Matinee's rows, other than
+// boxOfficeRowID is Box Office's id for one of Denlight's rows, other than
 // the because-{item id} ones.
 func boxOfficeRowID(id string) string {
 	if v, ok := boxOfficeRowIDs[id]; ok {
@@ -96,7 +96,7 @@ func boxOfficeKind(kind string) string {
 	return kind
 }
 
-// boxOfficeStatus is where a title from Box Office stands for Matinee: in
+// boxOfficeStatus is where a title from Box Office stands for Denlight: in
 // a library here, on its way (Box Office has it), asked for, or none.
 func (s *Server) boxOfficeStatus(ctx context.Context, t arr.BoxOfficeTitle) (discoverTitle, error) {
 	kind := "movie"
@@ -217,12 +217,12 @@ func (s *Server) discoverFromBoxOffice(w http.ResponseWriter, r *http.Request, c
 	// The rest are Box Office's own home rows, in its order, so Discover
 	// here has every row Box Office's Discover has: its lists, and a
 	// "Because you have …" row for some of what's in the libraries.
-	matinee := map[string]string{}
+	denlight := map[string]string{}
 	for id, boID := range boxOfficeRowIDs {
-		matinee[boID] = id
+		denlight[boID] = id
 	}
 	for _, br := range home.Rows {
-		row := discoverRow{ID: matinee[br.ID], Title: br.Title, More: br.More}
+		row := discoverRow{ID: denlight[br.ID], Title: br.Title, More: br.More}
 		if id, ok := boxOfficeHaveRow(br.ID); ok {
 			row.ID, row.Have = id, br.Because
 			if row.Have == "" {

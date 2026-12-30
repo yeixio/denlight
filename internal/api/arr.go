@@ -16,8 +16,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/arr"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/arr"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Radarr and Sonarr, connected by an admin, let people ask for movies and
@@ -396,7 +396,7 @@ func (s *Server) putIntegration(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	c.URL = res.URL
-	// Defaults for what's added from Matinee: the admin's pick, else the app's first.
+	// Defaults for what's added from Denlight: the admin's pick, else the app's first.
 	if c.QualityProfileID == 0 && len(res.QualityProfiles) > 0 {
 		c.QualityProfileID = res.QualityProfiles[0].ID
 	}
@@ -1078,13 +1078,13 @@ func (s *Server) reportIssue(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusCreated, v)
 }
 
-// unreadableNote is the note on the problem Matinee reports itself for a
+// unreadableNote is the note on the problem Denlight reports itself for a
 // video it gave up reading.
-const unreadableNote = "Reported by Matinee: reading this file keeps timing out while its share answers, so it's most likely damaged (for example, a download whose end was never written)."
+const unreadableNote = "Reported by Denlight: reading this file keeps timing out while its share answers, so it's most likely damaged (for example, a download whose end was never written)."
 
-// cutOffNote is the note on the problem Matinee reports itself for a video
+// cutOffNote is the note on the problem Denlight reports itself for a video
 // whose data stops well before its end.
-const cutOffNote = "Reported by Matinee: this copy stops at %s, well before its end (a download whose end was never written)."
+const cutOffNote = "Reported by Denlight: this copy stops at %s, well before its end (a download whose end was never written)."
 
 // ReportCutOff reports a problem with a video the media analysis found cut
 // off before its end, as ReportUnreadable does for one it gave up reading.

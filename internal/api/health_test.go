@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/health"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/health"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // The admin dashboard: how the server is doing, its disks, and its log.

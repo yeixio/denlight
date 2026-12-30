@@ -9,9 +9,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/arr"
-	"github.com/yeixio/matinee/internal/live"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/arr"
+	"github.com/yeixio/denlight/internal/live"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Notifications tell people things in the apps: when Box Office (the
@@ -19,7 +19,7 @@ import (
 // found something they asked for, when it's ready to watch, and, for
 // admins, when a download fails or looks unsafe.
 //
-// When Matinee's Radarr or Sonarr connection goes to Box Office, Matinee
+// When Denlight's Radarr or Sonarr connection goes to Box Office, Denlight
 // reads Box Office's feed of notifications with the same address and API
 // key (GET /api/v3/boxoffice/notifications), so there's nothing else to set
 // up. Each notification goes to the people who asked for its title, and to
@@ -41,10 +41,10 @@ const (
 	adminsOff      = "off"      // only titles they asked for themselves
 )
 
-// notifyEvery is how often Matinee reads Box Office's feed.
+// notifyEvery is how often Denlight reads Box Office's feed.
 const notifyEvery = 30 * time.Second
 
-// boxOffices is what Matinee knows about the Box Offices it reads from,
+// boxOffices is what Denlight knows about the Box Offices it reads from,
 // for Settings.
 type boxOffices struct {
 	mu  sync.Mutex
@@ -56,7 +56,7 @@ type boxOfficeState struct {
 	ID        string  `json:"id,omitempty"` // empty: it isn't Box Office (or doesn't send notifications)
 	CheckedAt int64   `json:"checkedAt"`    // milliseconds
 	Error     string  `json:"error,omitempty"`
-	// Features are what it said it has, nil until Matinee has asked.
+	// Features are what it said it has, nil until Denlight has asked.
 	Features []string `json:"-"`
 }
 
@@ -70,7 +70,7 @@ func (b *boxOffices) set(app arr.App, st boxOfficeState) {
 	b.ids[app] = st
 }
 
-// forget drops what Matinee heard from an app, when its connection changes.
+// forget drops what Denlight heard from an app, when its connection changes.
 func (b *boxOffices) forget(app arr.App) {
 	b.mu.Lock()
 	defer b.mu.Unlock()

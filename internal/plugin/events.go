@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Event is something that happened on the server, as plugins hear of it.

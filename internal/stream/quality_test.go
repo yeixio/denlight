@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 func ids(steps []Step) string {

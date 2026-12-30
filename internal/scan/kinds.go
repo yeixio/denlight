@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/namefix"
-	"github.com/yeixio/matinee/internal/probe"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/namefix"
+	"github.com/yeixio/denlight/internal/probe"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Kind is a type of library: which files belong in it and how they're filed.

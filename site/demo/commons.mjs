@@ -8,7 +8,7 @@ import path from 'node:path'
 import sharp from 'sharp'
 
 // Wikimedia asks automated clients to say who they are.
-const agent = 'MatineeDocsScreenshots/1.0 (https://github.com/yeixio/matinee)'
+const agent = 'DenlightDocsScreenshots/1.0 (https://github.com/yeixio/denlight)'
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 /** The original file's address on upload.wikimedia.org, from its name on Commons. */

@@ -66,7 +66,7 @@ export function timeLeft(sec: number, until: number, speed: number): number {
 }
 
 // The speed someone last picked, per profile; 1 when none.
-const speedKey = (user?: number) => `matinee.books.speed.${user ?? 0}`
+const speedKey = (user?: number) => `denlight.books.speed.${user ?? 0}`
 
 export function savedSpeed(user?: number): number {
   try {

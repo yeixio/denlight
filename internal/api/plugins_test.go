@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/plugin"
+	"github.com/yeixio/denlight/internal/plugin"
 )
 
 // A player's page is served at the path the manifest names, walled off

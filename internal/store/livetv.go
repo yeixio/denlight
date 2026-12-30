@@ -12,7 +12,7 @@ import (
 )
 
 // Live TV: an admin adds sources (an M3U playlist, or a pick of iptv-org's
-// lists, each with an optional XMLTV guide), Matinee reads their channels
+// lists, each with an optional XMLTV guide), Denlight reads their channels
 // into live_channels and the guide into live_programs, and checks each
 // channel's stream now and then (see internal/livetv and api/livetv.go).
 // Channels whose checks keep failing are broken, and only admins see them.

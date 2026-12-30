@@ -10,7 +10,7 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Daily shows, such as talk shows and the news, are named by air date.

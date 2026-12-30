@@ -15,7 +15,7 @@ import (
 	"github.com/coder/websocket"
 )
 
-// How Matinee talks to a game host, over HTTP with the host's token as a
+// How Denlight talks to a game host, over HTTP with the host's token as a
 // bearer token:
 //
 //	GET /v1/games              the installed games: {"games": [Game, …]}
@@ -26,7 +26,7 @@ import (
 // On the play socket the host first sends a Hello as text, then binary
 // messages of a kind byte and an RTP packet, as the direct stream does:
 // KindVideo (H.264, packetization mode 1, keyframes with their SPS and
-// PPS) and KindAudio (Opus, 48 kHz stereo). Matinee sends the player's
+// PPS) and KindAudio (Opus, 48 kHz stereo). Denlight sends the player's
 // input messages as they come (1 port lo hi: buttons, 3 port axis v: a
 // stick; see gamestream.Session.input; 4 to 8: the keyboard and mouse,
 // see kbm.go). Closing the socket ends the game.
@@ -47,7 +47,7 @@ type Hello struct {
 	Encoder string `json:"encoder,omitempty"`
 }
 
-// Client is Matinee's side of a game host.
+// Client is Denlight's side of a game host.
 type Client struct {
 	// URL is the host's address, such as http://steam:7174.
 	URL   string

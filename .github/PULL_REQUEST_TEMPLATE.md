@@ -13,7 +13,7 @@ Fixes #
 
 ## Checklist
 
-- [ ] I agree to the [Matinee Contributor License Agreement](../CLA.md).
+- [ ] I agree to the [Denlight Contributor License Agreement](../CLA.md).
 - [ ] Tests added or updated where it makes sense
 - [ ] Docs or README updated if behavior changed
 - [ ] Which apps get this? `docs/features.json` says so for each app; any app that doesn't get it yet links the issue that adds it

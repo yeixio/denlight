@@ -5,9 +5,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/probe"
-	"github.com/yeixio/matinee/internal/rating"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/probe"
+	"github.com/yeixio/denlight/internal/rating"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // After each episode comes the next, across seasons but not into specials,

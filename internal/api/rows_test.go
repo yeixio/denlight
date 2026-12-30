@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/store/storetest"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/store/storetest"
 )
 
 // Rows with more titles than they show say so, and /rows/{id} has them all.

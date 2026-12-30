@@ -60,7 +60,7 @@ The web player knows mobile data where the browser says (Chrome on Android does,
 
 **Limit away from home** sets the best quality a device gets when it isn't on your home network, for a slow upload at home or someone's data plan. Anything better is converted down to it, and the player only offers steps up to it. The limit works even with adaptive quality off: a file over it plays as one converted stream at the limit.
 
-Devices on the home network are never limited. See [Home network](/docs/server/home-network/) for how Matinee tells them apart.
+Devices on the home network are never limited. See [Home network](/docs/server/home-network/) for how Denlight tells them apart.
 
 ## What it costs the server
 
@@ -70,7 +70,7 @@ An adaptive stream converts the picture into every step at once, so each one cou
 - **Without a GPU**, an adaptive stream makes two steps: the best one that fits the film and one from the middle, so the CPU can keep up.
 <!-- since: v0.2.14 -->
 - **Without a GPU, 4K HDR films start at 720p.** Decoding a 4K picture and making it SDR is the heaviest thing a server does: an ordinary CPU, like an older Mac mini's, only manages it at about real time for 1080p, so the player keeps catching up and stalling. At 720p it runs nearly twice as fast. Servers with 16 or more CPU threads keep 1080p.
-- **Matinee learns what your CPU can do.** About 45 seconds into each conversion on the CPU it checks how far ahead of the player it is. Too close, and the next conversions of files like it (as big, and as HDR) start a step lower (two when it was slower than real time); with lots to spare, a step comes back. A player that keeps buffering on Auto starts its stream again on its own, so it gets the lighter one. Picking a quality in the player still gets that quality.
+- **Denlight learns what your CPU can do.** About 45 seconds into each conversion on the CPU it checks how far ahead of the player it is. Too close, and the next conversions of files like it (as big, and as HDR) start a step lower (two when it was slower than real time); with lots to spare, a step comes back. A player that keeps buffering on Auto starts its stream again on its own, so it gets the lighter one. Picking a quality in the player still gets that quality.
 - **Slow servers get a head start.** For 4K HDR on the CPU, or a kind of file your CPU has struggled with before, playback starts once about 12 seconds are ready (waiting at most 20 seconds), so the player starts a little later but doesn't keep stopping to buffer.
 <!-- /since -->
 - Steps bigger than the file are left out: a 720p episode is never made in 1080p.
@@ -85,6 +85,6 @@ On a Raspberry Pi or a small NAS without a GPU, leave adaptive quality off and s
 <!-- /until -->
 <!-- since: v0.2.14 -->
 :::tip
-On a Raspberry Pi, an older Mac mini or a small NAS without a GPU, keep adaptive quality on: Matinee sizes its streams to what the CPU keeps up with. A limit away from home lightens remote playback further.
+On a Raspberry Pi, an older Mac mini or a small NAS without a GPU, keep adaptive quality on: Denlight sizes its streams to what the CPU keeps up with. A limit away from home lightens remote playback further.
 :::
 <!-- /since -->

@@ -1,4 +1,4 @@
-// Package discovery announces a Matinee server on the local network with
+// Package discovery announces a Denlight server on the local network with
 // DNS-SD over multicast DNS, so the apps can list it without anyone typing
 // an address.
 package discovery
@@ -14,16 +14,24 @@ import (
 )
 
 // Service is the DNS-SD service type the apps browse for.
-const Service = "_matinee._tcp"
+const Service = "_denlight._tcp"
+
+// OldService is the service type from before the project was renamed. The
+// server announces itself under it too, so apps that haven't updated yet
+// still find it.
+const OldService = "_matinee._tcp"
+
+// services are the types Run announces under.
+var services = []string{Service, OldService}
 
 // Announcement is what the apps see in their list of servers nearby.
 type Announcement struct {
-	Name    string // shown in the list, such as "Matinee"
-	Port    int    // where this host serves Matinee
+	Name    string // shown in the list, such as "Denlight"
+	Port    int    // where this host serves Denlight
 	URL     string // optional: the server's address away from home
 	Version string
 	UUID    string // the server's own id (api.ServerUUID)
-	// Home means this host's IP and Port reach Matinee directly from the home
+	// Home means this host's IP and Port reach Denlight directly from the home
 	// network, so devices there can use it without signing in. Otherwise
 	// apps connect to URL.
 	Home bool
@@ -31,6 +39,7 @@ type Announcement struct {
 
 // TXT is the record the apps read: who's answering, and where to connect.
 func (a Announcement) TXT() []string {
+	// product stays matinee for apps from before the rename (see GET /server).
 	txt := []string{"product=matinee", "version=" + a.Version}
 	if a.UUID != "" {
 		txt = append(txt, "id="+a.UUID)
@@ -51,11 +60,13 @@ func Run(ctx context.Context, a Announcement, log *slog.Logger) error {
 	name := instanceName(a)
 	delay := retryFirst
 	for {
-		server, err := register(name, Service, "local.", a.Port, a.TXT(), homeInterfaces())
+		servers, err := registerAll(name, a, homeInterfaces())
 		if err == nil {
 			log.Info("announcing on the local network", "name", name, "port", a.Port, "url", a.URL)
 			<-ctx.Done()
-			server.Shutdown()
+			for _, s := range servers {
+				s.Shutdown()
+			}
 			return nil
 		}
 		log.Warn("can't announce on the local network yet; trying again", "err", err, "retry_in", delay)
@@ -68,10 +79,10 @@ func Run(ctx context.Context, a Announcement, log *slog.Logger) error {
 	}
 }
 
-// instanceName is the name a is announced under: its own, or Matinee.
+// instanceName is the name a is announced under: its own, or Denlight.
 func instanceName(a Announcement) string {
 	if a.Name == "" {
-		return "Matinee"
+		return "Denlight"
 	}
 	return a.Name
 }
@@ -82,6 +93,22 @@ var (
 	retryFirst = 2 * time.Second
 	retryMax   = time.Minute
 )
+
+// registerAll announces a under every service type, or none of them.
+func registerAll(name string, a Announcement, ifaces []net.Interface) ([]shutdowner, error) {
+	var servers []shutdowner
+	for _, service := range services {
+		s, err := register(name, service, "local.", a.Port, a.TXT(), ifaces)
+		if err != nil {
+			for _, s := range servers {
+				s.Shutdown()
+			}
+			return nil, err
+		}
+		servers = append(servers, s)
+	}
+	return servers, nil
+}
 
 // register is zeroconf.Register, swapped in tests.
 var register = func(instance, service, domain string, port int, text []string, ifaces []net.Interface) (shutdowner, error) {

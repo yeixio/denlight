@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // libraryFolders checks the folders asked for a library (id, 0 for a new

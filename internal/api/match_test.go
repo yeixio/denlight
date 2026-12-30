@@ -6,8 +6,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/metadata"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/metadata"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 type fakeMatcher struct {

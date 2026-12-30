@@ -2,7 +2,7 @@
   "id": "light",
   "name": "Light",
   "description": "Warm paper white with coral, for a bright room.",
-  "author": "Matinee",
+  "author": "Denlight",
   "scheme": "light",
   "fonts": { "display": "fraunces", "body": "inter" },
   "colors": {

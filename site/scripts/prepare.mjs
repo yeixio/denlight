@@ -55,7 +55,7 @@ for (const file of walk(out).filter((f) => /\.mdx?$/.test(f))) {
   text = text.replace(/\]\(\/docs\//g, `](${base}docs/`)
   if (!released) {
     const rel = path.relative(out, file)
-    text = text.replace(/^---\n/, `---\neditUrl: https://github.com/yeixio/matinee/edit/main/docs/guide/${rel}\n`)
+    text = text.replace(/^---\n/, `---\neditUrl: https://github.com/yeixio/denlight/edit/main/docs/guide/${rel}\n`)
   }
   writeFileSync(file, text)
 }
@@ -88,7 +88,7 @@ const notes = existsSync(notesDir)
 mkdirSync(path.join(out, 'releases'), { recursive: true })
 notes.forEach((v, i) => {
   const body = readFileSync(path.join(notesDir, `${v}.md`), 'utf8')
-  writeFileSync(path.join(out, 'releases', `${v}.md`), `---\ntitle: Matinee ${v}\nsidebar:\n  label: ${v}\n  order: ${i}\n---\n\n${body}`)
+  writeFileSync(path.join(out, 'releases', `${v}.md`), `---\ntitle: Denlight ${v}\nsidebar:\n  label: ${v}\n  order: ${i}\n---\n\n${body}`)
 })
 
 // The sidebar comes from the guide's sidebar.json, plus the release notes.

@@ -1,0 +1,14 @@
+[Unit]
+Description=Install a Denlight update an admin asked for in Settings
+Documentation=https://denlight.yeix.io/docs/server/updates/
+
+# The server (user denlight) asks by making this file. The update service
+# only ever upgrades the denlight package from this system's own
+# repositories. To install updates only by hand:
+#   systemctl disable --now denlight-update.path
+[Path]
+PathExists=/var/lib/denlight/update/request
+Unit=denlight-update.service
+
+[Install]
+WantedBy=multi-user.target

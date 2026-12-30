@@ -15,7 +15,7 @@ There are three kinds:
 | --- | --- |
 | **Smart** | Rules, such as "unwatched 80s action" or "kids movies under 90 minutes". Titles join and leave by themselves as your library and your watching change. |
 | **Hand-picked** | Titles you add one by one, such as "Movie night" or "Dad's favorites". |
-| **Box sets** | Series of films from TMDB, such as a trilogy. Matinee makes these by itself from what's in your library. |
+| **Box sets** | Series of films from TMDB, such as a trilogy. Denlight makes these by itself from what's in your library. |
 
 New servers start with three smart collections for everyone: **Recently added**, **Unwatched** and **Short enough for tonight**.
 

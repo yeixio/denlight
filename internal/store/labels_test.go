@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/store/storetest"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/store/storetest"
 )
 
 // Albums keep the record label their files name, one spelling per label;

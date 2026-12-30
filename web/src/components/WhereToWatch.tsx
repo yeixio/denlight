@@ -12,7 +12,7 @@ import { formatLocale } from '../i18n'
 // without one, or when nothing is known, it shows nothing. The country is
 // the browser's until someone picks another, kept on this device.
 
-const countryKey = 'matinee.watchCountry'
+const countryKey = 'denlight.watchCountry'
 
 // browserCountry is the country in the browser's languages, such as "US"
 // from en-US, or "" when none says.

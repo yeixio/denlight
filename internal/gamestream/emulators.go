@@ -14,8 +14,8 @@ import (
 
 // An admin can add an emulator of their own: any libretro core built for
 // this server's kind of computer (a Linux .so), put in Config.UserCoreDir
-// by uploading it in Settings or by hand. Matinee asks it which files it
-// plays (matinee-game-runner --info), and it plays those, ahead of the
+// by uploading it in Settings or by hand. Denlight asks it which files it
+// plays (denlight-game-runner --info), and it plays those, ahead of the
 // built-in emulators. It runs as its own process like the built-in ones, so
 // one that crashes only stops its own game.
 
@@ -27,7 +27,7 @@ type Emulator struct {
 	// Systems are the built-in systems it plays, by name.
 	Systems    []string `json:"systems,omitempty"`
 	Extensions []string `json:"extensions"`
-	// BuiltIn says it came with Matinee and can't be removed.
+	// BuiltIn says it came with Denlight and can't be removed.
 	BuiltIn bool `json:"builtIn"`
 	// Error is why an added emulator can't be used.
 	Error string `json:"error,omitempty"`

@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/yeixio/matinee/internal/slowfs"
+	"github.com/yeixio/denlight/internal/slowfs"
 )
 
 // jumpWait is how long Damaged gives FFmpeg to read a second of a file

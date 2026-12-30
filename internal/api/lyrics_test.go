@@ -10,9 +10,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/lyrics"
-	"github.com/yeixio/matinee/internal/probe"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/lyrics"
+	"github.com/yeixio/denlight/internal/probe"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 func TestLyrics(t *testing.T) {

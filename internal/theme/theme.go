@@ -1,4 +1,4 @@
-// Package theme holds Matinee's colour themes: the ones built in, and ones
+// Package theme holds Denlight's colour themes: the ones built in, and ones
 // an admin adds by putting a theme file in the data directory's themes folder.
 //
 // A theme is a small JSON file of colours and font names, never code, so it
@@ -24,6 +24,9 @@ import (
 )
 
 // Default is the theme people see until they or an admin pick another.
+//
+// Its id is still "matinee", from before the project was renamed: people
+// and apps have it saved as their pick, and nobody sees the id.
 const Default = "matinee"
 
 //go:embed builtin/*.json
@@ -40,7 +43,7 @@ type Theme struct {
 	Scheme string `json:"scheme"`
 	Fonts  Fonts  `json:"fonts"`
 	Colors Colors `json:"colors"`
-	// BuiltIn is set by the server for the themes that ship with Matinee.
+	// BuiltIn is set by the server for the themes that ship with Denlight.
 	BuiltIn bool `json:"builtIn"`
 }
 
@@ -83,7 +86,7 @@ type Colors struct {
 	Veil         string `json:"veil"`         // tints a backdrop towards the page
 }
 
-// Builtin returns the themes that ship with Matinee, Default first.
+// Builtin returns the themes that ship with Denlight, Default first.
 func Builtin() []Theme {
 	entries, _ := fs.ReadDir(builtinFS, "builtin")
 	var out []Theme

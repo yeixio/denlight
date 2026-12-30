@@ -11,10 +11,10 @@ import (
 	"strings"
 )
 
-// UserAgent is sent with Matinee's own requests, for playlists and guides.
-const UserAgent = "Matinee/1.0 (+https://matinee.yeix.io)"
+// UserAgent is sent with Denlight's own requests, for playlists and guides.
+const UserAgent = "Denlight/1.0 (+https://denlight.yeix.io)"
 
-// Limits on what Matinee reads.
+// Limits on what Denlight reads.
 const (
 	maxPlaylist = 64 << 20  // an M3U file
 	maxGuide    = 512 << 20 // an XMLTV file, after unzipping it is read as it comes
@@ -26,8 +26,8 @@ var (
 	// ErrNotPlaylist means the address answered with something that isn't
 	// an M3U playlist, such as a web page.
 	ErrNotPlaylist = errors.New("that address isn't a channel playlist (M3U)")
-	// ErrNoChannels means the playlist lists no channels Matinee can play.
-	ErrNoChannels = errors.New("that playlist has no channels Matinee can play")
+	// ErrNoChannels means the playlist lists no channels Denlight can play.
+	ErrNoChannels = errors.New("that playlist has no channels Denlight can play")
 )
 
 // Normalize checks an address and fills in https:// when it's left out.
@@ -51,7 +51,7 @@ type StatusError struct{ Status string }
 
 func (e *StatusError) Error() string { return "it answered " + e.Status }
 
-// Open fetches an address, with Matinee's user agent.
+// Open fetches an address, with Denlight's user agent.
 func Open(ctx context.Context, client *http.Client, addr string) (*http.Response, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, addr, nil)
 	if err != nil {

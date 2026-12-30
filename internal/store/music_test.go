@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/store/storetest"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/store/storetest"
 )
 
 // An artist's tracks play album by album, oldest first, each in disc and

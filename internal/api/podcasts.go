@@ -10,8 +10,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/podcast"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/podcast"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Podcasts (see internal/podcast): a podcast library holds shows followed

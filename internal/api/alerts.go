@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/matinee/internal/alerts"
+	"github.com/yeixio/denlight/internal/alerts"
 )
 
 // Admin alerts (Settings → Server health → Alerts): the server emails an

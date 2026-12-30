@@ -28,13 +28,13 @@ func TestRunsKeepEarlierRuns(t *testing.T) {
 
 	// A run that stopped cleanly.
 	_, first, log := logTo(t, dir, t0)
-	log.Info("matinee started")
+	log.Info("denlight started")
 	log.Warn("slow disk", "path", "/media")
 	first.Close(true)
 
 	// A run that was killed: it never closes.
 	_, second, log := logTo(t, dir, t0.Add(time.Hour))
-	log.Info("matinee started")
+	log.Info("denlight started")
 	log.Error("database went away", "err", "connection refused")
 	second.mu.Lock()
 	second.f.Close()
@@ -43,7 +43,7 @@ func TestRunsKeepEarlierRuns(t *testing.T) {
 
 	// This run.
 	_, runs, log := logTo(t, dir, t0.Add(2*time.Hour))
-	log.Info("matinee started")
+	log.Info("denlight started")
 	defer runs.Close(true)
 
 	list := runs.List()
@@ -73,7 +73,7 @@ func TestRunsKeepEarlierRuns(t *testing.T) {
 		t.Errorf("paged = %+v %v", lines, more)
 	}
 	lines, _, _ = runs.Lines(second.ID(), Query{Before: lines[0].Seq})
-	if len(lines) != 1 || lines[0].Message != "matinee started" {
+	if len(lines) != 1 || lines[0].Message != "denlight started" {
 		t.Errorf("older = %+v", lines)
 	}
 	if _, _, err := runs.Lines("../etc", Query{}); err == nil {
@@ -125,7 +125,7 @@ func TestRunsRotate(t *testing.T) {
 // A real crash: a child process panics, and the panic is in its run's
 // .crash file afterwards.
 func TestRunsKeepCrash(t *testing.T) {
-	if dir := os.Getenv("MATINEE_TEST_CRASH_DIR"); dir != "" {
+	if dir := os.Getenv("DENLIGHT_TEST_CRASH_DIR"); dir != "" {
 		_, _, log := logTo(t, dir, time.Now())
 		log.Info("about to crash")
 		go func() { panic("something broke") }()
@@ -134,7 +134,7 @@ func TestRunsKeepCrash(t *testing.T) {
 	}
 	dir := t.TempDir()
 	cmd := exec.Command(os.Args[0], "-test.run=^TestRunsKeepCrash$")
-	cmd.Env = append(os.Environ(), "MATINEE_TEST_CRASH_DIR="+dir)
+	cmd.Env = append(os.Environ(), "DENLIGHT_TEST_CRASH_DIR="+dir)
 	if err := cmd.Run(); err == nil {
 		t.Fatal("the child didn't crash")
 	}

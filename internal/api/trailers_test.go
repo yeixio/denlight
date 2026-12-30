@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/metadata"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/metadata"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 type fakeTrailers struct{ calls int }

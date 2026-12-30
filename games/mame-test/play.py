@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plays a MAME set with matinee-game-runner for a few seconds and checks
+"""Plays a MAME set with denlight-game-runner for a few seconds and checks
 it draws a picture: the arcade emulator's smoke test.
 
     play.py <runner> <core.so> <set.zip> [seconds]

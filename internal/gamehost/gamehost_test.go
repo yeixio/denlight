@@ -284,17 +284,17 @@ func TestDesktop(t *testing.T) {
 	host := httptest.NewServer((&Host{Token: "t", Desktop: desk.URL}).Handler())
 	defer host.Close()
 	c := &Client{URL: host.URL, Token: "t"}
-	// Matinee's side, passing on what comes after /desktop/.
-	matinee := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	// Denlight's side, passing on what comes after /desktop/.
+	denlight := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		c.Desktop(strings.TrimPrefix(r.URL.Path, "/desktop/")).ServeHTTP(w, r)
 	}))
-	defer matinee.Close()
+	defer denlight.Close()
 
 	if resp, err := http.Get(host.URL + DesktopPath + "web/index.html"); err != nil || resp.StatusCode != http.StatusUnauthorized {
 		t.Fatalf("desktop without the token: %v %v", resp, err)
 	}
-	req, _ := http.NewRequest("GET", matinee.URL+"/desktop/web/index.html?autoconnect=true", nil)
-	req.Header.Set("Cookie", "matinee_session=secret")
+	req, _ := http.NewRequest("GET", denlight.URL+"/desktop/web/index.html?autoconnect=true", nil)
+	req.Header.Set("Cookie", "denlight_session=secret")
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		t.Fatal(err)
@@ -306,7 +306,7 @@ func TestDesktop(t *testing.T) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
-	ws, _, err := websocket.Dial(ctx, "ws"+strings.TrimPrefix(matinee.URL, "http")+"/desktop/websockify", nil)
+	ws, _, err := websocket.Dial(ctx, "ws"+strings.TrimPrefix(denlight.URL, "http")+"/desktop/websockify", nil)
 	if err != nil {
 		t.Fatal(err)
 	}

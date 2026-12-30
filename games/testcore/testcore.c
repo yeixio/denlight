@@ -3,7 +3,7 @@
 // The lag test: a tiny libretro "game" that needs no game file. A square
 // moves with the d-pad, the whole picture flashes white while A or B is held
 // (film the screen and the controller together to time it), and Start
-// plays a beep. Matinee's tests also use it to check that pictures, sound
+// plays a beep. Denlight's tests also use it to check that pictures, sound
 // and button presses make it through.
 
 #include <stdbool.h>
@@ -14,7 +14,7 @@
 #include "../runner/libretro.h"
 
 // Built with other extensions, it stands in for an emulator an admin
-// added, in Matinee's tests.
+// added, in Denlight's tests.
 #ifndef LAGTEST_EXTENSIONS
 #define LAGTEST_EXTENSIONS ""
 #endif
@@ -23,7 +23,7 @@
 #define H 240
 // Built with LAGTEST_LATE_RATES, it starts out saying 60 frames a second at
 // 48 kHz, then, like MAME, tells the real rates once it runs (50 frames a
-// second at 44.1 kHz), in Matinee's tests.
+// second at 44.1 kHz), in Denlight's tests.
 #ifdef LAGTEST_LATE_RATES
 #define RATE 44100
 #define FPS 50
@@ -71,7 +71,7 @@ RETRO_API unsigned retro_api_version(void) { return RETRO_API_VERSION; }
 
 RETRO_API void retro_get_system_info(struct retro_system_info *info) {
   memset(info, 0, sizeof *info);
-  info->library_name = "Matinee lag test";
+  info->library_name = "Denlight lag test";
   info->library_version = "1";
   info->valid_extensions = LAGTEST_EXTENSIONS;
 }

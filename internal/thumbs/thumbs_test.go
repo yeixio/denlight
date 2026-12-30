@@ -14,11 +14,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/probe"
-	"github.com/yeixio/matinee/internal/scan"
-	"github.com/yeixio/matinee/internal/slowfs"
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/store/storetest"
+	"github.com/yeixio/denlight/internal/probe"
+	"github.com/yeixio/denlight/internal/scan"
+	"github.com/yeixio/denlight/internal/slowfs"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/store/storetest"
 )
 
 func TestInterval(t *testing.T) {

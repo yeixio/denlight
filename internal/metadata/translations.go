@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Translator is a provider that also knows titles' text in other languages.

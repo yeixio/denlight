@@ -1,7 +1,7 @@
 // Package importer brings watch history, collections and custom posters
-// over from another media server's data folder, so switching to Matinee
+// over from another media server's data folder, so switching to Denlight
 // doesn't mean starting again. The media files stay where they are: what
-// the other server knew about a file is matched to Matinee's item for the
+// the other server knew about a file is matched to Denlight's item for the
 // same file, by path, after the admin's path changes (the two servers may
 // see the same share under different folders).
 //

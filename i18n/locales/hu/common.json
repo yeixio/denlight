@@ -266,7 +266,7 @@
       "description": "Meleg papírfehér korallal, világos szobához."
     },
     "matinee": {
-      "name": "Matinee",
+      "name": "Denlight",
       "description": "Meleg színházi sötét korall kiemeléssel. A ház saját stílusa."
     },
     "sci-fi": {
@@ -427,7 +427,7 @@
     "instrumental": "Instrumentális",
     "lyricsFromLrclib": "Dalszöveg: LRCLIB",
     "gapless": "Lejátszás szünetek nélkül",
-    "gaplessHeard": "A Matinee hallotta, hogy ezek a dalok egymásba folynak, ezért szünetek nélkül szólnak.",
+    "gaplessHeard": "A Denlight hallotta, hogy ezek a dalok egymásba folynak, ezért szünetek nélkül szólnak.",
     "gaplessOn": "Szünetek nélkül szól",
     "gaplessOff": "Szünetekkel szól a dalok között"
   },
@@ -587,7 +587,7 @@
     "intro": "Nézd ezt barátokkal vagy a családdal más eszközökön. A lejátszás, a szünet és az ugrás mindenkinél együtt mozog.",
     "start": "Közös nézés indítása",
     "share": "Küldd el ezt a kódot vagy linket azoknak, akik csatlakoznak.",
-    "shareText": "Nézd velem a Matinee-n, kód: {{code}}",
+    "shareText": "Nézd velem a Denlight-n, kód: {{code}}",
     "copyLink": "Link másolása",
     "copied": "Másolva",
     "watchingWith_one": "Közös nézés: {{count}} fő",
@@ -679,7 +679,7 @@
   "why": {
     "title": "Miért töltött",
     "slowDisk": "A szervered most lassan olvassa ezt a fájlt (egy darab {{seconds}} másodpercig tartott), mint egy foglalt hálózati meghajtónál. Általában magától utoléri magát.",
-    "slowConvert": "A szervered nem tudja elég gyorsan átalakítani ezt a videót a folyamatos lejátszáshoz ({{speed}}× sebességgel bírja). Szüneteltesd egy percre, hogy előnyre tegyen szert, vagy válassz kisebb minőséget. Legközelebb a Matinee könnyebben indul.",
+    "slowConvert": "A szervered nem tudja elég gyorsan átalakítani ezt a videót a folyamatos lejátszáshoz ({{speed}}× sebességgel bírja). Szüneteltesd egy percre, hogy előnyre tegyen szert, vagy válassz kisebb minőséget. Legközelebb a Denlight könnyebben indul.",
     "slowConnection": "A kapcsolatod a szerverrel most túl lassú ehhez a videóhoz ({{have}} Mbps, de {{need}} Mbps kell). Válassz kisebb minőséget, vagy menj közelebb a Wi-Fi-hez.",
     "unknown": "A szerver és a kapcsolat rendben volt, így a hálózat valószínűleg egy pillanatra kiesett. Magától folytatódnia kell.",
     "noSpace": "A szerverednek elfogyott a helye a videó átalakításához. Kérd meg azt, aki üzemelteti, hogy szabadítson fel lemezterületet.",

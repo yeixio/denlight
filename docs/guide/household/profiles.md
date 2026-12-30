@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-A profile is a person on a shared sign-in: one account (or the Home account on your network), several people, each with their own place in every show, their own watch list and their own theme. When an account has profiles, Matinee asks **Who's watching?** when it opens.
+A profile is a person on a shared sign-in: one account (or the Home account on your network), several people, each with their own place in every show, their own watch list and their own theme. When an account has profiles, Denlight asks **Who's watching?** when it opens.
 
 ![Who's watching? with two profiles to pick from](../images/who-is-watching.webp)
 
@@ -35,14 +35,14 @@ A kids profile only sees titles rated for its age, in the libraries you choose:
 
 For each library, pick **By rating** (only titles at or below the level, and nothing without a rating), **Everything**, or **Hidden**. A kids profile can't open Settings, ask for titles, or report problems.
 
-Ratings come from TMDB for your country. Set `MATINEE_RATING_COUNTRY` to use your country's ratings instead of the US ones: see [Posters and details](/docs/getting-started/posters-and-details/#age-ratings-in-your-country).
+Ratings come from TMDB for your country. Set `DENLIGHT_RATING_COUNTRY` to use your country's ratings instead of the US ones: see [Posters and details](/docs/getting-started/posters-and-details/#age-ratings-in-your-country).
 
 ## PINs
 
 A PIN on a profile stops others from picking it. To stop a child switching back to the grown-up profile, put a PIN on the account itself too, with **Add PIN** next to the account. After five wrong tries, the profile locks for a minute.
 
 <!-- since: v0.2.2 -->
-A TV asks **Who's watching?** each time Matinee opens, so it asks for a locked profile's PIN every time too, even when that profile was the last one watching. Only right after you sign in with the account's password does the TV let the account skip its own PIN.
+A TV asks **Who's watching?** each time Denlight opens, so it asks for a locked profile's PIN every time too, even when that profile was the last one watching. Only right after you sign in with the account's password does the TV let the account skip its own PIN.
 <!-- /since -->
 
 ![The profiles of every account, with Riley as a kids profile](../images/profiles.webp)

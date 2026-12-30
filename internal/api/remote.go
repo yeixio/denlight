@@ -12,15 +12,15 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/connect"
-	"github.com/yeixio/matinee/internal/remote"
+	"github.com/yeixio/denlight/internal/connect"
+	"github.com/yeixio/denlight/internal/remote"
 )
 
 // Remote access: with it on, the server opens a port on the home router and
 // gets a certificate for the router's public address, so the apps reach it
 // away from home without anyone setting up the router (internal/remote).
 // It's off until an admin turns it on, since it opens a port to the
-// internet. A server with its own public address (MATINEE_PUBLIC_URL), such
+// internet. A server with its own public address (DENLIGHT_PUBLIC_URL), such
 // as one behind an ingress the internet reaches, doesn't need it.
 
 type remoteKey struct{}
@@ -216,7 +216,7 @@ func (s *Server) remoteStatus() *remote.Status {
 	return &st
 }
 
-// Matinee Connect, the paid service that lets the apps find this server
+// Denlight Connect, the paid service that lets the apps find this server
 // after its address changes, is bought here (internal/remote/subscription.go).
 
 func (s *Server) connectPlans(w http.ResponseWriter, r *http.Request) {
@@ -268,11 +268,11 @@ func (s *Server) connectManage(w http.ResponseWriter, r *http.Request) {
 func (s *Server) connectError(w http.ResponseWriter, err error) {
 	switch {
 	case errors.Is(err, remote.ErrNoBilling):
-		writeError(w, http.StatusNotFound, "this server doesn't use Matinee Connect")
+		writeError(w, http.StatusNotFound, "this server doesn't use Denlight Connect")
 	case errors.Is(err, remote.ErrNoSubscriber):
-		writeError(w, http.StatusNotFound, "this server has no Matinee Connect subscription bought in its settings")
+		writeError(w, http.StatusNotFound, "this server has no Denlight Connect subscription bought in its settings")
 	default:
-		s.Log.Warn("Matinee Connect billing", "err", err)
+		s.Log.Warn("Denlight Connect billing", "err", err)
 		writeError(w, http.StatusBadGateway, "billing couldn't be reached; try again in a minute")
 	}
 }

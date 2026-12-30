@@ -1,4 +1,4 @@
-# Canonical GitHub label definitions for Matinee.
+# Canonical GitHub label definitions for Denlight.
 # Colors are six-digit hex values without '#'.
 # Sync with scripts/sync-github-labels.sh.
 
@@ -111,7 +111,7 @@
   color: ffffff
   description: This will not be worked on
 
-# Priority: how much it matters to people using Matinee
+# Priority: how much it matters to people using Denlight
 - name: priority/P1
   color: b60205
   description: Top priority, next in line
@@ -122,7 +122,7 @@
   color: fbca04
   description: Wanted, not scheduled yet
 
-# Release targets: which section of the roadmap (matinee.yeix.io/roadmap/) an issue is in
+# Release targets: which section of the roadmap (denlight.yeix.io/roadmap/) an issue is in
 - name: target/v0.2
   color: 0e8a16
   description: 'Roadmap: v0.2, dependable at home'

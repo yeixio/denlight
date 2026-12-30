@@ -10,8 +10,8 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/probe"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/probe"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 func TestTagged(t *testing.T) {

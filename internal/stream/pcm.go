@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // PCM is the audio ServePCM sends: 16-bit little-endian stereo at 44.1 kHz,

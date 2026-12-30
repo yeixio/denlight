@@ -2,7 +2,7 @@
 // tested. The server listens to each song once and sends how loud each part
 // of its sound is, moment by moment (GET /items/{id}/levels), so every
 // player draws the same thing: the phone and TV apps can't hear what they
-// play. The apps have a copy (matinee-apps mobile/src/music/levels.ts).
+// play. The apps have a copy (denlight-apps mobile/src/music/levels.ts).
 
 /** A song's levels: `fps` moments a second, each `bands` values from the bass up, 0 to 1. */
 export type Levels = { fps: number; bands: number; data: Uint8Array }

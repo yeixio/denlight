@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // An admin's message shows to the people it's for until each dismisses it,

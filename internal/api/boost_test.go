@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/loudness"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/loudness"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Volume boost: a person's default, a pick kept for the title, how loud

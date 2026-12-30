@@ -19,15 +19,15 @@ import (
 	"github.com/pion/rtp"
 	"github.com/pion/webrtc/v4"
 
-	"github.com/yeixio/matinee/internal/gamedat"
-	"github.com/yeixio/matinee/internal/gamehost"
+	"github.com/yeixio/denlight/internal/gamedat"
+	"github.com/yeixio/denlight/internal/gamehost"
 )
 
 // Config says where the pieces are.
 type Config struct {
 	FFmpeg  string
-	Runner  string // matinee-game-runner
-	CoreDir string // the emulator cores (*.so) built into Matinee
+	Runner  string // denlight-game-runner
+	CoreDir string // the emulator cores (*.so) built into Denlight
 	// UserCoreDir has the emulator cores an admin added (see emulators.go).
 	UserCoreDir string
 	SaveDir     string // games' saves, a folder per person under it

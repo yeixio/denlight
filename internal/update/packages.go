@@ -11,20 +11,20 @@ import (
 	"time"
 )
 
-// upgradeHomebrew runs brew upgrade matinee as the user the service runs
+// upgradeHomebrew runs brew upgrade denlight as the user the service runs
 // as, who installed it.
 func upgradeHomebrew(ctx context.Context, prefix string) error {
-	cmd := exec.CommandContext(ctx, filepath.Join(prefix, "bin", "brew"), "upgrade", "matinee")
+	cmd := exec.CommandContext(ctx, filepath.Join(prefix, "bin", "brew"), "upgrade", "denlight")
 	// A service has a bare PATH, and brew needs git and curl.
 	cmd.Env = append(os.Environ(), "PATH="+filepath.Join(prefix, "bin")+":/usr/bin:/bin:/usr/sbin:/sbin", "HOMEBREW_NO_ENV_HINTS=1")
 	out, err := cmd.CombinedOutput()
 	if err != nil {
-		return fmt.Errorf("brew upgrade matinee: %w: %s", err, lastLines(string(out), 5))
+		return fmt.Errorf("brew upgrade denlight: %w: %s", err, lastLines(string(out), 5))
 	}
 	return nil
 }
 
-// requestPackage asks the packages' root helper to upgrade the matinee
+// requestPackage asks the packages' root helper to upgrade the denlight
 // package, and waits for it. Once the new package is in, its install
 // script restarts the server, so a wait that ends is a failure.
 func requestPackage(ctx context.Context, request, logPath string) error {
@@ -58,7 +58,7 @@ func requestPackage(ctx context.Context, request, logPath string) error {
 		case "unchanged":
 			return errors.New("the package repository doesn't have the new version yet; try again later")
 		default:
-			return fmt.Errorf("the package manager couldn't upgrade matinee: %s (see %s)", lastLines(string(b), 3), logPath)
+			return fmt.Errorf("the package manager couldn't upgrade denlight: %s (see %s)", lastLines(string(b), 3), logPath)
 		}
 	}
 }

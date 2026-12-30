@@ -7,7 +7,7 @@ import i18n from '../i18n'
 import { waitForNewRun } from './RestartServer'
 import { Button, inputClass } from './ui'
 
-// Settings → Server health → Database: which database Matinee uses, and
+// Settings → Server health → Database: which database Denlight uses, and
 // moving it to another one (internal/store/move.go): SQLite to PostgreSQL,
 // to another PostgreSQL server, or back to a SQLite file. The server moves
 // it as it starts, before anything else uses it, then opens on the new one.
@@ -128,7 +128,7 @@ export function DatabaseMove() {
             spellCheck={false}
             autoComplete="off"
             disabled={busy}
-            placeholder={kind === 'postgres' ? 'postgres://matinee:password@tower.local:5432/matinee?sslmode=disable' : (data.suggestedFile ?? '/data/matinee.db')}
+            placeholder={kind === 'postgres' ? 'postgres://denlight:password@tower.local:5432/denlight?sslmode=disable' : (data.suggestedFile ?? '/data/denlight.db')}
             onChange={(e) => {
               setTo(e.target.value)
               check.reset()

@@ -1,6 +1,6 @@
 // The Stories player: shows a story to read, remembers where the reader got
-// to, and tells Matinee how far they read.
-import { connect } from './matinee-player.js'
+// to, and tells Denlight how far they read.
+import { connect } from './denlight-player.js'
 
 // A few languages, to show the idea: the web player says which one the
 // person uses.
@@ -11,35 +11,35 @@ const strings = {
   fr: { done: 'Terminé' },
 }
 
-const matinee = await connect()
-const t = strings[matinee.language.split('-')[0]] ?? strings.en
+const denlight = await connect()
+const t = strings[denlight.language.split('-')[0]] ?? strings.en
 const story = document.getElementById('story')
 const done = document.getElementById('done')
 done.textContent = t.done
-document.documentElement.lang = matinee.language
+document.documentElement.lang = denlight.language
 
-const text = new TextDecoder().decode(await matinee.file())
-render(text, matinee.item.pluginData?.markdown)
+const text = new TextDecoder().decode(await denlight.file())
+render(text, denlight.item.pluginData?.markdown)
 
 // Where the reader got to is kept per person, under a key for the story.
-const key = `position/${matinee.item.id}`
-const saved = await matinee.storage.get(key)
+const key = `position/${denlight.item.id}`
+const saved = await denlight.storage.get(key)
 if (saved) {
   const { fraction } = JSON.parse(new TextDecoder().decode(saved))
   requestAnimationFrame(() => scrollTo(fraction))
 }
 story.focus()
 
-const minutes = matinee.item.pluginData?.minutes ?? 1
+const minutes = denlight.item.pluginData?.minutes ?? 1
 let last = -1
 async function save() {
   const fraction = readFraction()
   if (Math.abs(fraction - last) < 0.01) return
   last = fraction
   document.getElementById('read').style.width = `${fraction * 100}%`
-  await matinee.storage.put(key, JSON.stringify({ fraction }))
+  await denlight.storage.put(key, JSON.stringify({ fraction }))
   // Reading time stands in for a position in time.
-  await matinee.progress(Math.round(fraction * minutes * 60_000), fraction > 0.98)
+  await denlight.progress(Math.round(fraction * minutes * 60_000), fraction > 0.98)
 }
 
 let timer
@@ -51,13 +51,13 @@ document.addEventListener('visibilitychange', () => document.hidden && save())
 
 async function leave() {
   await save()
-  await matinee.exit()
+  await denlight.exit()
 }
 
 // Done marks the story read, wherever the reader stopped.
 done.addEventListener('click', async () => {
-  await matinee.progress(minutes * 60_000, true)
-  await matinee.exit()
+  await denlight.progress(minutes * 60_000, true)
+  await denlight.exit()
 })
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' || e.key === 'Backspace') leave()

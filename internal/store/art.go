@@ -92,7 +92,7 @@ func (s *Store) SetAlbumTags(ctx context.Context, id int64, release, group strin
 
 // AlbumsToReadTags lists a library's albums without a cover whose files'
 // tags haven't been read for MusicBrainz ids, such as albums scanned
-// before Matinee kept them, with their files' paths.
+// before Denlight kept them, with their files' paths.
 func (s *Store) AlbumsToReadTags(ctx context.Context, libraryID int64) ([]ArtlessContainer, error) {
 	rows, err := s.db.QueryContext(ctx, `
 		SELECT c.id, f.path FROM items c JOIN items f ON f.parent_id = c.id

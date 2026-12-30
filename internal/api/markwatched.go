@@ -4,7 +4,7 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Marking watched by hand: a movie or an episode, or every episode of a

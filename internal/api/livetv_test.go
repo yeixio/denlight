@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/rating"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/rating"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // An admin adds a playlist with a guide; its channels list with what's on,

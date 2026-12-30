@@ -266,7 +266,7 @@
       "description": "Varmt pappersvitt med korall, för ett ljust rum."
     },
     "matinee": {
-      "name": "Matinee",
+      "name": "Denlight",
       "description": "Varmt biomörker med en korallaccent. Husets eget utseende."
     },
     "sci-fi": {
@@ -427,7 +427,7 @@
     "instrumental": "Instrumental",
     "lyricsFromLrclib": "Låttext från LRCLIB",
     "gapless": "Spela utan pauser",
-    "gaplessHeard": "Matinee hörde att låtarna går ihop, så de spelas utan pauser.",
+    "gaplessHeard": "Denlight hörde att låtarna går ihop, så de spelas utan pauser.",
     "gaplessOn": "Spelas utan pauser",
     "gaplessOff": "Spelas med pauser mellan låtarna"
   },
@@ -587,7 +587,7 @@
     "intro": "Titta på det här med vänner eller familj på andra enheter. Spela upp, pausa och hoppa hålls i takt för alla.",
     "start": "Börja titta tillsammans",
     "share": "Skicka den här koden eller länken till dem som ska vara med.",
-    "shareText": "Titta med mig på Matinee med koden {{code}}",
+    "shareText": "Titta med mig på Denlight med koden {{code}}",
     "copyLink": "Kopiera länk",
     "copied": "Kopierat",
     "watchingWith_one": "Tittar tillsammans: {{count}} person",
@@ -679,7 +679,7 @@
   "why": {
     "title": "Varför det buffrade",
     "slowDisk": "Din server läser filen långsamt just nu (en bit tog {{seconds}} sekunder), som med en upptagen nätverksdisk. Den brukar komma ikapp själv.",
-    "slowConvert": "Din server hinner inte konvertera videon tillräckligt snabbt för jämn uppspelning (den klarar {{speed}}× hastighet). Pausa en minut så den hinner före, eller välj en lägre kvalitet. Nästa gång börjar Matinee lättare.",
+    "slowConvert": "Din server hinner inte konvertera videon tillräckligt snabbt för jämn uppspelning (den klarar {{speed}}× hastighet). Pausa en minut så den hinner före, eller välj en lägre kvalitet. Nästa gång börjar Denlight lättare.",
     "slowConnection": "Din anslutning till servern är för långsam för videon just nu ({{have}} Mbit/s, den behöver {{need}} Mbit/s). Välj en lägre kvalitet eller gå närmare wifi.",
     "unknown": "Server och anslutning såg bra ut, så nätverket föll nog bort en stund. Det borde fortsätta av sig självt.",
     "noSpace": "Din server fick slut på plats för att konvertera videon. Be den som sköter den att frigöra diskutrymme.",

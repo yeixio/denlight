@@ -1,6 +1,6 @@
 ---
 title: Picks at the end of a movie
-description: When a movie's end credits start, Matinee suggests a few titles from your own library, with the next film in its series first.
+description: When a movie's end credits start, Denlight suggests a few titles from your own library, with the next film in its series first.
 since: v0.2.18
 sidebar:
   order: 5
@@ -14,7 +14,7 @@ The first pick is large: press **Have a look** to open its page, or **Close** to
 
 In a browser and on phones and tablets, **Skip credits** stays in the bottom corner under the card, so you can still jump past the credits or to a scene after them. See [Skipping credits](/docs/watching/skipping-credits/).
 
-## What Matinee picks
+## What Denlight picks
 
 Picks only ever come from your own library, and only titles you haven't watched yet:
 

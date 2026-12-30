@@ -13,9 +13,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/matinee/internal/alerts"
-	"github.com/yeixio/matinee/internal/stream"
-	"github.com/yeixio/matinee/internal/version"
+	"github.com/yeixio/denlight/internal/alerts"
+	"github.com/yeixio/denlight/internal/stream"
+	"github.com/yeixio/denlight/internal/version"
 )
 
 // Prometheus metrics (GET /metrics): what Server health shows, for
@@ -73,7 +73,7 @@ func (s *Server) metricsAllowed(w http.ResponseWriter, r *http.Request) bool {
 	}
 	got, ok := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
 	if !ok || subtle.ConstantTimeCompare([]byte(strings.TrimSpace(got)), []byte(tok)) != 1 {
-		w.Header().Set("WWW-Authenticate", `Bearer realm="matinee"`)
+		w.Header().Set("WWW-Authenticate", `Bearer realm="denlight"`)
 		http.Error(w, "send the metrics token as a bearer token", http.StatusUnauthorized)
 		return false
 	}
@@ -89,33 +89,33 @@ func (s *Server) metrics(w http.ResponseWriter, r *http.Request) {
 	var b metricsWriter
 	m := s.health()
 	sys := m.System()
-	b.gauge("matinee_build_info", "The server's version.", 1, "version", version.Version, "goversion", runtime.Version())
-	b.gauge("matinee_start_time_seconds", "When the server started, in seconds since 1970.", float64(sys.Started)/1000)
-	b.gauge("matinee_cpu_percent", "How much of the machine's processors (or the container's share) Matinee uses, 0 to 100.", sys.CPU)
+	b.gauge("denlight_build_info", "The server's version.", 1, "version", version.Version, "goversion", runtime.Version())
+	b.gauge("denlight_start_time_seconds", "When the server started, in seconds since 1970.", float64(sys.Started)/1000)
+	b.gauge("denlight_cpu_percent", "How much of the machine's processors (or the container's share) Denlight uses, 0 to 100.", sys.CPU)
 	if sys.HostCPU != nil {
-		b.gauge("matinee_host_cpu_percent", "How much of the whole machine's processors are in use, 0 to 100.", *sys.HostCPU)
+		b.gauge("denlight_host_cpu_percent", "How much of the whole machine's processors are in use, 0 to 100.", *sys.HostCPU)
 	}
-	b.gauge("matinee_memory_bytes", "Memory Matinee uses.", float64(sys.Memory))
+	b.gauge("denlight_memory_bytes", "Memory Denlight uses.", float64(sys.Memory))
 	if sys.MemLimit > 0 {
-		b.gauge("matinee_memory_limit_bytes", "The container's memory limit.", float64(sys.MemLimit))
+		b.gauge("denlight_memory_limit_bytes", "The container's memory limit.", float64(sys.MemLimit))
 	}
-	b.gauge("matinee_goroutines", "Goroutines in the server process.", float64(sys.Goroutines))
-	b.counter("matinee_sent_bytes_total", "Bytes sent since the server started.", float64(sys.BytesOut))
-	b.counter("matinee_http_requests_total", "Requests answered since the server started.", float64(sys.Requests))
-	b.counter("matinee_http_server_errors_total", "Requests that failed on the server since it started.", float64(sys.ServerErrors))
-	b.counter("matinee_log_warnings_total", "Warnings logged since the server started.", float64(sys.Warnings))
-	b.counter("matinee_log_errors_total", "Errors logged since the server started.", float64(sys.Errors))
+	b.gauge("denlight_goroutines", "Goroutines in the server process.", float64(sys.Goroutines))
+	b.counter("denlight_sent_bytes_total", "Bytes sent since the server started.", float64(sys.BytesOut))
+	b.counter("denlight_http_requests_total", "Requests answered since the server started.", float64(sys.Requests))
+	b.counter("denlight_http_server_errors_total", "Requests that failed on the server since it started.", float64(sys.ServerErrors))
+	b.counter("denlight_log_warnings_total", "Warnings logged since the server started.", float64(sys.Warnings))
+	b.counter("denlight_log_errors_total", "Errors logged since the server started.", float64(sys.Errors))
 
 	playing, transcodes := s.StreamCounts()
-	b.gauge("matinee_streams_playing", "Players playing now.", float64(playing))
-	b.gauge("matinee_transcodes_active", "Transcodes running now.", float64(transcodes))
+	b.gauge("denlight_streams_playing", "Players playing now.", float64(playing))
+	b.gauge("denlight_transcodes_active", "Transcodes running now.", float64(transcodes))
 	if s.Transcoder != nil {
 		started, failed := s.Transcoder.Counts()
-		b.counter("matinee_transcodes_started_total", "Transcodes started since the server started.", float64(started))
-		b.counter("matinee_transcodes_failed_total", "Transcodes that failed since the server started.", float64(failed))
+		b.counter("denlight_transcodes_started_total", "Transcodes started since the server started.", float64(started))
+		b.counter("denlight_transcodes_failed_total", "Transcodes that failed since the server started.", float64(failed))
 		superseded, procs := s.Transcoder.Stats()
-		b.counter("matinee_transcodes_superseded_total", "Transcodes stopped because the player seeked elsewhere before or while they ran.", float64(superseded))
-		b.gauge("matinee_ffmpeg_processes", "FFmpeg processes Matinee runs for playback now, including stopped ones still exiting. More than matinee_transcodes_active for long means FFmpeg isn't stopping.", float64(procs))
+		b.counter("denlight_transcodes_superseded_total", "Transcodes stopped because the player seeked elsewhere before or while they ran.", float64(superseded))
+		b.gauge("denlight_ffmpeg_processes", "FFmpeg processes Denlight runs for playback now, including stopped ones still exiting. More than denlight_transcodes_active for long means FFmpeg isn't stopping.", float64(procs))
 		slow := 0
 		for _, t := range s.Transcoder.Sessions() {
 			// Speed is known once a few pieces are made.
@@ -123,50 +123,50 @@ func (s *Server) metrics(w http.ResponseWriter, r *http.Request) {
 				slow++
 			}
 		}
-		b.gauge("matinee_transcodes_slow", "Transcodes making video slower than it plays, so their players will buffer.", float64(slow))
-		b.histogram("matinee_transcode_start_seconds", "How long players wait for a transcode to start (a play or a far seek), until its first piece is ready.", s.Transcoder.StartTimes)
-		b.histogram("matinee_segment_wait_seconds", "How long players wait for each transcoded piece they ask for. Long waits are buffering.", s.Transcoder.SegmentWaits)
+		b.gauge("denlight_transcodes_slow", "Transcodes making video slower than it plays, so their players will buffer.", float64(slow))
+		b.histogram("denlight_transcode_start_seconds", "How long players wait for a transcode to start (a play or a far seek), until its first piece is ready.", s.Transcoder.StartTimes)
+		b.histogram("denlight_segment_wait_seconds", "How long players wait for each transcoded piece they ask for. Long waits are buffering.", s.Transcoder.SegmentWaits)
 	}
 	writeRuntimeMetrics(&b)
 	if s.Remote != nil {
-		b.help("matinee_remote_tls_handshakes_total", "counter", "Connections to the remote access port since the server started, by the key exchange they agreed on. post_quantum=\"false\" ones come from apps or browsers that don't offer a post-quantum one yet.")
+		b.help("denlight_remote_tls_handshakes_total", "counter", "Connections to the remote access port since the server started, by the key exchange they agreed on. post_quantum=\"false\" ones come from apps or browsers that don't offer a post-quantum one yet.")
 		for _, k := range s.Remote.KeyExchanges() {
-			b.sample("matinee_remote_tls_handshakes_total", float64(k.Connections), "key_exchange", k.Name, "post_quantum", strconv.FormatBool(k.PostQuantum))
+			b.sample("denlight_remote_tls_handshakes_total", float64(k.Connections), "key_exchange", k.Name, "post_quantum", strconv.FormatBool(k.PostQuantum))
 		}
 	}
 
 	libs, _ := s.Store.Libraries(r.Context())
 	disks := s.disks(s.storageUses(libs))
-	b.help("matinee_disk_total_bytes", "gauge", "Size of each disk the server uses, by the first folder on it.")
+	b.help("denlight_disk_total_bytes", "gauge", "Size of each disk the server uses, by the first folder on it.")
 	for _, d := range disks {
 		if d.Reachable {
-			b.sample("matinee_disk_total_bytes", float64(d.Total), "path", d.Uses[0].Path, "use", diskUses(d))
+			b.sample("denlight_disk_total_bytes", float64(d.Total), "path", d.Uses[0].Path, "use", diskUses(d))
 		}
 	}
-	b.help("matinee_disk_free_bytes", "gauge", "Free space on each disk the server uses.")
+	b.help("denlight_disk_free_bytes", "gauge", "Free space on each disk the server uses.")
 	for _, d := range disks {
 		if d.Reachable {
-			b.sample("matinee_disk_free_bytes", float64(d.Free), "path", d.Uses[0].Path, "use", diskUses(d))
+			b.sample("denlight_disk_free_bytes", float64(d.Free), "path", d.Uses[0].Path, "use", diskUses(d))
 		}
 	}
-	b.help("matinee_disk_reachable", "gauge", "1 when the folder can be read, 0 when it can't (such as a network share that dropped).")
+	b.help("denlight_disk_reachable", "gauge", "1 when the folder can be read, 0 when it can't (such as a network share that dropped).")
 	for _, d := range disks {
 		v := 0.0
 		if d.Reachable {
 			v = 1
 		}
-		b.sample("matinee_disk_reachable", v, "path", d.Uses[0].Path, "use", diskUses(d))
+		b.sample("denlight_disk_reachable", v, "path", d.Uses[0].Path, "use", diskUses(d))
 	}
-	b.gauge("matinee_libraries", "Libraries on the server.", float64(len(libs)))
+	b.gauge("denlight_libraries", "Libraries on the server.", float64(len(libs)))
 
 	firing := s.alerts().Firing()
-	b.help("matinee_alerts_firing", "gauge", "Alerts that are true now, by rule.")
+	b.help("denlight_alerts_firing", "gauge", "Alerts that are true now, by rule.")
 	counts := map[string]int{}
 	for _, a := range firing {
 		counts[a.Rule]++
 	}
 	for _, rule := range []string{alerts.RuleDisk, alerts.RuleFolder, alerts.RuleErrors, alerts.RuleTranscodes} {
-		b.sample("matinee_alerts_firing", float64(counts[rule]), "rule", rule)
+		b.sample("denlight_alerts_firing", float64(counts[rule]), "rule", rule)
 	}
 
 	w.Header().Set("Content-Type", "text/plain; version=0.0.4; charset=utf-8")

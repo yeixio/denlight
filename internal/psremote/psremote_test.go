@@ -16,7 +16,7 @@ import (
 	"time"
 )
 
-// The test binary stands in for matinee-psremote when FAKE_PSREMOTE is set.
+// The test binary stands in for denlight-psremote when FAKE_PSREMOTE is set.
 func TestMain(m *testing.M) {
 	if os.Getenv("FAKE_PSREMOTE") != "" {
 		os.Exit(fakeBridge(os.Args[1:]))
@@ -55,7 +55,7 @@ func fakeBridge(args []string) int {
 		}
 		fmt.Println(`{"state":"standby","ps5":true,"name":"PS5-123","app":""}`)
 	case "regist":
-		if os.Getenv("MATINEE_PS_PIN") != "12345678" || os.Getenv("MATINEE_PS_ACCOUNT") != "0102030405060708" {
+		if os.Getenv("DENLIGHT_PS_PIN") != "12345678" || os.Getenv("DENLIGHT_PS_ACCOUNT") != "0102030405060708" {
 			fmt.Println(`{"error":"the console didn't accept the pairing: check the code and the account"}`)
 			return 1
 		}
@@ -63,7 +63,7 @@ func fakeBridge(args []string) int {
 	case "wake":
 		fmt.Println(`{}`)
 	case "play":
-		if os.Getenv("MATINEE_PS_RP_KEY") == "" {
+		if os.Getenv("DENLIGHT_PS_RP_KEY") == "" {
 			os.Stdout.Write(msg('E', []byte(`{"error":"the console isn't paired"}`)))
 			return 1
 		}

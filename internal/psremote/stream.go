@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/mediabridge"
+	"github.com/yeixio/denlight/internal/mediabridge"
 )
 
 // Packet kinds, as the game stream's (gamehost.KindVideo and KindAudio).
@@ -35,7 +35,7 @@ func (b *Bridge) Play(ctx context.Context, c Console, account string, height, fp
 		return nil, errors.New("this server can't play PlayStation games")
 	}
 	cmd := exec.Command(b.Path, "play", c.Host, ps(c.PS5), strconv.Itoa(height), strconv.Itoa(fps))
-	cmd.Env = append(os.Environ(), "MATINEE_PS_ACCOUNT="+account, "MATINEE_PS_REGIST_KEY="+c.RegistKey, "MATINEE_PS_RP_KEY="+c.RPKey)
+	cmd.Env = append(os.Environ(), "DENLIGHT_PS_ACCOUNT="+account, "DENLIGHT_PS_REGIST_KEY="+c.RegistKey, "DENLIGHT_PS_RP_KEY="+c.RPKey)
 	// The console answers within a few seconds, or not at all.
 	st, err := mediabridge.Start(ctx, cmd, mediabridge.Options{Name: "PlayStation", Device: "the PlayStation",
 		StartTimeout: 45 * time.Second, TimeoutError: "the PlayStation didn't start Remote Play: is it already being played remotely?", Log: log})

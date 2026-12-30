@@ -33,7 +33,7 @@ type Info struct {
 	Aspect     float64 `json:"aspect"`
 }
 
-// Runner is one game being played by matinee-game-runner.
+// Runner is one game being played by denlight-game-runner.
 type Runner struct {
 	cmd    *exec.Cmd
 	readMu sync.Mutex // one reader of out at a time
@@ -62,7 +62,7 @@ func StartRunner(runnerPath, core, game, saveDir, systemDir string, options map[
 		for _, k := range keys {
 			fmt.Fprintf(&b, "%s=%s\n", k, options[k])
 		}
-		cmd.Env = append(os.Environ(), "MATINEE_GAME_OPTIONS="+b.String())
+		cmd.Env = append(os.Environ(), "DENLIGHT_GAME_OPTIONS="+b.String())
 	}
 	in, err := cmd.StdinPipe()
 	if err != nil {

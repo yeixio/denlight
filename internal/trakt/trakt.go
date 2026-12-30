@@ -21,7 +21,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/version"
+	"github.com/yeixio/denlight/internal/version"
 )
 
 // BaseURL is Trakt's API; tests and the docs' screenshot server point
@@ -137,7 +137,7 @@ func (c *Client) do(ctx context.Context, method, path, access string, body, out 
 	req.Header.Set("trakt-api-version", "2")
 	req.Header.Set("trakt-api-key", c.App.ClientID)
 	// Trakt's firewall turns away requests that don't say what they are.
-	req.Header.Set("User-Agent", "Matinee/"+version.Version)
+	req.Header.Set("User-Agent", "Denlight/"+version.Version)
 	if access != "" {
 		req.Header.Set("Authorization", "Bearer "+access)
 	}
@@ -296,7 +296,7 @@ func (c *Client) Settings(ctx context.Context, access string) (Settings, error) 
 
 // ---- what's there ----
 
-// IDs are a title's ids on Trakt and elsewhere. Matinee matches by TMDB.
+// IDs are a title's ids on Trakt and elsewhere. Denlight matches by TMDB.
 type IDs struct {
 	Trakt int64  `json:"trakt,omitempty"`
 	Slug  string `json:"slug,omitempty"`

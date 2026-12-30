@@ -9,7 +9,7 @@ import (
 // Notifications from before repeats were counted fold into one.
 func TestGroupOldNotifications(t *testing.T) {
 	ctx := context.Background()
-	s, err := Open(filepath.Join(t.TempDir(), "matinee.db"))
+	s, err := Open(filepath.Join(t.TempDir(), "denlight.db"))
 	if err != nil {
 		t.Fatal(err)
 	}

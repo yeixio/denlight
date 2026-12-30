@@ -13,7 +13,7 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Wikipedia describes games: the start of a game's English Wikipedia
@@ -38,7 +38,7 @@ func NewWikipedia(version string) *Wikipedia {
 	return &Wikipedia{
 		API:       "https://en.wikipedia.org/w/api.php",
 		Wikidata:  "https://www.wikidata.org/w/api.php",
-		UserAgent: "Matinee/" + version + " (https://github.com/yeixio/matinee)",
+		UserAgent: "Denlight/" + version + " (https://github.com/yeixio/denlight)",
 		Client:    &http.Client{Timeout: 20 * time.Second},
 		Interval:  200 * time.Millisecond,
 	}

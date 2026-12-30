@@ -13,13 +13,14 @@ export const usePlayers = () =>
 export const playerFor = (players: PluginPlayer[] | undefined, kind: string) =>
   players?.find((p) => p.itemKinds.includes(kind))
 
-// Messages carry matinee: 1 so a player can tell them from others.
-export type FromPlayer =
-  | { matinee: 1; type: 'ready' }
-  | { matinee: 1; type: 'request'; id: number; method: string; params?: Record<string, unknown> }
-export type ToPlayer =
-  | { matinee: 1; type: 'start'; item: PlayerItem; language: string }
-  | { matinee: 1; type: 'response'; id: number; result?: unknown; error?: string }
+// Messages carry denlight: 1 so a player can tell them from others. Players
+// made before the project was renamed send matinee: 1 instead and look for
+// it in answers, so answers carry both.
+type Mark = { denlight?: 1; matinee?: 1 }
+export type FromPlayer = Mark &
+  ({ type: 'ready' } | { type: 'request'; id: number; method: string; params?: Record<string, unknown> })
+export type ToPlayer = { denlight: 1; matinee: 1 } &
+  ({ type: 'start'; item: PlayerItem; language: string } | { type: 'response'; id: number; result?: unknown; error?: string })
 
 // What a player learns about the item it plays.
 export type PlayerItem = Pick<Item, 'id' | 'libraryId' | 'kind' | 'title' | 'year' | 'facts' | 'pluginData'>

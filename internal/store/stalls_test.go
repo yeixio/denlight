@@ -10,7 +10,7 @@ import (
 // Share stalls add up for one version of a file, and start over for a new
 // one, after a long quiet spell, or with ClearShareStalls.
 func TestShareStalls(t *testing.T) {
-	s, err := Open(filepath.Join(t.TempDir(), "matinee.db"))
+	s, err := Open(filepath.Join(t.TempDir(), "denlight.db"))
 	if err != nil {
 		t.Fatal(err)
 	}

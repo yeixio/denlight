@@ -13,10 +13,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/matinee/internal/auth"
-	"github.com/yeixio/matinee/internal/download"
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/subtitle"
+	"github.com/yeixio/denlight/internal/auth"
+	"github.com/yeixio/denlight/internal/download"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/subtitle"
 )
 
 // ---- downloads for offline playback ----

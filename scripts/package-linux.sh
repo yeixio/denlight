@@ -24,10 +24,10 @@ mame_v="$(sed -n 's/^version=//p' games/mame.txt)"
 mame_c="$(sed -n 's/^commit=//p' games/mame.txt | cut -c1-7)"
 mame_b="$(sed -n 's/^build=//p' games/mame.txt)"
 mame_tag="mame-core-$mame_v-$mame_c${mame_b:+-$mame_b}"
-releases="https://github.com/yeixio/matinee/releases/download"
+releases="https://github.com/yeixio/denlight/releases/download"
 # fetch_games ARCH DIR: the emulators for ARCH (amd64, arm64, arm) into DIR.
 fetch_games() {
-  local arch=$1 dir=$2 f="matinee-games-linux-$1.tar.xz"
+  local arch=$1 dir=$2 f="denlight-games-linux-$1.tar.xz"
   mkdir -p "$dir"
   if ! curl -fsSL -o "$work/$f" "$releases/$games_tag/$f" ||
     ! curl -fsSL -o "$work/games-SHA256SUMS" "$releases/$games_tag/SHA256SUMS"; then
@@ -60,7 +60,7 @@ targets=(
 built=0
 for t in "${targets[@]}"; do
   read -r arch debarch rpmarch gamesarch <<<"$t"
-  name="matinee_${VERSION}_linux_${arch}"
+  name="denlight_${VERSION}_linux_${arch}"
   if [ ! -f "dist/$name.tar.gz" ]; then
     echo "skipping linux/$arch: no dist/$name.tar.gz"
     continue
@@ -69,7 +69,7 @@ for t in "${targets[@]}"; do
   games=""
   if fetch_games "$gamesarch" "$work/games-$arch"; then
     games="  - src: $work/games-$arch
-    dst: /usr/lib/matinee/games
+    dst: /usr/lib/denlight/games
     type: tree"
   elif [ -n "${REQUIRE_GAMES:-}" ]; then
     echo "no $games_tag release: the game emulators for $arch are missing" >&2
@@ -79,7 +79,7 @@ for t in "${targets[@]}"; do
   fi
   cfg="$work/$arch.yaml"
   cat > "$cfg" <<YAML
-name: matinee
+name: denlight
 arch: ${debarch}
 platform: linux
 version: "${PKG_VERSION}"
@@ -87,35 +87,35 @@ maintainer: YEIXIO LLC <hello@yeix.io>
 description: |-
   Self-hosted media server for movies, TV and music
   A fast, free and open source, self-hosted media server for your movies, TV
-  and music. Runs as matinee.service on port 7171, with its data in
-  /var/lib/matinee.
-homepage: https://matinee.yeix.io
+  and music. Runs as denlight.service on port 7171, with its data in
+  /var/lib/denlight.
+homepage: https://denlight.yeix.io
 license: AGPL-3.0-or-later
 section: video
 contents:
-  - src: ${work}/${name}/matinee
-    dst: /usr/bin/matinee
+  - src: ${work}/${name}/denlight
+    dst: /usr/bin/denlight
     file_info:
       mode: 0755
-  - src: ${ROOT}/packaging/linux/matinee.service
-    dst: /usr/lib/systemd/system/matinee.service
-  - src: ${ROOT}/packaging/linux/matinee-update.path
-    dst: /usr/lib/systemd/system/matinee-update.path
-  - src: ${ROOT}/packaging/linux/matinee-update.service
-    dst: /usr/lib/systemd/system/matinee-update.service
+  - src: ${ROOT}/packaging/linux/denlight.service
+    dst: /usr/lib/systemd/system/denlight.service
+  - src: ${ROOT}/packaging/linux/denlight-update.path
+    dst: /usr/lib/systemd/system/denlight-update.path
+  - src: ${ROOT}/packaging/linux/denlight-update.service
+    dst: /usr/lib/systemd/system/denlight-update.service
   - src: ${ROOT}/packaging/linux/update.sh
-    dst: /usr/lib/matinee/update.sh
+    dst: /usr/lib/denlight/update.sh
     file_info:
       mode: 0755
-  - src: ${ROOT}/packaging/linux/matinee.env
-    dst: /etc/matinee/matinee.env
+  - src: ${ROOT}/packaging/linux/denlight.env
+    dst: /etc/denlight/denlight.env
     type: config|noreplace
     file_info:
       mode: 0640
   - src: ${ROOT}/LICENSE
-    dst: /usr/share/doc/matinee/LICENSE
+    dst: /usr/share/doc/denlight/LICENSE
   - src: ${ROOT}/README.md
-    dst: /usr/share/doc/matinee/README.md
+    dst: /usr/share/doc/denlight/README.md
 ${games}
 scripts:
   postinstall: ${ROOT}/packaging/linux/postinstall.sh
@@ -123,21 +123,48 @@ scripts:
 overrides:
   deb:
     depends: [ffmpeg]
+    # The package was called matinee before the project was renamed. Its
+    # last version is an empty one that depends on this (below), so
+    # apt upgrade moves people across.
+    replaces: ["matinee (<< ${PKG_VERSION})"]
   rpm:
     # Fedora's ffmpeg-free and RPM Fusion's ffmpeg both provide these.
     depends: [/usr/bin/ffmpeg, /usr/bin/ffprobe, shadow-utils]
+    # dnf upgrade replaces the old matinee package with this one.
+    provides: ["matinee = ${PKG_VERSION}"]
+    replaces: ["matinee < ${PKG_VERSION}"]
 # xz, not nfpm's default gzip: the games' MAME core alone is 240 MB, and
 # a gzip package passed GitHub's 100 MB file limit on the packages branch
 # (0.2.15). xz makes them about a third smaller.
 deb:
   compression: xz
+  breaks: ["matinee (<< ${PKG_VERSION})"]
 YAML
   if [ "$rpmarch" != - ]; then
     printf 'rpm:\n  arch: %s\n  compression: xz\n' "$rpmarch" >> "$cfg"
   fi
-  nfpm package -p deb -f "$cfg" -t "dist/matinee_${VERSION}_${debarch}.deb"
+  nfpm package -p deb -f "$cfg" -t "dist/denlight_${VERSION}_${debarch}.deb"
+  # The empty matinee package that moves apt systems from before the rename
+  # to denlight. Drop it once few installs are that old (planned for mid-2027).
+  cat > "$work/old-$arch.yaml" <<YAML
+name: matinee
+arch: ${debarch}
+platform: linux
+version: "${PKG_VERSION}"
+maintainer: YEIXIO LLC <hello@yeix.io>
+description: |-
+  Transitional package for denlight
+  The project was renamed. This package only installs denlight and can be
+  removed afterwards.
+homepage: https://denlight.yeix.io
+license: AGPL-3.0-or-later
+section: oldlibs
+priority: optional
+depends: ["denlight (= ${PKG_VERSION})"]
+YAML
+  nfpm package -p deb -f "$work/old-$arch.yaml" -t "dist/matinee_${VERSION}_${debarch}.deb"
   if [ "$rpmarch" != - ]; then
-    nfpm package -p rpm -f "$cfg" -t "dist/matinee-${VERSION}-1.${rpmarch}.rpm"
+    nfpm package -p rpm -f "$cfg" -t "dist/denlight-${VERSION}-1.${rpmarch}.rpm"
   fi
   built=$((built + 1))
 done

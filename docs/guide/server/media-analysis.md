@@ -1,16 +1,16 @@
 ---
 title: Media analysis
-description: How Matinee learns each file's resolution, HDR, audio and subtitles in the background, and how to slow it down or pause it.
+description: How Denlight learns each file's resolution, HDR, audio and subtitles in the background, and how to slow it down or pause it.
 sidebar:
   order: 5
 ---
 
-In the background, Matinee reads each file for what's inside: resolution, HDR (HDR10, HDR10+, HLG, Dolby Vision), codecs and bitrates, audio channels, Dolby Atmos and languages, subtitles, and where the credits start.
+In the background, Denlight reads each file for what's inside: resolution, HDR (HDR10, HDR10+, HLG, Dolby Vision), codecs and bitrates, audio channels, Dolby Atmos and languages, subtitles, and where the credits start.
 
 That's where the badges on titles come from, along with the **Quality** [filters](/docs/watching/browsing/#filters) (4K, HDR, Atmos…), the [File details](/docs/watching/title-pages/#file-details), and the timing of [Up next](/docs/watching/playing/#up-next).
 
 <!-- since: v0.1.10 -->
-Once every file is analyzed, Matinee goes on to listen to the start of each season's episodes for the intro they share, for [Skip intro](/docs/watching/skipping-intros/). **Find TV intros** on the same card turns that off, and shows how far it is.
+Once every file is analyzed, Denlight goes on to listen to the start of each season's episodes for the intro they share, for [Skip intro](/docs/watching/skipping-intros/). **Find TV intros** on the same card turns that off, and shows how far it is.
 <!-- /since -->
 
 <!-- since: v0.1.14 -->

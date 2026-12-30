@@ -4,8 +4,8 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/yeixio/matinee/internal/auth"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/auth"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // ---- passwords and accounts ----

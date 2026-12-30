@@ -6,7 +6,7 @@ sidebar:
   order: 11
 ---
 
-[Server health](/docs/server/server-health/) shows what's wrong when you look. Alerts tell you when you're not looking: Matinee sends an email or posts a message when something needs you, and again when it's sorted.
+[Server health](/docs/server/server-health/) shows what's wrong when you look. Alerts tell you when you're not looking: Denlight sends an email or posts a message when something needs you, and again when it's sorted.
 
 Alerts go straight from your server to your own mail server, Discord channel, ntfy topic or Home Assistant. Nothing passes through anyone else's servers.
 
@@ -14,7 +14,7 @@ Set them up in **Settings → Server health**, under **Alerts**. Only admins can
 
 ![Alerts: what to alert on, email, and a Home Assistant webhook](../images/alerts.webp)
 
-## What Matinee alerts on
+## What Denlight alerts on
 
 Every alert is on until you turn it off. Change the numbers to suit your server.
 
@@ -43,7 +43,7 @@ Turn on **Send alerts by email** and fill in your mail server, the same details 
 
 ### Discord
 
-In Discord, open the channel's settings, then **Integrations → Webhooks → New Webhook**, and **Copy Webhook URL**. Add a webhook in Matinee, pick **Discord**, and paste it.
+In Discord, open the channel's settings, then **Integrations → Webhooks → New Webhook**, and **Copy Webhook URL**. Add a webhook in Denlight, pick **Discord**, and paste it.
 
 ### ntfy
 
@@ -51,18 +51,18 @@ In Discord, open the channel's settings, then **Integrations → Webhooks → Ne
 
 ### Home Assistant
 
-Matinee can start any automation in Home Assistant: flash a light, speak on a speaker, or send a notification to the Home Assistant app.
+Denlight can start any automation in Home Assistant: flash a light, speak on a speaker, or send a notification to the Home Assistant app.
 
-1. In Home Assistant, make an automation and pick the **Webhook** trigger. Leave **Only accessible from the local network** on if Matinee is on the same network.
-2. Copy the trigger's address, such as `http://homeassistant.local:8123/api/webhook/matinee-alerts`.
-3. In Matinee, add a webhook, pick **Home Assistant**, and paste it.
+1. In Home Assistant, make an automation and pick the **Webhook** trigger. Leave **Only accessible from the local network** on if Denlight is on the same network.
+2. Copy the trigger's address, such as `http://homeassistant.local:8123/api/webhook/denlight-alerts`.
+3. In Denlight, add a webhook, pick **Home Assistant**, and paste it.
 
 The automation gets the alert in `trigger.json`. For example, to send it to your phone:
 
 ```yaml
 triggers:
   - trigger: webhook
-    webhook_id: matinee-alerts
+    webhook_id: denlight-alerts
     allowed_methods: [POST]
     local_only: true
 actions:
@@ -78,7 +78,7 @@ Pick **Other (JSON)** to post alerts to anything that takes JSON. Each alert loo
 
 ```json
 {
-  "server": "Matinee",
+  "server": "Denlight",
   "rule": "disk",
   "key": "disk:/media/movies",
   "level": "warning",
@@ -86,11 +86,11 @@ Pick **Other (JSON)** to post alerts to anything that takes JSON. Each alert loo
   "message": "The disk with Movies (/media/movies) is 93% full: 140.2 GB free of 1.8 TB.",
   "resolved": false,
   "time": "2026-11-02T06:00:00Z",
-  "url": "https://matinee.example.com/settings/health"
+  "url": "https://denlight.example.com/settings/health"
 }
 ```
 
-`rule` is `disk`, `folder`, `errors`, `transcodes`, `restart` or `test`, and `level` is `info`, `warning` or `critical`. An alert that's sorted comes again with `resolved: true`. `url` links to Server health when the server knows its own address (`MATINEE_PUBLIC_URL`, see [Configuration](/docs/server/configuration/)).
+`rule` is `disk`, `folder`, `errors`, `transcodes`, `restart` or `test`, and `level` is `info`, `warning` or `critical`. An alert that's sorted comes again with `resolved: true`. `url` links to Server health when the server knows its own address (`DENLIGHT_PUBLIC_URL`, see [Configuration](/docs/server/configuration/)).
 
 Webhook addresses, the mail password and ntfy tokens stay on the server. Settings only shows a hint of each address; leave the box empty to keep it.
 
@@ -102,9 +102,9 @@ The last 50 alerts are listed under **Recent alerts**, with where each was deliv
 
 ## Prometheus metrics
 
-If you watch your home lab with Prometheus and Grafana, Matinee can report what Server health shows. It's off until you turn it on.
+If you watch your home lab with Prometheus and Grafana, Denlight can report what Server health shows. It's off until you turn it on.
 
-1. Under **Prometheus metrics**, select **Turn on**. Matinee makes a token.
+1. Under **Prometheus metrics**, select **Turn on**. Denlight makes a token.
 2. Add the scrape config it shows to `prometheus.yml`. Prometheus sends the token with each request.
 
 ![Prometheus metrics: the address, the token, and a scrape config to copy](../images/alerts-metrics.webp)
@@ -113,24 +113,24 @@ The metrics are at `/metrics` on the server's address, and answer only with the 
 
 | Metric | What it is |
 | --- | --- |
-| `matinee_build_info` | The server's version, in the `version` label. |
-| `matinee_start_time_seconds` | When the server started. |
-| `matinee_cpu_percent`, `matinee_host_cpu_percent` | How much of the processors Matinee and the whole machine use. |
-| `matinee_memory_bytes`, `matinee_memory_limit_bytes` | Memory Matinee uses, and a container's limit. |
-| `matinee_sent_bytes_total` | Bytes sent since the server started. |
-| `matinee_http_requests_total`, `matinee_http_server_errors_total` | Requests answered, and those that failed on the server. |
-| `matinee_log_warnings_total`, `matinee_log_errors_total` | Warnings and errors logged. |
-| `matinee_streams_playing`, `matinee_transcodes_active` | What's playing and transcoding now. |
-| `matinee_transcodes_started_total`, `matinee_transcodes_failed_total` | Transcodes started and failed. |
-| `matinee_disk_total_bytes`, `matinee_disk_free_bytes` | Each disk's size and free space, labeled with a `path` on it and its `use`. |
-| `matinee_disk_reachable` | 1 when a folder can be read, 0 when it can't. |
-| `matinee_libraries` | How many libraries there are. |
-| `matinee_alerts_firing` | Alerts that are true now, by `rule`. |
-| `matinee_goroutines` | A detail of the server process, for bug reports. |
+| `denlight_build_info` | The server's version, in the `version` label. |
+| `denlight_start_time_seconds` | When the server started. |
+| `denlight_cpu_percent`, `denlight_host_cpu_percent` | How much of the processors Denlight and the whole machine use. |
+| `denlight_memory_bytes`, `denlight_memory_limit_bytes` | Memory Denlight uses, and a container's limit. |
+| `denlight_sent_bytes_total` | Bytes sent since the server started. |
+| `denlight_http_requests_total`, `denlight_http_server_errors_total` | Requests answered, and those that failed on the server. |
+| `denlight_log_warnings_total`, `denlight_log_errors_total` | Warnings and errors logged. |
+| `denlight_streams_playing`, `denlight_transcodes_active` | What's playing and transcoding now. |
+| `denlight_transcodes_started_total`, `denlight_transcodes_failed_total` | Transcodes started and failed. |
+| `denlight_disk_total_bytes`, `denlight_disk_free_bytes` | Each disk's size and free space, labeled with a `path` on it and its `use`. |
+| `denlight_disk_reachable` | 1 when a folder can be read, 0 when it can't. |
+| `denlight_libraries` | How many libraries there are. |
+| `denlight_alerts_firing` | Alerts that are true now, by `rule`. |
+| `denlight_goroutines` | A detail of the server process, for bug reports. |
 
 Counts that end in `_total` start again from zero when the server restarts, which Prometheus expects.
 
-On Kubernetes, point a ServiceMonitor or scrape job at the Matinee service's port with the token as a bearer token, the same as the config above. The Helm chart can make one, with alerts ready to go (see [Kubernetes](/docs/server/kubernetes/#prometheus-and-alerts)).
+On Kubernetes, point a ServiceMonitor or scrape job at the Denlight service's port with the token as a bearer token, the same as the config above. The Helm chart can make one, with alerts ready to go (see [Kubernetes](/docs/server/kubernetes/#prometheus-and-alerts)).
 
 <!-- since: v0.2.4 -->
 ### Is playback fast?
@@ -139,28 +139,28 @@ These say how quickly players get going and whether the server keeps up, and giv
 
 | Metric | What it is |
 | --- | --- |
-| `matinee_transcode_start_seconds` | How long players wait for a transcode to start: pressing play, or seeking past what's been made. A histogram, so Grafana can show the typical and the worst. |
-| `matinee_segment_wait_seconds` | How long players wait for each transcoded piece they ask for. Long waits are buffering. |
-| `matinee_transcodes_slow` | Transcodes making video slower than it plays. Their players will buffer. |
-| `matinee_transcodes_superseded_total` | Transcodes stopped because the player jumped somewhere else. Lots of these are normal when someone scrubs. |
-| `matinee_ffmpeg_processes` | FFmpeg processes running for playback. It should match `matinee_transcodes_active` within a few seconds. More for minutes means FFmpeg isn't stopping. |
-| `matinee_heap_live_bytes` | Memory held by the server's live data. It goes up and down with use; one that only climbs over days is a leak. |
-| `matinee_open_files` | Files and connections the server has open (Linux). |
-| `matinee_gc_cycles_total` | How often the server has cleaned up memory. |
+| `denlight_transcode_start_seconds` | How long players wait for a transcode to start: pressing play, or seeking past what's been made. A histogram, so Grafana can show the typical and the worst. |
+| `denlight_segment_wait_seconds` | How long players wait for each transcoded piece they ask for. Long waits are buffering. |
+| `denlight_transcodes_slow` | Transcodes making video slower than it plays. Their players will buffer. |
+| `denlight_transcodes_superseded_total` | Transcodes stopped because the player jumped somewhere else. Lots of these are normal when someone scrubs. |
+| `denlight_ffmpeg_processes` | FFmpeg processes running for playback. It should match `denlight_transcodes_active` within a few seconds. More for minutes means FFmpeg isn't stopping. |
+| `denlight_heap_live_bytes` | Memory held by the server's live data. It goes up and down with use; one that only climbs over days is a leak. |
+| `denlight_open_files` | Files and connections the server has open (Linux). |
+| `denlight_gc_cycles_total` | How often the server has cleaned up memory. |
 
 To get a useful picture, look at these in Grafana:
 
-- **Start time**: `histogram_quantile(0.9, sum by (le) (rate(matinee_transcode_start_seconds_bucket[15m])))` is how long 9 in 10 starts take. On most servers it's a second or two.
-- **Buffering**: `1 - sum(rate(matinee_segment_wait_seconds_bucket{le="5"}[10m])) / sum(rate(matinee_segment_wait_seconds_count[10m]))` is the share of pieces players waited over 5 seconds for.
+- **Start time**: `histogram_quantile(0.9, sum by (le) (rate(denlight_transcode_start_seconds_bucket[15m])))` is how long 9 in 10 starts take. On most servers it's a second or two.
+- **Buffering**: `1 - sum(rate(denlight_segment_wait_seconds_bucket{le="5"}[10m])) / sum(rate(denlight_segment_wait_seconds_count[10m]))` is the share of pieces players waited over 5 seconds for.
 
 ### Profiling
 
 When the server is slow or its memory keeps growing, Go's profiler shows where. It's at `/debug/pprof/` and takes the metrics token too, so it's off while metrics are off.
 
 ```sh
-curl -H "Authorization: Bearer $TOKEN" -o heap.pprof https://matinee.example.com/debug/pprof/heap
-curl -H "Authorization: Bearer $TOKEN" -o cpu.pprof "https://matinee.example.com/debug/pprof/profile?seconds=30"
-curl -H "Authorization: Bearer $TOKEN" "https://matinee.example.com/debug/pprof/goroutine?debug=1" > goroutines.txt
+curl -H "Authorization: Bearer $TOKEN" -o heap.pprof https://denlight.example.com/debug/pprof/heap
+curl -H "Authorization: Bearer $TOKEN" -o cpu.pprof "https://denlight.example.com/debug/pprof/profile?seconds=30"
+curl -H "Authorization: Bearer $TOKEN" "https://denlight.example.com/debug/pprof/goroutine?debug=1" > goroutines.txt
 go tool pprof -http=: heap.pprof
 ```
 
@@ -183,12 +183,12 @@ For a dashboard such as [Homepage](https://gethomepage.dev), `/stats` gives a sh
 In Homepage it fits the custom API widget:
 
 ```yaml
-- Matinee:
-    href: https://matinee.example.com
+- Denlight:
+    href: https://denlight.example.com
     icon: mdi-filmstrip
     widget:
       type: customapi
-      url: http://matinee:7171/stats
+      url: http://denlight:7171/stats
       headers:
         Authorization: Bearer your-metrics-token
       mappings:

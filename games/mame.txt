@@ -3,9 +3,9 @@
 # it once per change here and publishes it as the release
 # mame-core-<version>-<first 7 of commit>-<build>, which the Dockerfile
 # downloads. Raise build to publish the same MAME built again. It's built on
-# Ubuntu 22.04, so it needs no newer glibc than any system Matinee runs on.
+# Ubuntu 22.04, so it needs no newer glibc than any system Denlight runs on.
 # MAME is GPL-2.0-or-later; its licence ships in the image beside it. Keep
-# the version to the one Matinee's arcade list is for (internal/gamedat):
+# the version to the one Denlight's arcade list is for (internal/gamedat):
 # ROM sets are made for one MAME version.
 version=0.289
 commit=5f5a07748ce5c239c4118463ce8e6473743d4859

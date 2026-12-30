@@ -38,7 +38,7 @@ jobs:
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       - name: Test
         env:
-          MATINEE_TEST_DATABASE_URL: ${{ matrix.database == 'postgres' && 'postgres://postgres:postgres@localhost:5432/postgres?sslmode=disable' || '' }}
+          DENLIGHT_TEST_DATABASE_URL: ${{ matrix.database == 'postgres' && 'postgres://postgres:postgres@localhost:5432/postgres?sslmode=disable' || '' }}
         # On a failure, the failing tests go in an annotation, which can be
         # read where the job log can't. internal/api alone takes 7-10 minutes
         # under -race, past go test's default 10 minute limit on a busy runner.
@@ -72,10 +72,10 @@ jobs:
         run: |
           go vet ./...
           go test -count=1 ./...
-      - name: Build and scan the Stories example with matinee-plugin
+      - name: Build and scan the Stories example with denlight-plugin
         run: |
-          go run ./cmd/matinee-plugin build pluginsdk/examples/stories
-          go run ./cmd/matinee-plugin scan pluginsdk/examples/stories pluginsdk/examples/stories/testdata/library
+          go run ./cmd/denlight-plugin build pluginsdk/examples/stories
+          go run ./cmd/denlight-plugin scan pluginsdk/examples/stories pluginsdk/examples/stories/testdata/library
 
   web:
     runs-on: ubuntu-latest
@@ -108,35 +108,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: azure/setup-helm@v4
-      - run: helm lint deploy/helm/matinee
-      - run: helm template t deploy/helm/matinee > /dev/null
-      - run: helm template t deploy/helm/matinee --set discovery.url=https://matinee.example.com > /dev/null
+      - run: helm lint deploy/helm/denlight
+      - run: helm template t deploy/helm/denlight > /dev/null
+      - run: helm template t deploy/helm/denlight --set discovery.url=https://denlight.example.com > /dev/null
       - name: appArmorProfile reaches every pod
         run: |
-          test "$(helm template t deploy/helm/matinee --set appArmorProfile.type=Unconfined --set discovery.url=https://matinee.example.com | grep -c 'type: Unconfined')" = 3
+          test "$(helm template t deploy/helm/denlight --set appArmorProfile.type=Unconfined --set discovery.url=https://denlight.example.com | grep -c 'type: Unconfined')" = 3
       - name: with a home port, discovery runs on every node and follows the server
         run: |
-          out="$(helm template t deploy/helm/matinee --set discovery.url=https://matinee.example.com --show-only templates/discovery.yaml)"
+          out="$(helm template t deploy/helm/denlight --set discovery.url=https://denlight.example.com --show-only templates/discovery.yaml)"
           echo "$out" | grep -q 'kind: DaemonSet'
           echo "$out" | grep -q -- '- -follow'
           ! echo "$out" | grep -q 'podAffinity'
       - name: without one, a single announcer points at the URL
         run: |
-          out="$(helm template t deploy/helm/matinee --set discovery.url=https://matinee.example.com --set discovery.homePort=0 --show-only templates/discovery.yaml)"
+          out="$(helm template t deploy/helm/denlight --set discovery.url=https://denlight.example.com --set discovery.homePort=0 --show-only templates/discovery.yaml)"
           echo "$out" | grep -q 'kind: Deployment'
           echo "$out" | grep -q 'replicas: 1'
           ! echo "$out" | grep -q -- '- -follow'
-      - run: helm template t deploy/helm/matinee --set gpu.type=vaapi --set 'gpu.vaapi.groups={993}' > /dev/null
-      - run: helm template t deploy/helm/matinee --set gpu.type=vaapi --set gpu.vaapi.resource=amd.com/gpu > /dev/null
-      - run: helm template t deploy/helm/matinee --set gpu.type=nvidia > /dev/null
-      - run: "helm template t deploy/helm/matinee --set games.port=0 | grep -q 'MATINEE_GAMES_DIR'"
-      - run: "helm template t deploy/helm/matinee --set metrics.serviceMonitor.enabled=true --set metrics.tokenSecret.name=m --set metrics.prometheusRule.enabled=true | grep -q 'alert: MatineeFFmpegNotStopping'"
-      - run: "helm template t deploy/helm/matinee --set metrics.grafanaDashboard.enabled=true | grep -q 'matinee-playback'"
+      - run: helm template t deploy/helm/denlight --set gpu.type=vaapi --set 'gpu.vaapi.groups={993}' > /dev/null
+      - run: helm template t deploy/helm/denlight --set gpu.type=vaapi --set gpu.vaapi.resource=amd.com/gpu > /dev/null
+      - run: helm template t deploy/helm/denlight --set gpu.type=nvidia > /dev/null
+      - run: "helm template t deploy/helm/denlight --set games.port=0 | grep -q 'DENLIGHT_GAMES_DIR'"
+      - run: "helm template t deploy/helm/denlight --set metrics.serviceMonitor.enabled=true --set metrics.tokenSecret.name=m --set metrics.prometheusRule.enabled=true | grep -q 'alert: DenlightFFmpegNotStopping'"
+      - run: "helm template t deploy/helm/denlight --set metrics.grafanaDashboard.enabled=true | grep -q 'denlight-playback'"
       # Recreate needs no drain delay; RollingUpdate waits 5s for the Service.
-      - run: "helm template t deploy/helm/matinee | grep -q 'terminationGracePeriodSeconds: 20'"
-      - run: "helm template t deploy/helm/matinee --set strategy.type=RollingUpdate | grep -q 'terminationGracePeriodSeconds: 25'"
+      - run: "helm template t deploy/helm/denlight | grep -q 'terminationGracePeriodSeconds: 20'"
+      - run: "helm template t deploy/helm/denlight --set strategy.type=RollingUpdate | grep -q 'terminationGracePeriodSeconds: 25'"
       # Without a cluster to look at, volumes get the size asked for.
-      - run: "helm template t deploy/helm/matinee --set thumbnails.persistence.size=60Gi | grep -q 'storage: 60Gi'"
+      - run: "helm template t deploy/helm/denlight --set thumbnails.persistence.size=60Gi | grep -q 'storage: 60Gi'"
 
   docker:
     runs-on: ubuntu-latest
@@ -147,7 +147,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
-      # Pushes from main publish ghcr.io/yeixio/matinee:main (and :sha-<short>);
+      # Pushes from main publish ghcr.io/yeixio/denlight:main (and :sha-<short>);
       # pull requests only build.
       - if: github.event_name == 'push'
         uses: docker/login-action@v3
@@ -177,8 +177,8 @@ jobs:
           cache-to: type=gha,mode=max
 
   # The rendezvous service the apps use to find home servers
-  # (cmd/matinee-connect). Pushes from main publish
-  # ghcr.io/yeixio/matinee-connect:main and :sha-<short>.
+  # (cmd/denlight-connect). Pushes from main publish
+  # ghcr.io/yeixio/denlight-connect:main and :sha-<short>.
   connect-image:
     runs-on: ubuntu-latest
     permissions:
@@ -204,7 +204,7 @@ jobs:
       - uses: docker/build-push-action@v6
         with:
           context: .
-          file: cmd/matinee-connect/Dockerfile
+          file: cmd/denlight-connect/Dockerfile
           platforms: linux/amd64,linux/arm64
           push: ${{ github.event_name == 'push' }}
           tags: ${{ steps.meta.outputs.tags }}
@@ -256,7 +256,7 @@ jobs:
       # page saves building it.
       - name: Build amd64 packages
         run: |
-          echo '<!doctype html><title>Matinee</title>' > web/dist/index.html
+          echo '<!doctype html><title>Denlight</title>' > web/dist/index.html
           VERSION=0.0.0-ci TARGETS=linux/amd64 scripts/release-binaries.sh
           VERSION=0.0.0-ci scripts/package-linux.sh
       - name: Install from signed apt and dnf repositories
@@ -279,14 +279,14 @@ jobs:
       # tray app doesn't offer the current one as an update.
       - name: Build the installers
         run: |
-          echo '<!doctype html><title>Matinee</title>' > web/dist/index.html
+          echo '<!doctype html><title>Denlight</title>' > web/dist/index.html
           last=$(git tag -l 'v*' --sort=-v:refname | grep -v -- - | head -n 1)
           last=${last#v}
           VERSION="${last%.*}.$(( ${last##*.} + 1 ))" scripts/package-windows.sh
       - uses: actions/upload-artifact@v4
         with:
           name: windows-installers
-          path: dist/Matinee-Setup-*.exe
+          path: dist/Denlight-Setup-*.exe
           retention-days: 1
 
   windows-test:
@@ -307,13 +307,13 @@ jobs:
         with:
           go-version-file: go.mod
       - name: Test the tray app and the folder picker on Windows
-        run: go test -count=1 ./cmd/matinee-tray/ ; if ($?) { go test -count=1 -run TestWindowsFolderPicker ./internal/api/ }
+        run: go test -count=1 ./cmd/denlight-tray/ ; if ($?) { go test -count=1 -run TestWindowsFolderPicker ./internal/api/ }
       - uses: actions/download-artifact@v4
         with:
           name: windows-installers
           path: dist
       - name: Install, run and uninstall
-        run: scripts/test-windows-install.ps1 -Installer (Get-Item dist\Matinee-Setup-${{ matrix.arch }}.exe).FullName -Shots shots
+        run: scripts/test-windows-install.ps1 -Installer (Get-Item dist\Denlight-Setup-${{ matrix.arch }}.exe).FullName -Shots shots
       - if: always()
         uses: actions/upload-artifact@v4
         with:

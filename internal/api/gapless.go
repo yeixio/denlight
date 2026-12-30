@@ -5,12 +5,12 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/yeixio/matinee/internal/stream"
+	"github.com/yeixio/denlight/internal/stream"
 )
 
 // setGapless saves whether an album plays without gaps between its songs,
 // for the whole household: {"gapless": true} or false, or null to leave it
-// to Matinee (see internal/gapless). Friends from other servers can't.
+// to Denlight (see internal/gapless). Friends from other servers can't.
 func (s *Server) setGapless(w http.ResponseWriter, r *http.Request) {
 	if currentUser(r).Friend {
 		writeError(w, http.StatusForbidden, "only the household can change this")

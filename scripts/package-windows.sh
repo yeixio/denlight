@@ -1,7 +1,7 @@
 #!/bin/sh
-# Builds the Windows installers into dist/: Matinee-Setup-x64.exe and
-# Matinee-Setup-arm64.exe, each with the server, the tray app
-# (cmd/matinee-tray) and FFmpeg. Needs Go, makensis (NSIS 3), curl and unzip; run `make web` first.
+# Builds the Windows installers into dist/: Denlight-Setup-x64.exe and
+# Denlight-Setup-arm64.exe, each with the server, the tray app
+# (cmd/denlight-tray) and FFmpeg. Needs Go, makensis (NSIS 3), curl and unzip; run `make web` first.
 # Usage: VERSION=1.2.3 scripts/package-windows.sh
 # ARCHES="x64" builds only that one. With WINDOWS_SIGNING set up (see
 # scripts/sign-windows.sh), the programs and installers are signed.
@@ -29,16 +29,16 @@ curl -fsSL "$FFMPEG_BASE/checksums.sha256" -o "$cache/checksums.sha256"
 # both installers: Windows on Arm runs them as it runs any x64 program. A
 # release fails without them (REQUIRE_GAMES=1); other builds leave games
 # out and say so.
-releases="https://github.com/yeixio/matinee/releases/download"
+releases="https://github.com/yeixio/denlight/releases/download"
 games_tag="$(sh games/cores-tag.sh games)"
 mame_tag="mame-core-$(sed -n 's/^version=//p' games/mame.txt)-$(sed -n 's/^commit=//p' games/mame.txt | cut -c1-7)"
 mame_b="$(sed -n 's/^build=//p' games/mame.txt)"
 mame_tag="$mame_tag${mame_b:+-$mame_b}"
 games="$cache/games-$games_tag"
-if [ ! -f "$games/matinee-game-runner.exe" ]; then
+if [ ! -f "$games/denlight-game-runner.exe" ]; then
 	rm -rf "$games" "$games.tmp"
 	mkdir -p "$games.tmp"
-	f=matinee-games-windows-amd64.tar.xz
+	f=denlight-games-windows-amd64.tar.xz
 	if curl -fsSL -o "$cache/$f" "$releases/$games_tag/$f" &&
 		curl -fsSL -o "$cache/games-SHA256SUMS" "$releases/$games_tag/SHA256SUMS"; then
 		(cd "$cache" && grep " $f\$" games-SHA256SUMS | sha256sum -c -)
@@ -80,21 +80,21 @@ for arch in ${ARCHES:-x64 arm64}; do
 	trap 'rm -rf "$stage"' EXIT
 
 	CGO_ENABLED=0 GOOS=windows GOARCH=$goarch go build -trimpath \
-		-ldflags "-s -w -X github.com/yeixio/matinee/internal/version.Version=$VERSION -X github.com/yeixio/matinee/internal/config.DefaultTMDBKey=${TMDB_KEY:-}" \
-		-o "$stage/matinee.exe" ./cmd/matinee
+		-ldflags "-s -w -X github.com/yeixio/denlight/internal/version.Version=$VERSION -X github.com/yeixio/denlight/internal/config.DefaultTMDBKey=${TMDB_KEY:-}" \
+		-o "$stage/denlight.exe" ./cmd/denlight
 
 	# The tray app's icon, version and manifest go in a resource file next
 	# to its code, which go build links in.
 	go run github.com/tc-hib/go-winres@v0.3.3 simply \
-		--arch "$goarch" --out cmd/matinee-tray/rsrc \
-		--icon cmd/matinee-tray/icons/app-256.png --manifest gui \
-		--product-name Matinee --file-description Matinee \
+		--arch "$goarch" --out cmd/denlight-tray/rsrc \
+		--icon cmd/denlight-tray/icons/app-256.png --manifest gui \
+		--product-name Denlight --file-description Denlight \
 		--product-version "$numver" --file-version "$numver" \
-		--original-filename matinee-tray.exe --copyright "AGPL-3.0-or-later"
+		--original-filename denlight-tray.exe --copyright "AGPL-3.0-or-later"
 	CGO_ENABLED=0 GOOS=windows GOARCH=$goarch go build -trimpath \
-		-ldflags "-s -w -H=windowsgui -X github.com/yeixio/matinee/internal/version.Version=$VERSION" \
-		-o "$stage/matinee-tray.exe" ./cmd/matinee-tray
-	rm -f cmd/matinee-tray/rsrc_windows_*.syso
+		-ldflags "-s -w -H=windowsgui -X github.com/yeixio/denlight/internal/version.Version=$VERSION" \
+		-o "$stage/denlight-tray.exe" ./cmd/denlight-tray
+	rm -f cmd/denlight-tray/rsrc_windows_*.syso
 
 	zip="ffmpeg-$FFMPEG_SERIES-latest-$ffarch-gpl-shared-${FFMPEG_SERIES#n}.zip"
 	want=$(awk -v f="$zip" '$2 == f { print $1 }' "$cache/checksums.sha256")
@@ -120,13 +120,13 @@ for arch in ${ARCHES:-x64 arm64}; do
 	fi
 
 	if [ -n "$sign" ]; then
-		"$sign" "$stage/matinee.exe" "$stage/matinee-tray.exe"
+		"$sign" "$stage/denlight.exe" "$stage/denlight-tray.exe"
 	fi
-	out="$root/dist/Matinee-Setup-$arch.exe"
+	out="$root/dist/Denlight-Setup-$arch.exe"
 	makensis -V2 -INPUTCHARSET UTF8 \
 		-DVERSION="$VERSION" -DNUMVER="$numver" -DARCH="$arch" -DSTAGE="$stage" -DOUTFILE="$out" \
-		${sign:+-DSIGN="$sign"} packaging/windows/matinee.nsi
+		${sign:+-DSIGN="$sign"} packaging/windows/denlight.nsi
 	rm -rf "$stage"
 	trap - EXIT
 done
-ls -l dist/Matinee-Setup-*
+ls -l dist/Denlight-Setup-*

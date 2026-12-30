@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/rating"
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/stream"
+	"github.com/yeixio/denlight/internal/rating"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/stream"
 )
 
 // A station is added to a music library by its stream, plays through the

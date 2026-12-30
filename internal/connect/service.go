@@ -248,7 +248,7 @@ func (s *Service) paid(w http.ResponseWriter, pass, id string, now time.Time) bo
 	if s.Stripe == nil || checkPass(s.PassKey, pass, id, now) {
 		return true
 	}
-	fail(w, http.StatusPaymentRequired, "this server has no Matinee Connect subscription")
+	fail(w, http.StatusPaymentRequired, "this server has no Denlight Connect subscription")
 	return false
 }
 

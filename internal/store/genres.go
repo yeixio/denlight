@@ -34,7 +34,7 @@ func (s *Store) SetGenres(ctx context.Context, id int64, genres []string) error 
 }
 
 // NeedsGenres lists a library's matched movies and shows whose genres
-// weren't looked up, such as ones matched before Matinee kept genres.
+// weren't looked up, such as ones matched before Denlight kept genres.
 func (s *Store) NeedsGenres(ctx context.Context, libraryID int64) ([]Item, error) {
 	return s.queryItems(ctx, "i.library_id = ? AND i.kind IN ('movie', 'show') AND i.tmdb_id IS NOT NULL AND i.genres IS NULL",
 		"i.id", 0, libraryID)

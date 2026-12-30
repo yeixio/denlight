@@ -1,31 +1,31 @@
 ---
 title: Your first plugin
-description: Build a plugin step by step, a library of short stories with a reader, then test it and install it in Matinee.
+description: Build a plugin step by step, a library of short stories with a reader, then test it and install it in Denlight.
 since: v0.1.1
 sidebar:
   order: 2
 ---
 
-This page builds **Stories**, a plugin for short stories kept as text and Markdown files. A *Stories* library shows each story with its title, opening lines and reading time. Playing one opens a reader that remembers where you got to. It takes about half an hour. The finished plugin is in [`pluginsdk/examples/stories`](https://github.com/yeixio/matinee/tree/main/pluginsdk/examples/stories) if you want to compare.
+This page builds **Stories**, a plugin for short stories kept as text and Markdown files. A *Stories* library shows each story with its title, opening lines and reading time. Playing one opens a reader that remembers where you got to. It takes about half an hour. The finished plugin is in [`pluginsdk/examples/stories`](https://github.com/yeixio/denlight/tree/main/pluginsdk/examples/stories) if you want to compare.
 
 You need:
 
 - [Go](https://go.dev/dl/) 1.24 or later.
 - A browser.
-- A Matinee server, v0.1.1 or later, to install the plugin in at the end. You can do everything before that without one.
+- A Denlight server, v0.1.1 or later, to install the plugin in at the end. You can do everything before that without one.
 
 ## 1. Install the tool
 
 ```sh
-go install github.com/yeixio/matinee/cmd/matinee-plugin@latest
+go install github.com/yeixio/denlight/cmd/denlight-plugin@latest
 ```
 
-This puts `matinee-plugin` in your Go bin folder (`~/go/bin` unless you changed it). Make sure that folder is on your `PATH`.
+This puts `denlight-plugin` in your Go bin folder (`~/go/bin` unless you changed it). Make sure that folder is on your `PATH`.
 
 ## 2. Start the plugin
 
 ```sh
-matinee-plugin new -name Stories -ext .txt,.md -item story stories
+denlight-plugin new -name Stories -ext .txt,.md -item story stories
 cd stories
 ```
 
@@ -35,7 +35,7 @@ That makes a folder with a plugin that already works. It files every `.txt` and 
 | --- | --- |
 | `plugin.json` | The manifest: the plugin's id, name and version, and what it adds |
 | `main.go`, `main_test.go` | The server part and its test |
-| `player/` | The player: `index.html`, `player.js`, `player.css`, and `matinee-player.js` to talk to Matinee |
+| `player/` | The player: `index.html`, `player.js`, `player.css`, and `denlight-player.js` to talk to Denlight |
 | `icon.png` | A placeholder icon for Settings |
 | `go.mod` | The Go module, which requires the SDK |
 
@@ -72,7 +72,7 @@ The playable kind comes first in `itemKinds`. Every field is described in [plugi
 
 ## 4. Write the server part
 
-When Matinee scans a Stories library, it calls the server part's **index** handler once for each `.txt` and `.md` file. The handler says what the file is. Replace `main.go` with this:
+When Denlight scans a Stories library, it calls the server part's **index** handler once for each `.txt` and `.md` file. The handler says what the file is. Replace `main.go` with this:
 
 ```go
 package main
@@ -84,7 +84,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	plugin "github.com/yeixio/matinee/pluginsdk"
+	plugin "github.com/yeixio/denlight/pluginsdk"
 )
 
 func init() {
@@ -147,10 +147,10 @@ func index(r plugin.IndexRequest) (plugin.IndexResult, error) {
 
 A few things to notice:
 
-- The handler reads the file with the `os` package, as any Go program would. Inside Matinee, the server part sees the library's folders at their usual paths, read only.
+- The handler reads the file with the `os` package, as any Go program would. Inside Denlight, the server part sees the library's folders at their usual paths, read only.
 - Returning no item skips the file.
-- `Parents` are containers, outermost first. Matinee makes each one once and puts every story that names it inside.
-- `Data` is yours. Matinee keeps it with the item and gives it to the player.
+- `Parents` are containers, outermost first. Denlight makes each one once and puts every story that names it inside.
+- `Data` is yours. Denlight keeps it with the item and gives it to the player.
 
 [The server part](/docs/plugins/server/) covers everything else a handler can return.
 
@@ -165,7 +165,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	plugin "github.com/yeixio/matinee/pluginsdk"
+	plugin "github.com/yeixio/denlight/pluginsdk"
 )
 
 func TestIndex(t *testing.T) {
@@ -184,11 +184,11 @@ func TestIndex(t *testing.T) {
 go test ./...
 ```
 
-Next, see what the plugin makes of a real folder. This is the same check Matinee runs: `scan` builds the server part and runs it in the same sandbox, against your folder:
+Next, see what the plugin makes of a real folder. This is the same check Denlight runs: `scan` builds the server part and runs it in the same sandbox, against your folder:
 
 ```sh
-matinee-plugin build
-matinee-plugin scan testdata/library
+denlight-plugin build
+denlight-plugin scan testdata/library
 ```
 
 ```text
@@ -203,20 +203,20 @@ Fables/the-fox-and-the-grapes.txt
 1 files: 1 items, 0 skipped, 0 errors
 ```
 
-Anything Matinee would refuse or leave out shows as a `problem:` line under the file, such as a poster it can't find.
+Anything Denlight would refuse or leave out shows as a `problem:` line under the file, such as a poster it can't find.
 
 ## 6. Write the player
 
-When someone plays a story, the web player opens `player/index.html` full screen in a sandboxed frame. The page gets the story's file through `matinee-player.js`. Replace `player/player.js` with a reader:
+When someone plays a story, the web player opens `player/index.html` full screen in a sandboxed frame. The page gets the story's file through `denlight-player.js`. Replace `player/player.js` with a reader:
 
 ```js
-import { connect } from './matinee-player.js'
+import { connect } from './denlight-player.js'
 
-const matinee = await connect()
+const denlight = await connect()
 const story = document.getElementById('story')
 
 // The story's file, and what the server part kept with it.
-const text = new TextDecoder().decode(await matinee.file())
+const text = new TextDecoder().decode(await denlight.file())
 for (const para of text.split(/\n\s*\n/)) {
   const p = document.createElement('p')
   p.textContent = para
@@ -224,26 +224,26 @@ for (const para of text.split(/\n\s*\n/)) {
 }
 
 // Where the reader got to, kept for each person.
-const key = `position/${matinee.item.id}`
-const saved = await matinee.storage.get(key)
+const key = `position/${denlight.item.id}`
+const saved = await denlight.storage.get(key)
 if (saved) story.scrollTop = Number(new TextDecoder().decode(saved))
 
 // Half a second after the reader stops scrolling, save their place.
-const minutes = matinee.item.pluginData.minutes
+const minutes = denlight.item.pluginData.minutes
 let timer
 story.addEventListener('scroll', () => {
   clearTimeout(timer)
   timer = setTimeout(async () => {
-    await matinee.storage.put(key, String(story.scrollTop))
+    await denlight.storage.put(key, String(story.scrollTop))
     const read = story.scrollTop / (story.scrollHeight - story.clientHeight)
-    await matinee.progress(Math.round(read * minutes * 60_000), read > 0.98)
+    await denlight.progress(Math.round(read * minutes * 60_000), read > 0.98)
   }, 500)
 })
 
 // Done marks the story read and closes the player.
 document.getElementById('done').onclick = async () => {
-  await matinee.progress(minutes * 60_000, true)
-  await matinee.exit()
+  await denlight.progress(minutes * 60_000, true)
+  await denlight.exit()
 }
 ```
 
@@ -265,44 +265,44 @@ And give `player/index.html` a place for the story and a **Done** button:
 </html>
 ```
 
-- `connect()` resolves once the web player says what to play: `matinee.item` has the title, the facts and the `pluginData` the server part kept.
-- `matinee.storage` keeps small values for each person. A save on one device is there on another.
-- `matinee.progress` saves how far the person got. `finished` marks the story read.
-- `matinee.exit()` closes the player. The web player also has a **Back** button of its own in the top-left corner, so the page leaves that corner free.
+- `connect()` resolves once the web player says what to play: `denlight.item` has the title, the facts and the `pluginData` the server part kept.
+- `denlight.storage` keeps small values for each person. A save on one device is there on another.
+- `denlight.progress` saves how far the person got. `finished` marks the story read.
+- `denlight.exit()` closes the player. The web player also has a **Back** button of its own in the top-left corner, so the page leaves that corner free.
 
 The example's reader also shows Markdown headings, a progress bar and a few languages. [The player](/docs/plugins/player/) has the whole API.
 
 ## 7. Try it in a browser
 
-You don't need a Matinee server to try the player:
+You don't need a Denlight server to try the player:
 
 ```sh
-matinee-plugin try testdata/library
+denlight-plugin try testdata/library
 ```
 
-Open the address it prints. You get a page of your stories, scanned by your server part. Click one to read it in your player, in the same sandboxed frame the web player uses. The page answers the player's requests the way the web player does, and **Requests** shows each one. The player's storage is kept in `.matinee-dev/storage`, so you can test picking up where you left off. Change the player's files and reload the page. Change `main.go`, run `matinee-plugin build` again, and click **Rescan**.
+Open the address it prints. You get a page of your stories, scanned by your server part. Click one to read it in your player, in the same sandboxed frame the web player uses. The page answers the player's requests the way the web player does, and **Requests** shows each one. The player's storage is kept in `.denlight-dev/storage`, so you can test picking up where you left off. Change the player's files and reload the page. Change `main.go`, run `denlight-plugin build` again, and click **Rescan**.
 
-![The matinee-plugin try page, listing three stories scanned by the plugin](../images/plugin-try.webp)
+![The denlight-plugin try page, listing three stories scanned by the plugin](../images/plugin-try.webp)
 
-## 8. Install it in Matinee
+## 8. Install it in Denlight
 
 ```sh
-matinee-plugin build
+denlight-plugin build
 ```
 
-The tool checks the plugin the way Matinee will, builds `server.wasm`, and writes `stories.matinee-plugin`. Then, in Matinee:
+The tool checks the plugin the way Denlight will, builds `server.wasm`, and writes `stories.denlight-plugin`. Then, in Denlight:
 
-1. Open **Settings → Add-ons → Plugins**, click **Add plugin**, choose **From a file**, and pick `stories.matinee-plugin`.
+1. Open **Settings → Add-ons → Plugins**, click **Add plugin**, choose **From a file**, and pick `stories.denlight-plugin`.
 2. Click **Stories** in the list, then **Turn on**.
 3. In **Settings → Libraries**, click **Add a library**, pick **Stories**, and choose a folder of stories.
 
-![A Stories library in Matinee, from the finished example: a book of Aesop's fables, which the example gives a cover, and two stories on their own](../images/plugin-stories-library.webp)
+![A Stories library in Denlight, from the finished example: a book of Aesop's fables, which the example gives a cover, and two stories on their own](../images/plugin-stories-library.webp)
 
 Play a story to read it in your reader, inside the web player:
 
-![The finished example's reader playing a story in Matinee's web player](../images/plugin-stories-reader.webp)
+![The finished example's reader playing a story in Denlight's web player](../images/plugin-stories-reader.webp)
 
-To update the plugin, run `matinee-plugin build` again and add the new file the same way. Matinee replaces the old version and keeps it turned on.
+To update the plugin, run `denlight-plugin build` again and add the new file the same way. Denlight replaces the old version and keeps it turned on.
 
 ## Next
 

@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/analyze"
-	"github.com/yeixio/matinee/internal/probe"
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/subtitle"
+	"github.com/yeixio/denlight/internal/analyze"
+	"github.com/yeixio/denlight/internal/probe"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/subtitle"
 )
 
 // A film whose first, default track is a dub starts in the person's

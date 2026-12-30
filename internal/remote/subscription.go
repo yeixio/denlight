@@ -8,10 +8,10 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/yeixio/matinee/internal/connect"
+	"github.com/yeixio/denlight/internal/connect"
 )
 
-// Matinee Connect, the service that lets the apps find this server after
+// Denlight Connect, the service that lets the apps find this server after
 // its address changes, is a subscription bought for this server from its
 // Settings (internal/connect/pass.go). yeix.io opens a Stripe checkout for
 // this server's id; once it's paid, the server trades the checkout with
@@ -60,8 +60,8 @@ const (
 
 // Errors for Settings.
 var (
-	ErrNoBilling    = errors.New("this server doesn't use Matinee Connect")
-	ErrNoSubscriber = errors.New("this server has no Matinee Connect subscription bought in its settings")
+	ErrNoBilling    = errors.New("this server doesn't use Denlight Connect")
+	ErrNoSubscriber = errors.New("this server has no Denlight Connect subscription bought in its settings")
 )
 
 func (m *Manager) subPath() string { return filepath.Join(m.Dir, "subscription.json") }
@@ -124,7 +124,7 @@ func (m *Manager) ConnectStatus() *ConnectStatus {
 	return st
 }
 
-// Plans lists what Matinee Connect costs.
+// Plans lists what Denlight Connect costs.
 func (m *Manager) Plans(ctx context.Context) ([]connect.Plan, error) {
 	if m.Connect == nil || m.Billing == nil {
 		return nil, ErrNoBilling
@@ -207,7 +207,7 @@ func (m *Manager) tradeSub(ctx context.Context) time.Duration {
 				s.Session, s.Pass, s.Until, s.Ended = s.Checkout, p.Pass, p.Until, false
 				s.Checkout, s.CheckoutURL = "", ""
 			})
-			m.Log.Info("Matinee Connect subscription started", "until", time.Unix(p.Until, 0))
+			m.Log.Info("Denlight Connect subscription started", "until", time.Unix(p.Until, 0))
 			// Register right away rather than at the next check.
 			m.mu.Lock()
 			m.lastFail = time.Time{}
@@ -219,7 +219,7 @@ func (m *Manager) tradeSub(ctx context.Context) time.Duration {
 			return time.Minute
 		}
 		if !errors.Is(err, connect.ErrNotPaid) {
-			m.Log.Debug("couldn't ask about the Matinee Connect checkout", "err", err)
+			m.Log.Debug("couldn't ask about the Denlight Connect checkout", "err", err)
 		}
 		if now.Sub(time.Unix(s.Opened, 0)) < checkoutQuick {
 			return 5 * time.Second
@@ -236,9 +236,9 @@ func (m *Manager) tradeSub(ctx context.Context) time.Duration {
 			}
 		case errors.Is(err, connect.ErrEnded):
 			m.updateSub(func(s *subscription) { s.Ended, s.Pass, s.Until = true, "", 0 })
-			m.Log.Info("the Matinee Connect subscription has ended")
+			m.Log.Info("the Denlight Connect subscription has ended")
 		default:
-			m.Log.Warn("couldn't renew the Matinee Connect pass", "err", err)
+			m.Log.Warn("couldn't renew the Denlight Connect pass", "err", err)
 			return time.Hour
 		}
 		return time.Minute
@@ -254,6 +254,6 @@ func (m *Manager) updateSub(f func(*subscription)) {
 	s := m.loadSub()
 	f(&s)
 	if err := m.saveSub(s); err != nil {
-		m.Log.Warn("couldn't save the Matinee Connect subscription", "err", err)
+		m.Log.Warn("couldn't save the Denlight Connect subscription", "err", err)
 	}
 }

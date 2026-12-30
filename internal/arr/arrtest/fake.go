@@ -1,5 +1,5 @@
 // Package arrtest is a pretend Radarr or Sonarr for tests: just enough of
-// their v3 API for what Matinee calls.
+// their v3 API for what Denlight calls.
 package arrtest
 
 import (
@@ -11,7 +11,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/arr"
+	"github.com/yeixio/denlight/internal/arr"
 )
 
 type Fake struct {
@@ -55,7 +55,7 @@ type Fake struct {
 	// Requests page: Requests are those filed, by id. RequestRule, when
 	// set, turns new ones down with those words, as a weekly limit does.
 	TakesRequests bool
-	// TakesWatched makes it a Box Office that takes Matinee's report of
+	// TakesWatched makes it a Box Office that takes Denlight's report of
 	// what has been watched: Watched is each report it got.
 	TakesWatched bool
 	Watched      []map[string]any

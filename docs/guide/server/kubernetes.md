@@ -1,14 +1,14 @@
 ---
 title: Kubernetes
-description: Run Matinee on Kubernetes with the Helm chart, with its bundled PostgreSQL, your media mounts, a GPU, and automatic updates.
+description: Run Denlight on Kubernetes with the Helm chart, with its bundled PostgreSQL, your media mounts, a GPU, and automatic updates.
 sidebar:
   order: 11
 ---
 
-Matinee has a Helm chart. It runs the server with a bundled PostgreSQL whose credentials are generated into a Secret on the first install, so there's nothing to set up, and it works the same under Argo CD or Flux.
+Denlight has a Helm chart. It runs the server with a bundled PostgreSQL whose credentials are generated into a Secret on the first install, so there's nothing to set up, and it works the same under Argo CD or Flux.
 
 ```sh
-helm install matinee oci://ghcr.io/yeixio/charts/matinee --version 0.1.0 -f my-values.yaml
+helm install denlight oci://ghcr.io/yeixio/charts/denlight --version 0.1.0 -f my-values.yaml
 ```
 
 ## A starting point
@@ -18,14 +18,14 @@ ingress:
   enabled: true
   className: nginx
   hosts:
-    - host: matinee.example.com
+    - host: denlight.example.com
       paths: [{ path: /, pathType: Prefix }]
   tls:
-    - secretName: matinee-tls
-      hosts: [matinee.example.com]
+    - secretName: denlight-tls
+      hosts: [denlight.example.com]
 
 tmdb:
-  existingSecret: matinee-tmdb   # see "Posters and details"
+  existingSecret: denlight-tmdb   # see "Posters and details"
 
 media:
   - name: movies
@@ -43,14 +43,14 @@ Each entry in `media` mounts any Kubernetes volume (NFS, SMB through a CSI drive
 For the TMDB key, create the Secret once:
 
 ```sh
-kubectl create secret generic matinee-tmdb --from-literal=tmdb-api-key=your-key
+kubectl create secret generic denlight-tmdb --from-literal=tmdb-api-key=your-key
 ```
 
 ## The values that matter
 
 | Value | Default | What it's for |
 | --- | --- | --- |
-| `ingress.*` | off | How you reach Matinee. Set your host and TLS. |
+| `ingress.*` | off | How you reach Denlight. Set your host and TLS. |
 | `tmdb.existingSecret` | empty | The Secret with your TMDB key. |
 | `media` | none | Your media folders. |
 | `downloads.persistence` | on, 50Gi | Where [downloads for the apps](/docs/apps/downloads/) are prepared. Set `storageClass` or `existingClaim`. |
@@ -59,8 +59,8 @@ kubectl create secret generic matinee-tmdb --from-literal=tmdb-api-key=your-key
 | `discovery.*` | on | Lets the apps find the server at home; see below. |
 | `remoteAccess.*` | off | Watching away from home when the ingress only works at home; see below. |
 | `gpu.type` | `none` | `vaapi` (AMD, Intel) or `nvidia` for [hardware transcoding](/docs/server/transcoding/). |
-| `nodeSelector`, `tolerations`, `affinity` | none | Keep Matinee on the node with the GPU, for example. |
-| `env` | none | Any other [setting](/docs/server/configuration/), such as `MATINEE_RATING_COUNTRY`. |
+| `nodeSelector`, `tolerations`, `affinity` | none | Keep Denlight on the node with the GPU, for example. |
+| `env` | none | Any other [setting](/docs/server/configuration/), such as `DENLIGHT_RATING_COUNTRY`. |
 | `resources` | none | Requests and limits. Transcoding without a GPU wants several CPU cores. |
 
 <!-- since: v0.1.11 -->
@@ -73,7 +73,7 @@ kubectl create secret generic matinee-tmdb --from-literal=tmdb-api-key=your-key
 
 Transcodes and the image cache use a local `emptyDir`, so they're fast and never land on network storage.
 <!-- since: v0.2.4 -->
-Its size is `cache.sizeLimit` (50Gi). Kubernetes evicts the pod if the `emptyDir` grows past it, so the chart tells Matinee the limit, and transcodes keep within it: a film bigger than the room left keeps only the minutes around where it plays ([more](/docs/server/transcoding/#when-the-transcode-folder-runs-short-of-room)). 50Gi plays any film; more room lets people seek back further without waiting.
+Its size is `cache.sizeLimit` (50Gi). Kubernetes evicts the pod if the `emptyDir` grows past it, so the chart tells Denlight the limit, and transcodes keep within it: a film bigger than the room left keeps only the minutes around where it plays ([more](/docs/server/transcoding/#when-the-transcode-folder-runs-short-of-room)). 50Gi plays any film; more room lets people seek back further without waiting.
 <!-- /since -->
 
 <!-- since: v0.2.4 -->
@@ -98,15 +98,15 @@ To really make a volume bigger on such a class, make a new claim of the size you
 <!-- since: v0.2.4 -->
 ### Prometheus and alerts
 
-With the Prometheus Operator (kube-prometheus-stack, say), the chart can have Prometheus scrape Matinee's [metrics](/docs/server/alerts/#prometheus-metrics) and alert when playback gets slow or the server leaks. Turn metrics on in **Settings → Server health → Alerts**, put the token in a Secret, and turn on both:
+With the Prometheus Operator (kube-prometheus-stack, say), the chart can have Prometheus scrape Denlight's [metrics](/docs/server/alerts/#prometheus-metrics) and alert when playback gets slow or the server leaks. Turn metrics on in **Settings → Server health → Alerts**, put the token in a Secret, and turn on both:
 
 ```sh
-kubectl -n media create secret generic matinee-metrics --from-literal=token=<the metrics token>
+kubectl -n media create secret generic denlight-metrics --from-literal=token=<the metrics token>
 ```
 
 ```yaml
 metrics:
-  tokenSecret: {name: matinee-metrics, key: token}
+  tokenSecret: {name: denlight-metrics, key: token}
   serviceMonitor:
     enabled: true
     labels: {release: kube-prometheus-stack} # what your Prometheus selects by
@@ -117,22 +117,22 @@ metrics:
 
 | Alert | When |
 | --- | --- |
-| `MatineeDown` | Prometheus can't reach Matinee for 5 minutes. |
-| `MatineeSlowStarts` | 1 in 10 starts and seeks takes over 8 seconds (`slowStartSeconds`) for 15 minutes. |
-| `MatineeBuffering` | Players wait over 5 seconds for more than 1 in 20 pieces for 10 minutes. |
-| `MatineeTranscodesTooSlow` | A transcode makes video slower than it plays for 5 minutes. |
-| `MatineeFFmpegNotStopping` | FFmpeg keeps running after its transcode ended, for 5 minutes. |
-| `MatineeGoroutinesGrowing`, `MatineeOpenFilesGrowing`, `MatineeMemoryGrowing` | Signs of a leak: past `maxGoroutines`, `maxOpenFiles`, or `maxHeapBytes` and still climbing. |
+| `DenlightDown` | Prometheus can't reach Denlight for 5 minutes. |
+| `DenlightSlowStarts` | 1 in 10 starts and seeks takes over 8 seconds (`slowStartSeconds`) for 15 minutes. |
+| `DenlightBuffering` | Players wait over 5 seconds for more than 1 in 20 pieces for 10 minutes. |
+| `DenlightTranscodesTooSlow` | A transcode makes video slower than it plays for 5 minutes. |
+| `DenlightFFmpegNotStopping` | FFmpeg keeps running after its transcode ended, for 5 minutes. |
+| `DenlightGoroutinesGrowing`, `DenlightOpenFilesGrowing`, `DenlightMemoryGrowing` | Signs of a leak: past `maxGoroutines`, `maxOpenFiles`, or `maxHeapBytes` and still climbing. |
 
 Add your own under `metrics.prometheusRule.extraRules`.
 
-`metrics.grafanaDashboard.enabled` adds a Grafana dashboard, **Matinee / Playback and resources**, for Grafana's dashboard sidecar to pick up. Set `namespace` to where the sidecar looks (often `monitoring`). It shows how long plays and seeks take to start, buffering, FFmpeg processes against transcodes, memory, goroutines, open files and CPU.
+`metrics.grafanaDashboard.enabled` adds a Grafana dashboard, **Denlight / Playback and resources**, for Grafana's dashboard sidecar to pick up. Set `namespace` to where the sidecar looks (often `monitoring`). It shows how long plays and seeks take to start, buffering, FFmpeg processes against transcodes, memory, goroutines, open files and CPU.
 <!-- /since -->
 
 <!-- since: v0.2.7 -->
 ### AppArmor
 
-Some kernel updates break the default AppArmor profile that the container runtime gives every container: programs in a container can no longer send each other signals. The bundled PostgreSQL then never finishes starting, its log says `could not signal for checkpoint: Permission denied`, and Matinee waits for its database. Until the node's kernel is fixed (or you boot the previous one), run Matinee's pods without that profile:
+Some kernel updates break the default AppArmor profile that the container runtime gives every container: programs in a container can no longer send each other signals. The bundled PostgreSQL then never finishes starting, its log says `could not signal for checkpoint: Permission denied`, and Denlight waits for its database. Until the node's kernel is fixed (or you boot the previous one), run Denlight's pods without that profile:
 
 ```yaml
 appArmorProfile:
@@ -148,16 +148,16 @@ Run one replica for now: a transcode in progress lives in the pod that started i
 
 ## The apps at home
 
-The chart runs a small announcer on a node's host network so the apps find the server at home, pointing them at your ingress address. It also opens port 7172 on Matinee's node (`discovery.homePort`) as the [home network's own way in](/docs/server/home-network/#how-matinee-knows-youre-at-home), so devices at home can watch without signing in while everything through the ingress signs in. Set `discovery.homePort=0` to turn that off, `discovery.url` if your ingress is managed outside the chart, and `discovery.enabled=false` to keep the server unlisted.
+The chart runs a small announcer on a node's host network so the apps find the server at home, pointing them at your ingress address. It also opens port 7172 on Denlight's node (`discovery.homePort`) as the [home network's own way in](/docs/server/home-network/#how-denlight-knows-youre-at-home), so devices at home can watch without signing in while everything through the ingress signs in. Set `discovery.homePort=0` to turn that off, `discovery.url` if your ingress is managed outside the chart, and `discovery.enabled=false` to keep the server unlisted.
 
 <!-- since: v0.2.19 -->
-The apps at home connect to the node that announces the server, so with a home port the announcer runs on every node (a few MB of memory each) and only the node Matinee is on answers. It checks every 10 seconds, so when Kubernetes moves Matinee to another node (that node restarts, or loses its network for a moment), the apps follow it there instead of trying the node it left. Without a home port a single announcer runs, since the apps then only need your ingress address.
+The apps at home connect to the node that announces the server, so with a home port the announcer runs on every node (a few MB of memory each) and only the node Denlight is on answers. It checks every 10 seconds, so when Kubernetes moves Denlight to another node (that node restarts, or loses its network for a moment), the apps follow it there instead of trying the node it left. Without a home port a single announcer runs, since the apps then only need your ingress address.
 <!-- /since -->
 
 <!-- since: v0.1.1 -->
 ## Watching away from home
 
-If your ingress is reachable from the internet, it's the way in from outside and there's nothing to set. If it only works at home, set `remoteAccess.enabled=true` and Matinee sets up [remote access](/docs/server/remote-access/) itself: it asks your router for a port and gets its own certificate. Talking to the router takes the node's own network, so the pod then runs on its node's host network, with ports 7171, the home port, `remoteAccess.port` (7443) and the port after it (7444, for renewing the certificate) opened on that node. Its key, certificate and [Matinee Connect](/docs/server/remote-access/#matinee-connect) subscription go on a small volume (`remoteAccess.persistence`) so the server keeps its identity across restarts. Don't set `MATINEE_PUBLIC_URL` alongside it.
+If your ingress is reachable from the internet, it's the way in from outside and there's nothing to set. If it only works at home, set `remoteAccess.enabled=true` and Denlight sets up [remote access](/docs/server/remote-access/) itself: it asks your router for a port and gets its own certificate. Talking to the router takes the node's own network, so the pod then runs on its node's host network, with ports 7171, the home port, `remoteAccess.port` (7443) and the port after it (7444, for renewing the certificate) opened on that node. Its key, certificate and [Denlight Connect](/docs/server/remote-access/#denlight-connect) subscription go on a small volume (`remoteAccess.persistence`) so the server keeps its identity across restarts. Don't set `DENLIGHT_PUBLIC_URL` alongside it.
 
 ## Following the latest build
 
@@ -165,19 +165,19 @@ To try each change as it lands, point Argo CD at the `edge` branch. It moves to 
 
 ```yaml
 source:
-  repoURL: https://github.com/yeixio/matinee.git
+  repoURL: https://github.com/yeixio/denlight.git
   targetRevision: edge
-  path: deploy/helm/matinee
+  path: deploy/helm/denlight
   helm:
     parameters:
       - name: image.tag
         value: sha-$ARGOCD_APP_REVISION_SHORT
 ```
 
-**Settings** then shows the commit you run as `main-<commit>`. For releases instead, install from `oci://ghcr.io/yeixio/charts/matinee` with a version.
+**Settings** then shows the commit you run as `main-<commit>`. For releases instead, install from `oci://ghcr.io/yeixio/charts/denlight` with a version.
 
 <!-- since: v0.2.3 -->
 ## Updating from Settings
 
-Set `updates.argoCD.application` to the Application's name and Matinee can move it to a newer version itself, from releases or from main, automatically or when you press **Update**. See [Updates](/docs/server/updates/#kubernetes-with-argo-cd) for the setup, including what an app of apps needs to leave alone.
+Set `updates.argoCD.application` to the Application's name and Denlight can move it to a newer version itself, from releases or from main, automatically or when you press **Update**. See [Updates](/docs/server/updates/#kubernetes-with-argo-cd) for the setup, including what an app of apps needs to leave alone.
 <!-- /since -->

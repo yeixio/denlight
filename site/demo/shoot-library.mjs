@@ -1,4 +1,4 @@
-// Retakes the guide's watching screenshots on a real Matinee server and its
+// Retakes the guide's watching screenshots on a real Denlight server and its
 // library, from a computer on the same home network:
 //
 //   cd site && pnpm install && pnpm shots:library http://192.168.1.20:7171

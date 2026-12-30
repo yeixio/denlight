@@ -22,13 +22,13 @@ web/dist/*
 .vscode/
 demo-media/
 web/*.tsbuildinfo
-/matinee
+/denlight
 
 # Arcade plugin
 plugins/arcade/test/node_modules/
 plugins/arcade/test/package-lock.json
 /.cache/
-cmd/matinee-tray/rsrc_windows_*.syso
+cmd/denlight-tray/rsrc_windows_*.syso
 
 # Mac app
 /macos/.build/

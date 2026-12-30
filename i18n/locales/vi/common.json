@@ -241,7 +241,7 @@
       "description": "Trắng giấy ấm với màu san hô, cho căn phòng sáng sủa."
     },
     "matinee": {
-      "name": "Matinee",
+      "name": "Denlight",
       "description": "Bóng tối rạp hát ấm áp với điểm nhấn san hô. Giao diện đặc trưng."
     },
     "sci-fi": {
@@ -399,7 +399,7 @@
     "instrumental": "Không lời",
     "lyricsFromLrclib": "Lời từ LRCLIB",
     "gapless": "Phát liền mạch",
-    "gaplessHeard": "Matinee nghe thấy các bài này nối liền nhau nên chúng được phát liền mạch.",
+    "gaplessHeard": "Denlight nghe thấy các bài này nối liền nhau nên chúng được phát liền mạch.",
     "gaplessOn": "Phát liền mạch",
     "gaplessOff": "Phát có khoảng lặng giữa các bài"
   },
@@ -557,7 +557,7 @@
     "intro": "Xem cùng bạn bè hoặc gia đình trên các thiết bị khác. Phát, tạm dừng và tua luôn đồng bộ cho mọi người.",
     "start": "Bắt đầu xem cùng nhau",
     "share": "Gửi mã hoặc liên kết này cho những ai cùng xem.",
-    "shareText": "Xem cùng mình trên Matinee, mã {{code}}",
+    "shareText": "Xem cùng mình trên Denlight, mã {{code}}",
     "copyLink": "Sao chép liên kết",
     "copied": "Đã sao chép",
     "watchingWith_other": "Xem cùng nhau: {{count}} người",
@@ -647,7 +647,7 @@
   "why": {
     "title": "Vì sao bị tải chậm",
     "slowDisk": "Máy chủ của bạn đang đọc tệp này chậm (một phần mất {{seconds}} giây), như khi ổ mạng đang bận. Thường nó sẽ tự bắt kịp.",
-    "slowConvert": "Máy chủ của bạn không chuyển đổi video này đủ nhanh để phát mượt (chỉ đạt {{speed}}× tốc độ). Tạm dừng một phút để nó chạy trước, hoặc chọn chất lượng thấp hơn. Lần sau Matinee sẽ bắt đầu nhẹ hơn.",
+    "slowConvert": "Máy chủ của bạn không chuyển đổi video này đủ nhanh để phát mượt (chỉ đạt {{speed}}× tốc độ). Tạm dừng một phút để nó chạy trước, hoặc chọn chất lượng thấp hơn. Lần sau Denlight sẽ bắt đầu nhẹ hơn.",
     "slowConnection": "Kết nối của bạn tới máy chủ hiện quá chậm cho video này ({{have}} Mbps, cần {{need}} Mbps). Chọn chất lượng thấp hơn hoặc lại gần Wi-Fi.",
     "unknown": "Máy chủ và kết nối có vẻ ổn, nên mạng có lẽ bị ngắt trong giây lát. Video sẽ tự phát tiếp.",
     "noSpace": "Máy chủ của bạn hết chỗ để chuyển đổi video này. Hãy nhờ người quản lý giải phóng dung lượng ổ đĩa.",

@@ -8,7 +8,7 @@ export function compare(a, b) {
 }
 
 // The feature table (docs/features.json): which app has which feature.
-const issueRef = /^(matinee|matinee-apps)#(\d+)$/
+const issueRef = /^(denlight|denlight-apps)#(\d+)$/
 
 /**
  * featureProblems lists what's wrong with the feature table: an app left out
@@ -28,7 +28,7 @@ export function featureProblems(data, hasPage = () => true) {
         if (!f.doc || !hasPage(f.doc)) problems.push(`${at}: doc ${f.doc ?? '(none)'} isn't a guide page`)
         for (const id of ids) {
           const v = f.apps?.[id]
-          if (v === undefined) problems.push(`${at}: says nothing about ${id}; use true, the issue that adds it ("matinee-apps#123"), or {"na": "why it doesn't need it"}`)
+          if (v === undefined) problems.push(`${at}: says nothing about ${id}; use true, the issue that adds it ("denlight-apps#123"), or {"na": "why it doesn't need it"}`)
           else if (!(v === true || (typeof v === 'string' && issueRef.test(v)) || (typeof v?.na === 'string' && v.na.trim()))) problems.push(`${at}: ${id} is ${JSON.stringify(v)}`)
         }
         for (const id of Object.keys(f.apps ?? {})) if (!ids.includes(id)) problems.push(`${at}: ${id} isn't one of this table's apps`)
@@ -45,8 +45,8 @@ export function featureMarkdown(data) {
     if (v === true) return '✓'
     if (typeof v === 'string') {
       const [, repo, n] = v.match(issueRef)
-      // matinee-apps is private, so only the server's issues are linked.
-      return repo === 'matinee' ? `[Planned](https://github.com/yeixio/matinee/issues/${n})` : 'Planned'
+      // denlight-apps is private, so only the server's issues are linked.
+      return repo === 'denlight' ? `[Planned](https://github.com/yeixio/denlight/issues/${n})` : 'Planned'
     }
     return '–'
   }

@@ -14,11 +14,11 @@ import (
 )
 
 // Pairing needs the PSN account ID of the person playing. Sony doesn't
-// show it anywhere, so, as other Remote Play apps do, Matinee has the
+// show it anywhere, so, as other Remote Play apps do, Denlight has the
 // person sign in to PlayStation on Sony's own page, the way Sony's Remote
 // Play app does. The page ends on a "redirect" address with a one-time
-// code; pasted back into Matinee, the code is traded for the account ID.
-// Matinee keeps only the ID: never the password, and not the sign-in
+// code; pasted back into Denlight, the code is traded for the account ID.
+// Denlight keeps only the ID: never the password, and not the sign-in
 // either, which it uses once and drops.
 
 // The sign-in Sony's Remote Play app for Windows uses.

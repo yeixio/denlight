@@ -6,7 +6,7 @@ sidebar:
   order: 9
 ---
 
-Matinee can keep your podcasts next to your movies, music and books. Shows come straight from their own feeds, so there's no account to sign up for and nothing in between: Matinee checks each feed for new episodes every hour and plays them through your server.
+Denlight can keep your podcasts next to your movies, music and books. Shows come straight from their own feeds, so there's no account to sign up for and nothing in between: Denlight checks each feed for new episodes every hour and plays them through your server.
 
 ## Adding a podcast library
 
@@ -14,11 +14,11 @@ An admin adds it like any other library: **Settings → Libraries → Add a libr
 
 ## Adding shows
 
-Open the library and pick **Add shows**.<!-- since: v0.1.14 --> From Matinee 0.1.13 that tab is called **Search**, it comes first, and the library opens on it. Kids profiles, which can't add shows, open on **Shows** instead.<!-- /since --> There are three ways in:
+Open the library and pick **Add shows**.<!-- since: v0.1.14 --> From Denlight 0.1.13 that tab is called **Search**, it comes first, and the library opens on it. Kids profiles, which can't add shows, open on **Shows** instead.<!-- /since --> There are three ways in:
 
 - **Search.** Type a show's name, a host or a subject. Before you search, the list shows what's trending. Searching needs a free Podcast Index key; see [Setting up podcast search](#setting-up-podcast-search).
 - **By feed address.** Every podcast has an RSS feed, and most shows list its address on their website. Paste it under **Add by feed address**. This always works, with or without a key.
-- **From another app.** Most podcast apps can export your shows as an OPML file. Pick **Import OPML** and Matinee adds and follows every show in it. **Export OPML** does the opposite, so you can take your shows with you.
+- **From another app.** Most podcast apps can export your shows as an OPML file. Pick **Import OPML** and Denlight adds and follows every show in it. **Export OPML** does the opposite, so you can take your shows with you.
 
 ![The Search tab a podcast library opens on: search, categories and trending shows](../images/podcasts-add.webp)
 
@@ -58,12 +58,12 @@ Click the cover for the full player. Where a book has its chapters, an episode h
 
 ![The full player with an episode's show notes beside the cover](../images/podcast-player.webp)
 
-Matinee saves your place while you listen. Episodes you're part-way through show in **Continue listening**, and an episode counts as played once you reach its last minute. You can also mark an episode played or unplayed from its page, or a whole show from its **⋯** button.
+Denlight saves your place while you listen. Episodes you're part-way through show in **Continue listening**, and an episode counts as played once you reach its last minute. You can also mark an episode played or unplayed from its page, or a whole show from its **⋯** button.
 
 <!-- since: v0.1.14 -->
 ### Playing on to the next episode
 
-When an episode ends, Matinee plays the next one, with a note saying what's up next:
+When an episode ends, Denlight plays the next one, with a note saying what's up next:
 
 1. The next episode of the same show that you haven't heard, in the order they came out. Listening to a story from the start carries you through it.
 2. If you're caught up on that show, the newest episode from the last two weeks of another show you follow, one you haven't started.
@@ -106,15 +106,15 @@ Android Auto, CarPlay and the watches don't list podcasts yet, but a watch can s
 Search uses [Podcast Index](https://podcastindex.org), a free and open directory of podcasts. It needs an API key and secret, which are free:
 
 1. Sign up at [api.podcastindex.org](https://api.podcastindex.org/) with your email address. The key and secret arrive by email.
-2. In Matinee, open **Settings → Content → Podcast search**.
+2. In Denlight, open **Settings → Content → Podcast search**.
 3. Enter the **API key** and **API secret**, and click **Save key**.
 
-Matinee checks the key with Podcast Index before saving it. The key stays on your server, which does the searching; only the covers in the results load from each show's own host. Podcast Index is only used to find shows. Once a show is added, its episodes come from the show's own feed.
+Denlight checks the key with Podcast Index before saving it. The key stays on your server, which does the searching; only the covers in the results load from each show's own host. Podcast Index is only used to find shows. Once a show is added, its episodes come from the show's own feed.
 
 ## Feeds on your home network
 
-To keep a podcast feed from reaching into your home network, Matinee only fetches feeds and episodes from addresses on the internet. If you host a podcast yourself, on the same network as the server, set `MATINEE_PODCASTS_HOME_NETWORK=true` (see [Configuration](/docs/server/configuration/)).
+To keep a podcast feed from reaching into your home network, Denlight only fetches feeds and episodes from addresses on the internet. If you host a podcast yourself, on the same network as the server, set `DENLIGHT_PODCASTS_HOME_NETWORK=true` (see [Configuration](/docs/server/configuration/)).
 
 ## If a show stops updating
 
-If a feed can't be read, the show's page says so to admins, with the reason, and Matinee tries again on the next hourly check. A show that moved to a new address usually says so in its old feed, and Matinee follows it. If it didn't, add the show again by its new feed address.
+If a feed can't be read, the show's page says so to admins, with the reason, and Denlight tries again on the next hourly check. A show that moved to a new address usually says so in its old feed, and Denlight follows it. If it didn't, add the show again by its new feed address.

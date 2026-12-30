@@ -24,11 +24,11 @@ describe('themes', () => {
   })
 
   it("wears someone's own pick, else the server's, else the first", () => {
-    const list: ThemeList = { default: 'light', themes: [theme('matinee'), theme('light'), theme('sci-fi')] }
+    const list: ThemeList = { default: 'light', themes: [theme('denlight'), theme('light'), theme('sci-fi')] }
     expect(activeTheme(list, 'sci-fi')?.id).toBe('sci-fi')
     expect(activeTheme(list, '')?.id).toBe('light')
     expect(activeTheme(list, 'removed')?.id).toBe('light')
-    expect(activeTheme({ ...list, default: 'gone' }, undefined)?.id).toBe('matinee')
+    expect(activeTheme({ ...list, default: 'gone' }, undefined)?.id).toBe('denlight')
     expect(activeTheme(undefined, 'sci-fi')).toBeUndefined()
   })
 })

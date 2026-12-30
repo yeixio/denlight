@@ -343,7 +343,7 @@ export function askLabel(r: TitleRequest): string {
   return "";
 }
 
-/** ReplaceDamagedSetting lets admins have Box Office replace videos Matinee finds damaged. Off by default. */
+/** ReplaceDamagedSetting lets admins have Box Office replace videos Denlight finds damaged. Off by default. */
 export function ReplaceDamagedSetting() {
   const { t } = useTranslation();
   const qc = useQueryClient();

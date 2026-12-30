@@ -1,7 +1,7 @@
-# Matinee Server for Mac
+# Denlight Server for Mac
 
-`macos/` is a small SwiftUI menu-bar app, **Matinee Server.app**, that runs the
-Matinee server on a Mac. It's handed out as a Developer ID signed, notarized
+`macos/` is a small SwiftUI menu-bar app, **Denlight Server.app**, that runs the
+Denlight server on a Mac. It's handed out as a Developer ID signed, notarized
 disk image (not through the Mac App Store, whose sandbox would keep the server
 from reading media wherever the person points it). The user guide page is
 `docs/guide/getting-started/mac.md`.
@@ -9,17 +9,17 @@ from reading media wherever the person points it). The user guide page is
 ## What's inside
 
 ```
-Matinee Server.app/Contents/
-  MacOS/Matinee Server     the menu-bar app (macos/Sources)
-  MacOS/matinee            the server, universal
+Denlight Server.app/Contents/
+  MacOS/Denlight Server     the menu-bar app (macos/Sources)
+  MacOS/denlight            the server, universal
   MacOS/ffmpeg, ffprobe    static, universal (scripts/build-mac-ffmpeg.sh)
   Frameworks/Sparkle.framework   updates
   Resources/FFmpeg.txt     FFmpeg's version, configuration and licence
 ```
 
-The app starts `matinee` with `MATINEE_DATA_DIR=~/Library/Application Support/Matinee Server`,
+The app starts `denlight` with `DENLIGHT_DATA_DIR=~/Library/Application Support/Denlight Server`,
 the bundled FFmpeg, the port and name from its settings, then anything in
-`matinee.env` in that folder. The log is `~/Library/Logs/Matinee Server/matinee.log`.
+`denlight.env` in that folder. The log is `~/Library/Logs/Denlight Server/denlight.log`.
 Network shares the person adds are mounted with NetFS before every start.
 
 ## Building
@@ -28,21 +28,21 @@ On a Mac with Xcode, Go, Node and pnpm (and `brew install nasm pkgconf` for FFmp
 
 ```sh
 make web
-VERSION=0.0.0-dev scripts/build-mac-app.sh   # dist/mac/Matinee Server.app and Matinee-Server.dmg
+VERSION=0.0.0-dev scripts/build-mac-app.sh   # dist/mac/Denlight Server.app and Denlight-Server.dmg
 swift test --package-path macos
 ```
 
 Without the signing variables the app is signed ad hoc and has no updates.
-`"dist/mac/Matinee Server.app/Contents/MacOS/Matinee Server" --snapshots <dir>`
+`"dist/mac/Denlight Server.app/Contents/MacOS/Denlight Server" --snapshots <dir>`
 draws the menu and windows into PNGs for the guide (CI uploads them as the
 `mac-snapshots` artifact).
 
 ## Releasing
 
 `.github/workflows/mac.yml` builds the app on pull requests that touch it and,
-called from Release, signs, notarizes and attaches `Matinee-Server.dmg` and
+called from Release, signs, notarizes and attaches `Denlight-Server.dmg` and
 `appcast.xml` to the release. The app reads updates from
-`https://github.com/yeixio/matinee/releases/latest/download/appcast.xml`, so
+`https://github.com/yeixio/denlight/releases/latest/download/appcast.xml`, so
 each stable release is the update for everyone on an older one.
 
 A release without these secrets goes ahead without the Mac app and warns which
@@ -60,7 +60,7 @@ are missing:
 One Developer ID Application certificate signs any number of apps, and Toskar
 already has one: if `MACOS_CERTIFICATE_P12_BASE64` and
 `MACOS_CERTIFICATE_PASSWORD` are yeixio organization secrets, share them with
-yeixio/matinee and the workflow uses them. Otherwise, set them (or the
+yeixio/denlight and the workflow uses them. Otherwise, set them (or the
 `DEVELOPER_ID_*` names) on this repository from the same .p12. A Mac Installer
 Distribution or Apple Distribution certificate won't do: those only sign for
 the Mac App Store, and Gatekeeper and the notary service refuse them for a
@@ -72,16 +72,16 @@ Then in Keychain Access, under **My Certificates**, right-click
 "Developer ID Application: …" → **Export…** as .p12 with a password, and:
 
 ```sh
-base64 -i DeveloperID.p12 | gh secret set DEVELOPER_ID_P12_BASE64 -R yeixio/matinee
-gh secret set DEVELOPER_ID_PASSWORD -R yeixio/matinee     # paste the password
+base64 -i DeveloperID.p12 | gh secret set DEVELOPER_ID_P12_BASE64 -R yeixio/denlight
+gh secret set DEVELOPER_ID_PASSWORD -R yeixio/denlight     # paste the password
 ```
 
-(Or set both as yeixio organization secrets shared with yeixio/matinee.)
+(Or set both as yeixio organization secrets shared with yeixio/denlight.)
 
 ### The update key
 
 ```sh
-swift macos/Resources/sparkle.swift new-key | gh secret set SPARKLE_PRIVATE_KEY -R yeixio/matinee
+swift macos/Resources/sparkle.swift new-key | gh secret set SPARKLE_PRIVATE_KEY -R yeixio/denlight
 ```
 
 Keep a copy somewhere safe (a password manager): if it's lost, people on the

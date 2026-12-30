@@ -7,8 +7,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/probe"
-	"github.com/yeixio/matinee/internal/store/storetest"
+	"github.com/yeixio/denlight/internal/probe"
+	"github.com/yeixio/denlight/internal/store/storetest"
 )
 
 // Two files of one movie are one title with two versions, and what's

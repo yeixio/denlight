@@ -39,7 +39,7 @@ func (t *Traffic) Answered(status int) {
 type Point struct {
 	Time int64 `json:"t"` // milliseconds
 	// CPU is how much of the machine's processors (or the container's
-	// share of them) Matinee used, 0 to 100; HostCPU the whole machine's.
+	// share of them) Denlight used, 0 to 100; HostCPU the whole machine's.
 	CPU     float64  `json:"cpu"`
 	HostCPU *float64 `json:"hostCpu,omitempty"`
 	Memory  uint64   `json:"mem"`
@@ -62,7 +62,7 @@ type System struct {
 	Hostname  string `json:"hostname,omitempty"`
 	PID       int    `json:"pid"`
 	Started   int64  `json:"started"` // milliseconds
-	// Scope says whether Matinee's CPU and memory include the FFmpeg
+	// Scope says whether Denlight's CPU and memory include the FFmpeg
 	// processes it runs (ScopeGroup) or not (ScopeProcess).
 	Scope    string    `json:"scope"`
 	Cores    int       `json:"cores"`
@@ -71,7 +71,7 @@ type System struct {
 	HostCPU  *float64  `json:"hostCpu,omitempty"`
 	Load     []float64 `json:"load,omitempty"`
 	// Memory: the machine's total and available (0 when unknown), what
-	// Matinee uses, and a container's limit.
+	// Denlight uses, and a container's limit.
 	MemTotal     uint64 `json:"memTotal,omitempty"`
 	MemAvailable uint64 `json:"memAvailable,omitempty"`
 	Memory       uint64 `json:"memory"`
@@ -174,7 +174,7 @@ func (m *Monitor) sample() {
 	}
 }
 
-// cores is how many processors Matinee may use.
+// cores is how many processors Denlight may use.
 func cores(r reading) float64 {
 	n := float64(runtime.NumCPU())
 	if r.cpuLimit > 0 && r.cpuLimit < n {

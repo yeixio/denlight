@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/store/storetest"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/store/storetest"
 )
 
 // A filter reads the same from URL parameters as from JSON, and back.
@@ -237,7 +237,7 @@ func TestFilterItems(t *testing.T) {
 		t.Fatalf("people by first name: %+v", people)
 	}
 
-	// Details stored before Matinee kept filter terms get them on start.
+	// Details stored before Denlight kept filter terms get them on start.
 	if err := db.ForgetFilterBackfill(ctx); err != nil {
 		t.Fatal(err)
 	}

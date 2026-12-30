@@ -7,7 +7,7 @@ import { featureMarkdown, featureProblems, unlinkMissing } from './prepare-lib.m
 const table = (apps) => ({ tables: [{ id: 't', title: 'Watching', apps: [{ id: 'web', name: 'Web' }, { id: 'tv', name: 'TV' }], groups: [{ title: 'Playing', features: [{ name: 'Skip intro', doc: '/docs/x/', since: 'v0.1.10', apps }] }] }] })
 
 test('a complete table has no problems', () => {
-  assert.deepEqual(featureProblems(table({ web: true, tv: 'matinee-apps#12' })), [])
+  assert.deepEqual(featureProblems(table({ web: true, tv: 'denlight-apps#12' })), [])
   assert.deepEqual(featureProblems(table({ web: true, tv: { na: 'No need.' } })), [])
 })
 
@@ -25,8 +25,8 @@ test('links have to be guide pages', () => {
 })
 
 test('only the server repository is linked', () => {
-  const md = featureMarkdown(table({ web: 'matinee#43', tv: 'matinee-apps#129' }))
-  assert.match(md, /\| \[Skip intro\]\(\/docs\/x\/\) \| \[Planned\]\(https:\/\/github.com\/yeixio\/matinee\/issues\/43\) \| Planned \|/)
+  const md = featureMarkdown(table({ web: 'denlight#43', tv: 'denlight-apps#129' }))
+  assert.match(md, /\| \[Skip intro\]\(\/docs\/x\/\) \| \[Planned\]\(https:\/\/github.com\/yeixio\/denlight\/issues\/43\) \| Planned \|/)
 })
 
 test('reasons are listed under the table', () => {

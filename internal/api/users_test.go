@@ -3,7 +3,7 @@ package api
 import (
 	"testing"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // tryLogin signs a user in as a new client of the same server, and says how it went.

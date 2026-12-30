@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
-// matinee-psremote connects to a PlayStation 4 or 5 on the home network
-// with Remote Play and hands its picture and sound to Matinee, which
+// denlight-psremote connects to a PlayStation 4 or 5 on the home network
+// with Remote Play and hands its picture and sound to Denlight, which
 // streams them to a player like any other game. It's built on chiaki-ng's
 // library (https://github.com/streetpea/chiaki-ng, AGPL-3.0 with an
 // OpenSSL exception) and runs as its own process, as the game runner does.
 // Not made or endorsed by Sony.
 //
-//   matinee-psremote status <host>
-//   matinee-psremote regist <host> ps4|ps5
-//   matinee-psremote wake   <host> ps4|ps5
-//   matinee-psremote play   <host> ps4|ps5 <height> <fps>
+//   denlight-psremote status <host>
+//   denlight-psremote regist <host> ps4|ps5
+//   denlight-psremote wake   <host> ps4|ps5
+//   denlight-psremote play   <host> ps4|ps5 <height> <fps>
 //
 // The secrets come in the environment, to stay out of process listings:
-// MATINEE_PS_ACCOUNT (the PSN account ID, 16 hex digits), MATINEE_PS_PIN
-// (the 8-digit code the console shows when pairing), MATINEE_PS_REGIST_KEY
-// and MATINEE_PS_RP_KEY (what pairing gave, 32 hex digits each).
+// DENLIGHT_PS_ACCOUNT (the PSN account ID, 16 hex digits), DENLIGHT_PS_PIN
+// (the 8-digit code the console shows when pairing), DENLIGHT_PS_REGIST_KEY
+// and DENLIGHT_PS_RP_KEY (what pairing gave, 32 hex digits each).
 //
 // status prints {"state":"ready"|"standby","name":…,"ps5":…,"app":…}
 // and exits 0, or exits 1 if the console didn't answer. regist pairs and
@@ -241,9 +241,9 @@ static int cmd_regist(const char *host, bool ps5)
 {
 	ChiakiRegistInfo info = { 0 };
 	info.host = host;
-	if(hex_decode(getenv("MATINEE_PS_ACCOUNT"), info.psn_account_id, sizeof(info.psn_account_id)) != 0)
+	if(hex_decode(getenv("DENLIGHT_PS_ACCOUNT"), info.psn_account_id, sizeof(info.psn_account_id)) != 0)
 		return fail("the PSN account ID is missing");
-	const char *pin = getenv("MATINEE_PS_PIN");
+	const char *pin = getenv("DENLIGHT_PS_PIN");
 	if(!pin || strlen(pin) != 8 || strspn(pin, "0123456789") != 8)
 		return fail("the pairing code is 8 digits");
 	info.pin = (uint32_t)strtoul(pin, NULL, 10);
@@ -286,7 +286,7 @@ static int cmd_regist(const char *host, bool ps5)
 
 static int read_regist_key(char key[CHIAKI_SESSION_AUTH_SIZE])
 {
-	return hex_decode(getenv("MATINEE_PS_REGIST_KEY"), (uint8_t *)key, CHIAKI_SESSION_AUTH_SIZE);
+	return hex_decode(getenv("DENLIGHT_PS_REGIST_KEY"), (uint8_t *)key, CHIAKI_SESSION_AUTH_SIZE);
 }
 
 static int cmd_wake(const char *host, bool ps5)
@@ -449,12 +449,12 @@ static int cmd_play(const char *host, bool ps5, int height, int fps)
 	memset(&info, 0, sizeof(info));
 	info.ps5 = ps5;
 	info.host = host;
-	if(read_regist_key(info.regist_key) != 0 || hex_decode(getenv("MATINEE_PS_RP_KEY"), info.morning, sizeof(info.morning)) != 0)
+	if(read_regist_key(info.regist_key) != 0 || hex_decode(getenv("DENLIGHT_PS_RP_KEY"), info.morning, sizeof(info.morning)) != 0)
 	{
 		put_error("the console isn't paired");
 		return 1;
 	}
-	if(hex_decode(getenv("MATINEE_PS_ACCOUNT"), info.psn_account_id, sizeof(info.psn_account_id)) != 0)
+	if(hex_decode(getenv("DENLIGHT_PS_ACCOUNT"), info.psn_account_id, sizeof(info.psn_account_id)) != 0)
 	{
 		put_error("the PSN account ID is missing");
 		return 1;
@@ -512,6 +512,6 @@ int main(int argc, char *argv[])
 		return cmd_wake(argv[2], is_ps5(argv[3]));
 	if(argc >= 6 && strcmp(argv[1], "play") == 0)
 		return cmd_play(argv[2], is_ps5(argv[3]), atoi(argv[4]), atoi(argv[5]));
-	fprintf(stderr, "usage: matinee-psremote status|regist|wake|play <host> [ps4|ps5] [height fps]\n");
+	fprintf(stderr, "usage: denlight-psremote status|regist|wake|play <host> [ps4|ps5] [height fps]\n");
 	return 2;
 }

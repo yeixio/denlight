@@ -149,7 +149,7 @@ export function subtitleLook(p: SubtitlePrefs) {
 
 // Subtitle timing, for files whose subtitles drift: kept per title on this browser.
 export const TIMING_STEP = 0.1
-const timingKey = (titleId: number) => `matinee.subtitleTiming.${titleId}`
+const timingKey = (titleId: number) => `denlight.subtitleTiming.${titleId}`
 
 /** subtitleTiming is how many seconds later than written a title's subtitles show. */
 export function subtitleTiming(titleId: number): number {

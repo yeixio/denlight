@@ -52,7 +52,7 @@ type Request struct {
 	Season  int    `json:"seasonNumber,omitempty"`
 	Episode int    `json:"episodeNumber,omitempty"`
 	// BoxOfficeID is the request's id on Box Office's Requests page, for
-	// one filed there; 0 for one Matinee decides itself.
+	// one filed there; 0 for one Denlight decides itself.
 	BoxOfficeID int64 `json:"boxOfficeId,omitempty"`
 	// Problem is the problem reported (an Issue's kind) that an
 	// AskReplace is for, and Language the language (ISO 639-1) the sound

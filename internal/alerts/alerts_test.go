@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/health"
+	"github.com/yeixio/denlight/internal/health"
 )
 
 type memStore struct {
@@ -241,7 +241,7 @@ func TestRestart(t *testing.T) {
 	m.Started(ctx) // updated, cleanly
 	m.Started(ctx) // never stopped: a crash
 	got := h.titles()
-	if len(got) != 3 || got[0] != "Matinee started" || got[1] != "Matinee started" || got[2] != "Matinee restarted unexpectedly" {
+	if len(got) != 3 || got[0] != "Denlight started" || got[1] != "Denlight started" || got[2] != "Denlight restarted unexpectedly" {
 		t.Fatalf("sent %v", got)
 	}
 	if msg := h.got[1]["message"].(string); !strings.Contains(msg, "updated from v0.1.12 to v0.1.13") {
@@ -252,7 +252,7 @@ func TestRestart(t *testing.T) {
 func TestDiscordAndNtfy(t *testing.T) {
 	ctx := context.Background()
 	h := newHook(t)
-	m := &Manager{Store: &memStore{}, Server: "Home", URL: "https://matinee.example.com/"}
+	m := &Manager{Store: &memStore{}, Server: "Home", URL: "https://denlight.example.com/"}
 	c := Config{Webhooks: []Webhook{{ID: "d", Kind: KindDiscord, URL: h.srv.URL}, {ID: "n", Kind: KindNtfy, URL: h.srv.URL + "/alerts", Token: "tk"}}}
 	a := m.Test(ctx, c)
 	if a.Sent != 2 || len(a.Failed) != 0 {
@@ -270,7 +270,7 @@ func TestDiscordAndNtfy(t *testing.T) {
 		t.Fatalf("got %v", h.got)
 	}
 	embed := h.got[discord]["embeds"].([]any)[0].(map[string]any)
-	if embed["title"] != "Test alert" || embed["url"] != "https://matinee.example.com/settings/health" {
+	if embed["title"] != "Test alert" || embed["url"] != "https://denlight.example.com/settings/health" {
 		t.Fatalf("discord %v", embed)
 	}
 	hd := h.hdrs[ntfy]
@@ -290,14 +290,14 @@ func TestFailuresAreReported(t *testing.T) {
 		return nil
 	}}
 	c := Config{
-		Email:    Email{On: true, Host: "mail.example.com", Port: 587, Security: "starttls", From: "matinee@example.com", To: "me@example.com"},
+		Email:    Email{On: true, Host: "mail.example.com", Port: 587, Security: "starttls", From: "denlight@example.com", To: "me@example.com"},
 		Webhooks: []Webhook{{ID: "d", Kind: KindDiscord, Name: "Discord", URL: srv.URL}},
 	}
 	a := m.Test(context.Background(), c)
 	if a.Sent != 1 || len(a.Failed) != 1 || a.Failed[0] != "Discord: answered 404: unknown webhook" {
 		t.Fatalf("test %+v", a)
 	}
-	if !strings.HasPrefix(mailed, "[Matinee] Test alert\n") {
+	if !strings.HasPrefix(mailed, "[Denlight] Test alert\n") {
 		t.Fatalf("mailed %q", mailed)
 	}
 }
@@ -326,9 +326,9 @@ func TestNormalize(t *testing.T) {
 }
 
 func TestMessage(t *testing.T) {
-	from := &mail.Address{Name: "Matinee", Address: "matinee@example.com"}
+	from := &mail.Address{Name: "Denlight", Address: "denlight@example.com"}
 	b := string(message(from, []*mail.Address{{Address: "me@example.com"}}, "[Home] Disk almost full", "line one\nline two\n"))
-	for _, want := range []string{"From: \"Matinee\" <matinee@example.com>\r\n", "To: <me@example.com>\r\n", "Subject: [Home] Disk almost full\r\n", "\r\n\r\nline one\r\nline two\r\n"} {
+	for _, want := range []string{"From: \"Denlight\" <denlight@example.com>\r\n", "To: <me@example.com>\r\n", "Subject: [Home] Disk almost full\r\n", "\r\n\r\nline one\r\nline two\r\n"} {
 		if !strings.Contains(b, want) {
 			t.Errorf("message lacks %q:\n%s", want, b)
 		}

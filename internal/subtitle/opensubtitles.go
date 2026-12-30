@@ -48,7 +48,7 @@ var (
 type OpenSubtitles struct {
 	Key       OpenSubtitlesKey
 	Base      string // OpenSubtitlesBase, or a test server
-	UserAgent string // "Matinee v1.2.3": the API asks every app to name itself
+	UserAgent string // "Denlight v1.2.3": the API asks every app to name itself
 	HTTP      *http.Client
 
 	mu      sync.Mutex

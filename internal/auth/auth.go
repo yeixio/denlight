@@ -10,13 +10,19 @@ import (
 
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 const (
-	CookieName = "matinee_session"
-	SessionTTL = 90 * 24 * time.Hour
+	CookieName = "denlight_session"
+	// OldCookieName is the session cookie from before the rename, still
+	// accepted so nobody is signed out by the update.
+	OldCookieName = "matinee_session"
+	SessionTTL    = 90 * 24 * time.Hour
 )
+
+// CookieNames are the session cookies a request may carry, newest first.
+var CookieNames = []string{CookieName, OldCookieName}
 
 var ErrBadCredentials = errors.New("wrong username or password")
 
@@ -63,8 +69,10 @@ func Token(r *http.Request) string {
 	if t := r.URL.Query().Get("token"); t != "" {
 		return t
 	}
-	if c, err := r.Cookie(CookieName); err == nil {
-		return c.Value
+	for _, name := range CookieNames {
+		if c, err := r.Cookie(name); err == nil {
+			return c.Value
+		}
 	}
 	return ""
 }

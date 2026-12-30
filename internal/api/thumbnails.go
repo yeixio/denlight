@@ -5,7 +5,7 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/yeixio/matinee/internal/thumbs"
+	"github.com/yeixio/denlight/internal/thumbs"
 )
 
 // thumbnailsView says whether a video has seek bar pictures and how

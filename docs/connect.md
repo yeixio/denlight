@@ -1,13 +1,13 @@
 # The connect service
 
-`matinee-connect` (`cmd/matinee-connect`, `internal/connect`) lets the apps
+`denlight-connect` (`cmd/denlight-connect`, `internal/connect`) lets the apps
 find a home server whose public address changed while they were away. It
 only ever handles addresses. No media, API calls or credentials pass through
 it, and there is no relay: an app always connects straight to the server.
 
-Yeix runs one at `https://connect.matinee.yeix.io`. Servers use it while
-remote access is on, unless `MATINEE_CONNECT_URL=off`. Yeix's is a paid,
-prepaid subscription per server (Matinee Connect); a service run without a
+Yeix runs one at `https://connect.denlight.yeix.io`. Servers use it while
+remote access is on, unless `DENLIGHT_CONNECT_URL=off`. Yeix's is a paid,
+prepaid subscription per server (Denlight Connect); a service run without a
 Stripe key is open to every server.
 
 ## How a server uses it
@@ -32,10 +32,10 @@ Stripe key is open to every server.
 ## The subscription
 
 1. An admin picks a plan in Settings. The server asks the billing site
-   (`MATINEE_BILLING_URL`, `https://yeix.io` with the default connect
+   (`DENLIGHT_BILLING_URL`, `https://yeix.io` with the default connect
    service) with `POST /api/matinee/connect/checkout {"server", "plan"}`,
    which opens a Stripe Checkout in subscription mode with metadata
-   `product=matinee-connect` and `server=<id>`, and returns
+   `product=denlight-connect` and `server=<id>`, and returns
    `{"url", "session_id", "expires"}`. `GET /api/matinee/connect/plans`
    lists `{"plans": [{"id", "price", "interval"}]}`.
 2. The server keeps the session id and signs
@@ -64,9 +64,9 @@ and tries each URL. Before it sends its token to one, it makes the server
 there prove it holds the key behind `serverId`: it posts a random nonce to
 `POST /api/v1/server/proof`, checks that the returned key's id is the
 `serverId` it saved and that the signature over
-`"matinee-server-proof v1\n" + host + "\n" + nonce` checks out. The server
+`"denlight-server-proof v1\n" + host + "\n" + nonce` checks out. The server
 only signs for its own outside address (its remote access URL or
-`MATINEE_PUBLIC_URL`), so another server can't pass its proof along. Servers
+`DENLIGHT_PUBLIC_URL`), so another server can't pass its proof along. Servers
 that offer this say `"serverProof": true` in `GET /api/v1/server`, and apps
 that saw that never trust a looked-up address without the proof, so nobody
 who takes over the service or the server's old address can collect tokens.
@@ -76,7 +76,7 @@ hour.
 ## Running it
 
 ```sh
-docker run -p 8080:8080 -e CONNECT_CLIENT_IP_HEADER=X-Real-IP ghcr.io/yeixio/matinee-connect:main
+docker run -p 8080:8080 -e CONNECT_CLIENT_IP_HEADER=X-Real-IP ghcr.io/yeixio/denlight-connect:main
 ```
 
 To charge for it, set `CONNECT_REQUIRE_SUBSCRIPTION=true`,

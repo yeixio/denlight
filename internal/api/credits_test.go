@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/analyze"
-	"github.com/yeixio/matinee/internal/credits"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/analyze"
+	"github.com/yeixio/denlight/internal/credits"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // After the analysis, the server finds where episodes' end credits start

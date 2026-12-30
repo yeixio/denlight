@@ -22,7 +22,7 @@ import (
 	"github.com/pion/webrtc/v4"
 	"github.com/pion/webrtc/v4/pkg/media/samplebuilder"
 
-	"github.com/yeixio/matinee/internal/mediabridge"
+	"github.com/yeixio/denlight/internal/mediabridge"
 )
 
 // Packet kinds, as the game stream's (gamehost.KindVideo and KindAudio).

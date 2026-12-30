@@ -67,7 +67,7 @@ describe('client id of another account', () => {
   })
 
   it('carries on under a new id when the server says the id is someone else’s', async () => {
-    localStorage.setItem('matinee.clientId', 'guest-id')
+    localStorage.setItem('denlight.clientId', 'guest-id')
     vi.stubGlobal('navigator', {
       ...navigator,
       locks: { request: (_n: string, _o: object, cb: (lock: object) => Promise<unknown>) => cb({}) },

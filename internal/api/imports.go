@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/importer"
+	"github.com/yeixio/denlight/internal/importer"
 )
 
 // Admins can bring watch history, collections and custom posters over from
@@ -36,7 +36,7 @@ type importState struct {
 }
 
 // uploadedDB is where an uploaded database is kept until the next one.
-func uploadedDB() string { return filepath.Join(os.TempDir(), "matinee-import", "library.db") }
+func uploadedDB() string { return filepath.Join(os.TempDir(), "denlight-import", "library.db") }
 
 // importSource is where an import reads from: a path on the server, or
 // empty for the uploaded database.
@@ -90,7 +90,7 @@ func (s *Server) importError(w http.ResponseWriter, err error) {
 		writeError(w, http.StatusBadRequest, "no media server data found there")
 	case errors.Is(err, importer.ErrUnreadable):
 		s.Log.Warn("read an import", "err", err)
-		writeError(w, http.StatusBadRequest, "that isn't a media server database Matinee can read")
+		writeError(w, http.StatusBadRequest, "that isn't a media server database Denlight can read")
 	default:
 		s.serverError(w, err)
 	}
@@ -147,7 +147,7 @@ type importRequest struct {
 	Path    string                `json:"path"`
 	Changes []importer.PathChange `json:"changes"`
 	// Accounts maps the other server's accounts (by id, as text) to
-	// Matinee's accounts and profiles. Only for running.
+	// Denlight's accounts and profiles. Only for running.
 	Accounts    map[string]int64 `json:"accounts,omitempty"`
 	Watched     bool             `json:"watched"`
 	Collections bool             `json:"collections"`
@@ -163,7 +163,7 @@ type importViewer struct {
 
 type importAccount struct {
 	importer.AccountSummary
-	// Suggested is the Matinee account or profile it most likely is; 0 for none.
+	// Suggested is the Denlight account or profile it most likely is; 0 for none.
 	Suggested int64 `json:"suggested"`
 }
 

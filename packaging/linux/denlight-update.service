@@ -1,0 +1,10 @@
+[Unit]
+Description=Upgrade the Denlight package
+Documentation=https://denlight.yeix.io/docs/server/updates/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/denlight/update.sh
+TimeoutStartSec=20min

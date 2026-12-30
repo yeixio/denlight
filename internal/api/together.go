@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
-	"github.com/yeixio/matinee/internal/together"
+	"github.com/yeixio/denlight/internal/store"
+	"github.com/yeixio/denlight/internal/together"
 )
 
 // Watch together (see internal/together and docs/watch-together.md).

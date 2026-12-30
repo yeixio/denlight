@@ -1,6 +1,6 @@
-// Package plugin is the Go SDK for Matinee server plugins.
+// Package plugin is the Go SDK for Denlight server plugins.
 //
-// A server plugin is a WebAssembly module that Matinee runs in a sandbox. It
+// A server plugin is a WebAssembly module that Denlight runs in a sandbox. It
 // can add a library kind (deciding what each file in such a library is), look
 // up details for its own kinds of items, and hear about things that happen
 // on the server, such as an item being added or someone starting to watch.
@@ -22,22 +22,22 @@
 // to keep things in at DataDir. It reaches the network only through Fetch,
 // and only the hosts its manifest lists.
 //
-// The wire format between Matinee and a plugin is JSON over the plugin's
+// The wire format between Denlight and a plugin is JSON over the plugin's
 // memory; docs/guide/plugins/server.md describes it for plugins written in other
 // languages.
 package plugin
 
 // Where a plugin finds its own files inside the sandbox.
 const (
-	PackageDir = "/_matinee/plugin" // the plugin's package, read only
-	DataDir    = "/_matinee/data"   // a folder the plugin keeps things in
+	PackageDir = "/_denlight/plugin" // the plugin's package, read only
+	DataDir    = "/_denlight/data"   // a folder the plugin keeps things in
 )
 
 // APIVersion is the plugin API this SDK speaks. A plugin's manifest says
 // which one it was built for in its "api" field.
 const APIVersion = 1
 
-// Handlers are a plugin's answers to Matinee. Leave out the ones the plugin
+// Handlers are a plugin's answers to Denlight. Leave out the ones the plugin
 // doesn't need.
 type Handlers struct {
 	// Index files one file of a library whose kind the plugin adds.
@@ -99,7 +99,7 @@ type Item struct {
 	Data map[string]any `json:"data,omitempty"`
 }
 
-// Details are what Matinee shows on a title's page.
+// Details are what Denlight shows on a title's page.
 type Details struct {
 	Overview string   `json:"overview,omitempty"`
 	Genres   []string `json:"genres,omitempty"`

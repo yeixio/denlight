@@ -9,7 +9,7 @@ import (
 	"unsafe"
 )
 
-// Buffers handed to Matinee are kept here until it's done with them, so
+// Buffers handed to Denlight are kept here until it's done with them, so
 // the garbage collector doesn't take them back.
 var pinned = map[uint32][]byte{}
 
@@ -22,10 +22,10 @@ func pin(b []byte) uint32 {
 	return p
 }
 
-//go:wasmexport matinee_malloc
+//go:wasmexport denlight_malloc
 func malloc(size uint32) uint32 { return pin(make([]byte, size)) }
 
-//go:wasmexport matinee_free
+//go:wasmexport denlight_free
 func free(ptr uint32) { delete(pinned, ptr) }
 
 type request struct {
@@ -38,10 +38,10 @@ type response struct {
 	Error  string `json:"error,omitempty"`
 }
 
-// handle answers one call from Matinee. Its result is the address of the
+// handle answers one call from Denlight. Its result is the address of the
 // JSON answer in the high 32 bits and its length in the low ones.
 //
-//go:wasmexport matinee_handle
+//go:wasmexport denlight_handle
 func handle(ptr, size uint32) uint64 {
 	in := pinned[ptr][:size]
 	delete(pinned, ptr)
@@ -102,13 +102,13 @@ func dispatch(in []byte) (result any, err error) {
 	return nil, fmt.Errorf("unknown method %q", req.Method)
 }
 
-//go:wasmimport matinee log
+//go:wasmimport denlight log
 func hostLog(level uint32, ptr unsafe.Pointer, size uint32)
 
-//go:wasmimport matinee fetch
+//go:wasmimport denlight fetch
 func hostFetch(ptr unsafe.Pointer, size uint32) uint32
 
-//go:wasmimport matinee take
+//go:wasmimport denlight take
 func hostTake(ptr unsafe.Pointer)
 
 func logAt(level uint32, msg string) {

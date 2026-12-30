@@ -23,7 +23,7 @@ func TestDirectStream(t *testing.T) {
 		t.Skip("needs FFmpeg")
 	}
 	tmp := t.TempDir()
-	m, err := NewManager(Config{FFmpeg: ffmpeg, Runner: filepath.Join(built, "matinee-game-runner"), CoreDir: built,
+	m, err := NewManager(Config{FFmpeg: ffmpeg, Runner: filepath.Join(built, "denlight-game-runner"), CoreDir: built,
 		SaveDir: filepath.Join(tmp, "saves"), SystemDir: filepath.Join(tmp, "system"), WorkDir: filepath.Join(tmp, "work")},
 		slog.New(slog.NewTextHandler(io.Discard, nil)))
 	if err != nil {

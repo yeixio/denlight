@@ -14,9 +14,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/yeixio/matinee/internal/auth"
-	"github.com/yeixio/matinee/internal/podcast"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/auth"
+	"github.com/yeixio/denlight/internal/podcast"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 var updateErrors = flag.Bool("update-errors", false, "rewrite i18n/locales/en/errors.json from the API's error messages")

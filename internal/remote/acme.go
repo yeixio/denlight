@@ -22,7 +22,7 @@ import (
 
 	"golang.org/x/crypto/acme"
 
-	"github.com/yeixio/matinee/internal/version"
+	"github.com/yeixio/denlight/internal/version"
 )
 
 // Let's Encrypt gives certificates for bare IP addresses, which last six
@@ -48,7 +48,7 @@ func (m *Manager) obtain(ctx context.Context, r router, ip netip.Addr) (*tls.Cer
 	if err != nil {
 		return nil, err
 	}
-	client := &acme.Client{Key: key, DirectoryURL: m.ca(), UserAgent: "matinee/" + version.Version, HTTPClient: m.HTTPClient}
+	client := &acme.Client{Key: key, DirectoryURL: m.ca(), UserAgent: "denlight/" + version.Version, HTTPClient: m.HTTPClient}
 	dir, err := client.Discover(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("reach %s: %w", m.ca(), err)

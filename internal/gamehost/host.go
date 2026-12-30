@@ -29,7 +29,7 @@ type Host struct {
 	// in SteamHome each time: on a first start Steam hasn't made it yet.
 	SteamRoot string
 	SteamHome string
-	// Token is what Matinee must send; empty lets anyone on the network in.
+	// Token is what Denlight must send; empty lets anyone on the network in.
 	Token string
 	// Display is the X display the games show on, such as :55.
 	Display string
@@ -106,7 +106,7 @@ func (h *Host) games(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(map[string]any{"games": games})
 }
 
-// writeWait is how long one message may take to send before Matinee
+// writeWait is how long one message may take to send before Denlight
 // counts as gone.
 const writeWait = 5 * time.Second
 

@@ -19,8 +19,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/netstate"
-	"github.com/yeixio/matinee/internal/slowfs"
+	"github.com/yeixio/denlight/internal/netstate"
+	"github.com/yeixio/denlight/internal/slowfs"
 )
 
 type Cache struct {
@@ -235,7 +235,7 @@ func (c *Cache) download(ctx context.Context, url, dst string) error {
 		return err
 	}
 	// Wikimedia turns away requests without a descriptive User-Agent.
-	req.Header.Set("User-Agent", "Matinee (https://github.com/yeixio/matinee)")
+	req.Header.Set("User-Agent", "Denlight (https://github.com/yeixio/denlight)")
 	res, err := c.Client.Do(req)
 	if err != nil {
 		return err

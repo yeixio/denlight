@@ -6,9 +6,9 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Matinee Server</string>
+	<string>Denlight Server</string>
 	<key>CFBundleExecutable</key>
-	<string>Matinee Server</string>
+	<string>Denlight Server</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
@@ -16,7 +16,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Matinee Server</string>
+	<string>Denlight Server</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -30,15 +30,15 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>Matinee is free software under the GNU AGPL 3.0 or later.</string>
+	<string>Denlight is free software under the GNU AGPL 3.0 or later.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Matinee announces itself on your home network so the phone and TV apps can find it.</string>
+	<string>Denlight announces itself on your home network so the phone and TV apps can find it.</string>
 	<key>NSBonjourServices</key>
 	<array>
-		<string>_matinee._tcp</string>
+		<string>_denlight._tcp</string>
 	</array>
 	<key>SUFeedURL</key>
-	<string>https://github.com/yeixio/matinee/releases/latest/download/appcast.xml</string>
+	<string>https://github.com/yeixio/denlight/releases/latest/download/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>@SPARKLE_PUBLIC_KEY@</string>
 	<key>SUEnableAutomaticChecks</key>

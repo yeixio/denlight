@@ -1,7 +1,7 @@
-# The emulators Matinee plays games with on the server: one line each,
+# The emulators Denlight plays games with on the server: one line each,
 #   name  source  commit  how it's built  [make settings…]
 # build.sh builds them into the image; internal/gamestream/systems.go says
-# which systems each plays. Every one is free software Matinee may hand
+# which systems each plays. Every one is free software Denlight may hand
 # out with the server (GPL, AGPL or MPL); none with a non-commercial
 # licence. None needs a graphics card. @ARCH@ in a setting is the CPU being
 # built for (x86_64, aarch64 or arm), and only=… builds it for those

@@ -10,7 +10,7 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/yeixio/matinee/internal/probe"
+	"github.com/yeixio/denlight/internal/probe"
 )
 
 // Item is anything browsable: a playable file or a container of other items.
@@ -99,8 +99,8 @@ type Item struct {
 	// gap between them, as on a DJ mix or a live album; tracks say it of
 	// their album. Players then play the album's songs as one continuous
 	// stream (see Server.startGapless). GaplessChoice is the household's
-	// own choice for an album, nil when Matinee decides; GaplessFound says
-	// Matinee found the songs run into each other (see internal/gapless).
+	// own choice for an album, nil when Denlight decides; GaplessFound says
+	// Denlight found the songs run into each other (see internal/gapless).
 	Gapless       bool  `json:"gapless,omitempty"`
 	GaplessChoice *bool `json:"gaplessChoice,omitempty"`
 	GaplessFound  bool  `json:"gaplessFound,omitempty"`
@@ -742,7 +742,7 @@ func (s *Store) FileUnder(ctx context.Context, id int64) (string, error) {
 }
 
 // SubtitleStreams returns a file's embedded subtitle streams as stored by the
-// scanner, as JSON. ok is false for files scanned before Matinee looked for them.
+// scanner, as JSON. ok is false for files scanned before Denlight looked for them.
 func (s *Store) SubtitleStreams(ctx context.Context, id int64) (streams string, ok bool, err error) {
 	var v sql.NullString
 	err = s.db.QueryRowContext(ctx, "SELECT subtitle_streams FROM items WHERE id = ?", id).Scan(&v)

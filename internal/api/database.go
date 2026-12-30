@@ -8,13 +8,13 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
-// Settings → Server health → Database: which database Matinee uses, and
+// Settings → Server health → Database: which database Denlight uses, and
 // moving it to another one (see internal/store/move.go). The move itself
 // happens the next time the server starts, before anything else uses the
-// database (cmd/matinee/database.go), so nothing written meanwhile is left
+// database (cmd/denlight/database.go), so nothing written meanwhile is left
 // behind.
 
 // DatabaseInfo is where the server's database is.
@@ -68,7 +68,7 @@ func (s *Server) databaseView(ctx context.Context) databaseView {
 	v.LastError, _ = s.Store.Setting(ctx, store.SettingMoveError)
 	if v.SQLiteOK && d.DataDir != "" {
 		if dir, err := filepath.Abs(d.DataDir); err == nil {
-			f := filepath.Join(dir, "matinee.db")
+			f := filepath.Join(dir, "denlight.db")
 			if _, err := os.Stat(f); os.IsNotExist(err) {
 				v.SuggestedFile = f
 			}
@@ -98,7 +98,7 @@ func (s *Server) moveTarget(w http.ResponseWriter, r *http.Request) (string, boo
 		return "", false
 	}
 	if !store.IsPostgres(to) && s.Database.Kubernetes {
-		writeError(w, http.StatusBadRequest, "on Kubernetes the data folder is emptied whenever Matinee's pod is replaced, so the database can't be a SQLite file there; move it to a PostgreSQL database")
+		writeError(w, http.StatusBadRequest, "on Kubernetes the data folder is emptied whenever Denlight's pod is replaced, so the database can't be a SQLite file there; move it to a PostgreSQL database")
 		return "", false
 	}
 	if err := s.Store.CheckMoveTarget(r.Context(), to); err != nil {

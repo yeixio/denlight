@@ -13,16 +13,16 @@ import { Button } from './ui'
 // localSettings are what this browser keeps itself: its choices, not
 // what's playing, nor per-title fixes such as a film's lip sync.
 const localSettings = [
-  'matinee.language',
-  'matinee-theme',
-  'matinee.audioDelay',
-  'matinee.clearVoice',
-  'matinee.subtitles',
-  'matinee.visualizer',
-  'matinee.music.volume',
-  'matinee.watchCountry',
+  'denlight.language',
+  'denlight-theme',
+  'denlight.audioDelay',
+  'denlight.clearVoice',
+  'denlight.subtitles',
+  'denlight.visualizer',
+  'denlight.music.volume',
+  'denlight.watchCountry',
 ]
-const localPrefixes = ['matinee.books.speed.']
+const localPrefixes = ['denlight.books.speed.']
 
 /** Clears this browser's own settings from storage. */
 export function clearLocalSettings(storage: Storage = localStorage) {

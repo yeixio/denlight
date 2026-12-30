@@ -95,7 +95,7 @@ function AddPlugin({ installed, onDone }: { installed: Plugin[]; onDone: () => v
               inputMode="url"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
-              placeholder="https://example.com/plugin.matinee-plugin"
+              placeholder="https://example.com/plugin.denlight-plugin"
             />
             <Button icon={<Link2 className="size-4" />} disabled={!url.trim() || install.isPending}>
               {t('plugins.install')}
@@ -109,7 +109,7 @@ function AddPlugin({ installed, onDone }: { installed: Plugin[]; onDone: () => v
           <input
             ref={file}
             type="file"
-            accept=".matinee-plugin,.zip"
+            accept=".denlight-plugin,.matinee-plugin,.zip"
             className="hidden"
             onChange={(e) => {
               const f = e.target.files?.[0]

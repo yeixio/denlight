@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store/storetest"
+	"github.com/yeixio/denlight/internal/store/storetest"
 )
 
 // Albums still without a cover are looked up again when their files turn

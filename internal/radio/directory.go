@@ -12,7 +12,7 @@ import (
 )
 
 // Radio Browser (radio-browser.info) is a free, open directory of radio
-// stations that anyone can search without a key. Matinee asks it only to
+// stations that anyone can search without a key. Denlight asks it only to
 // find stations: once someone adds one, it plays from the station itself.
 
 // DirectoryBase is Radio Browser's API. The docs' screenshot server points

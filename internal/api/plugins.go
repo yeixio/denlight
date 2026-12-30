@@ -15,9 +15,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/matinee/internal/plugin"
-	"github.com/yeixio/matinee/internal/scan"
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/plugin"
+	"github.com/yeixio/denlight/internal/scan"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Plugins (internal/plugin, docs/guide/plugins). Admins install them from a
@@ -101,7 +101,7 @@ func (s *Server) updatePlugin(w http.ResponseWriter, r *http.Request) {
 	case errors.Is(err, plugin.ErrNotFound):
 		writeError(w, http.StatusNotFound, "no such plugin")
 	case errors.Is(err, plugin.ErrNotSupported):
-		writeError(w, http.StatusBadRequest, "this plugin was made for a different version of Matinee")
+		writeError(w, http.StatusBadRequest, "this plugin was made for a different version of Denlight")
 	case err != nil:
 		s.serverError(w, err)
 	default:

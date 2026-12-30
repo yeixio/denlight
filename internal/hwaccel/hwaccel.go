@@ -4,7 +4,7 @@
 // Only some of these backends run on hardware the maintainers own, so the
 // argument building is covered by unit tests for every backend; detection at
 // startup (see detect.go) then proves a backend works on the machine at hand
-// before Matinee relies on it.
+// before Denlight relies on it.
 package hwaccel
 
 import (
@@ -31,7 +31,7 @@ const (
 	HWDecode Kind = "hwdecode"
 )
 
-// Kinds lists every backend in the order Matinee prefers them when it picks
+// Kinds lists every backend in the order Denlight prefers them when it picks
 // one itself. Detection only tries the ones that make sense on the running OS.
 var Kinds = []Kind{NVENC, VAAPI, QSV, VideoToolbox, AMF, V4L2}
 
@@ -48,7 +48,7 @@ var names = map[Kind]string{
 // Name is the backend's name as people know it.
 func (k Kind) Name() string { return names[k] }
 
-// Valid says whether k is a backend Matinee knows.
+// Valid says whether k is a backend Denlight knows.
 func (k Kind) Valid() bool { _, ok := names[k]; return ok }
 
 // encoder is each backend's H.264 encoder in FFmpeg.

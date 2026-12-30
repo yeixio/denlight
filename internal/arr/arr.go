@@ -1,9 +1,9 @@
 // Package arr talks to Radarr (movies) and Sonarr (TV), the apps many people
 // run next to their media server to find and download what they watch.
-// Matinee uses them to add titles people ask for, list what's coming soon,
+// Denlight uses them to add titles people ask for, list what's coming soon,
 // change a title's quality profile and replace a bad file.
 //
-// It's a built-in integration. Everything Matinee needs from these apps goes
+// It's a built-in integration. Everything Denlight needs from these apps goes
 // through Client, so the rest of the server doesn't know their APIs, and the
 // integration can move behind the plugin framework later without the HTTP
 // API changing.
@@ -23,10 +23,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yeixio/matinee/internal/namefix"
+	"github.com/yeixio/denlight/internal/namefix"
 )
 
-// App is one of the apps Matinee connects to.
+// App is one of the apps Denlight connects to.
 type App string
 
 const (
@@ -34,7 +34,7 @@ const (
 	Sonarr App = "sonarr" // TV shows
 )
 
-// Apps lists the apps Matinee connects to.
+// Apps lists the apps Denlight connects to.
 var Apps = []App{Radarr, Sonarr}
 
 // ParseApp reads an app's name, as used in URLs.
@@ -57,12 +57,12 @@ func (a App) Name() string {
 // SettingKey is the setting that holds an app's Config, as JSON.
 func SettingKey(app App) string { return "arr_" + string(app) }
 
-// Config is how Matinee reaches one app, set by an admin. The API key stays
+// Config is how Denlight reaches one app, set by an admin. The API key stays
 // on the server.
 type Config struct {
 	URL    string `json:"url"`
 	APIKey string `json:"apiKey"`
-	// What titles added from Matinee get, unless whoever adds one picks another profile.
+	// What titles added from Denlight get, unless whoever adds one picks another profile.
 	QualityProfileID int    `json:"qualityProfileId"`
 	RootFolder       string `json:"rootFolder"`
 }
@@ -233,7 +233,7 @@ type Status struct {
 	AppName string `json:"appName"`
 	Version string `json:"version"`
 	// BoxOfficeID is set when the app is Box Office (github.com/yeixio/boxoffice)
-	// answering as Radarr or Sonarr: the same id on both, so Matinee knows
+	// answering as Radarr or Sonarr: the same id on both, so Denlight knows
 	// they're one server.
 	BoxOfficeID string `json:"boxOfficeId,omitempty"`
 	// BoxOfficeFeatures lists what that Box Office adds to the API, such as

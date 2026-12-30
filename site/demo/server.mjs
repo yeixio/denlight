@@ -1,4 +1,4 @@
-// Runs a Matinee server on the demo library for the docs' screenshots:
+// Runs a Denlight server on the demo library for the docs' screenshots:
 // startServer builds it pointed at the TMDB stand-in and starts it with a
 // fresh data folder; setUp makes the admin and the libraries, and waits for
 // the scan, the metadata and the media analysis to finish.
@@ -14,7 +14,7 @@ import { makeLibrary } from './library.mjs'
 
 const repo = path.resolve(import.meta.dirname, '../..')
 // The README's public-domain library builds in a folder of its own.
-export const cache = path.join(import.meta.dirname, process.env.MATINEE_DEMO_LIBRARY === 'public' ? '.cache-public' : '.cache')
+export const cache = path.join(import.meta.dirname, process.env.DENLIGHT_DEMO_LIBRARY === 'public' ? '.cache-public' : '.cache')
 const tmdbPort = 7399
 /** Where the stand-in Overseerr listens, for Settings → Overseerr. */
 export const overseerrURL = 'http://127.0.0.1:7400'
@@ -54,12 +54,12 @@ export async function startServer() {
   const podcasts = await startFakePodcasts(podcastsPort, images, episode, radio, live)
   const openSubtitles = await startFakeOpenSubtitles(openSubtitlesPort)
 
-  const bin = path.join(cache, 'matinee')
-  const pkg = 'github.com/yeixio/matinee/internal/metadata'
+  const bin = path.join(cache, 'denlight')
+  const pkg = 'github.com/yeixio/denlight/internal/metadata'
   // The server embeds the web player, so build it from this checkout first.
   execFileSync('pnpm', ['install', '--frozen-lockfile'], { cwd: path.join(repo, 'web'), stdio: 'inherit' })
   execFileSync('pnpm', ['build'], { cwd: path.join(repo, 'web'), stdio: 'inherit' })
-  execFileSync('go', ['build', '-o', bin, '-ldflags', `-X github.com/yeixio/matinee/internal/version.Version=${version()} -X ${pkg}.TMDBBaseURL=http://127.0.0.1:${tmdbPort}/3 -X ${pkg}.TMDBImageURL=http://127.0.0.1:${tmdbPort}/t/p/ -X ${pkg}.OMDbBaseURL=http://127.0.0.1:${tmdbPort}/omdb/ -X github.com/yeixio/matinee/internal/overseerr.imageBase=http://127.0.0.1:${tmdbPort}/t/p/ -X github.com/yeixio/matinee/internal/podcast.IndexBase=http://127.0.0.1:${podcastsPort}/api/1.0 -X github.com/yeixio/matinee/internal/radio.DirectoryBase=http://127.0.0.1:${podcastsPort} -X github.com/yeixio/matinee/internal/livetv.IPTVOrgBase=http://127.0.0.1:${podcastsPort}/iptv-org -X github.com/yeixio/matinee/internal/subtitle.OpenSubtitlesBase=http://127.0.0.1:${openSubtitlesPort}/api/v1`, './cmd/matinee'], { cwd: repo, stdio: 'inherit' })
+  execFileSync('go', ['build', '-o', bin, '-ldflags', `-X github.com/yeixio/denlight/internal/version.Version=${version()} -X ${pkg}.TMDBBaseURL=http://127.0.0.1:${tmdbPort}/3 -X ${pkg}.TMDBImageURL=http://127.0.0.1:${tmdbPort}/t/p/ -X ${pkg}.OMDbBaseURL=http://127.0.0.1:${tmdbPort}/omdb/ -X github.com/yeixio/denlight/internal/overseerr.imageBase=http://127.0.0.1:${tmdbPort}/t/p/ -X github.com/yeixio/denlight/internal/podcast.IndexBase=http://127.0.0.1:${podcastsPort}/api/1.0 -X github.com/yeixio/denlight/internal/radio.DirectoryBase=http://127.0.0.1:${podcastsPort} -X github.com/yeixio/denlight/internal/livetv.IPTVOrgBase=http://127.0.0.1:${podcastsPort}/iptv-org -X github.com/yeixio/denlight/internal/subtitle.OpenSubtitlesBase=http://127.0.0.1:${openSubtitlesPort}/api/v1`, './cmd/denlight'], { cwd: repo, stdio: 'inherit' })
 
   const data = path.join(cache, 'data')
   rmSync(data, { recursive: true, force: true })
@@ -67,21 +67,21 @@ export async function startServer() {
   const proc = spawn(bin, [], {
     env: {
       ...process.env,
-      MATINEE_ADDR: `127.0.0.1:${port}`,
-      MATINEE_DATA_DIR: data,
-      MATINEE_TMDB_KEY: 'demo0000000000000000000000007c3e', // a made-up key, as long as a real one
+      DENLIGHT_ADDR: `127.0.0.1:${port}`,
+      DENLIGHT_DATA_DIR: data,
+      DENLIGHT_TMDB_KEY: 'demo0000000000000000000000007c3e', // a made-up key, as long as a real one
       // Scores on title pages, from the OMDb stand-in.
-      MATINEE_OMDB_KEY: 'demo7c3e',
-      MATINEE_WIKIDATA: 'false',
-      MATINEE_MUSICBRAINZ: 'false',
-      MATINEE_OPENLIBRARY: 'false',
-      MATINEE_DISCOVERY: 'false',
-      MATINEE_SCAN_INTERVAL: '0',
-      MATINEE_MEDIA_ROOT: media,
-      MATINEE_SERVER_NAME: 'Home theater',
+      DENLIGHT_OMDB_KEY: 'demo7c3e',
+      DENLIGHT_WIKIDATA: 'false',
+      DENLIGHT_MUSICBRAINZ: 'false',
+      DENLIGHT_OPENLIBRARY: 'false',
+      DENLIGHT_DISCOVERY: 'false',
+      DENLIGHT_SCAN_INTERVAL: '0',
+      DENLIGHT_MEDIA_ROOT: media,
+      DENLIGHT_SERVER_NAME: 'Home theater',
       // The stand-in podcast host is on this machine.
-      MATINEE_PODCASTS_HOME_NETWORK: 'true',
-      MATINEE_PLUGIN_CATALOG: `http://127.0.0.1:${tmdbPort}/plugins.json`,
+      DENLIGHT_PODCASTS_HOME_NETWORK: 'true',
+      DENLIGHT_PLUGIN_CATALOG: `http://127.0.0.1:${tmdbPort}/plugins.json`,
     },
     stdio: ['ignore', 'ignore', process.env.DEBUG ? 'inherit' : 'ignore'],
   })

@@ -17,7 +17,7 @@ import (
 func TestOpenWaitsForPostgres(t *testing.T) {
 	var tries int
 	start := time.Now()
-	_, err := OpenWith("postgres://matinee:x@127.0.0.1:1/matinee?connect_timeout=1", Options{
+	_, err := OpenWith("postgres://denlight:x@127.0.0.1:1/denlight?connect_timeout=1", Options{
 		Wait:    1500 * time.Millisecond,
 		Waiting: func(error, time.Duration) { tries++ },
 	})
@@ -38,7 +38,7 @@ func TestOpenWaitsForPostgres(t *testing.T) {
 // Without a wait, it tries once.
 func TestOpenWithoutWaitTriesOnce(t *testing.T) {
 	var tries int
-	_, err := OpenWith("postgres://matinee:x@127.0.0.1:1/matinee?connect_timeout=1", Options{
+	_, err := OpenWith("postgres://denlight:x@127.0.0.1:1/denlight?connect_timeout=1", Options{
 		Waiting: func(error, time.Duration) { tries++ },
 	})
 	if err == nil || tries != 0 {
@@ -48,7 +48,7 @@ func TestOpenWithoutWaitTriesOnce(t *testing.T) {
 
 // A negative wait keeps trying past any deadline, until it's stopped.
 func TestWaitForever(t *testing.T) {
-	conn, err := sql.Open("pgx", "postgres://matinee:x@127.0.0.1:1/matinee?connect_timeout=1")
+	conn, err := sql.Open("pgx", "postgres://denlight:x@127.0.0.1:1/denlight?connect_timeout=1")
 	if err != nil {
 		t.Fatal(err)
 	}

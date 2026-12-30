@@ -186,7 +186,7 @@ export function runtimeLabel(f: ItemFilter, shows: boolean): string | undefined 
   return i18n.t(`common:filter.runtime.${shows ? 'episodes' : 'titles'}.${which}`, { min: a, max: b })
 }
 
-const storageKey = (libraryId: number) => `matinee-library-filter:${libraryId}`
+const storageKey = (libraryId: number) => `denlight-library-filter:${libraryId}`
 
 // useLibraryFilter keeps a library page's filter in its URL, and remembers
 // it per library, so coming back to the library shows it the same way.

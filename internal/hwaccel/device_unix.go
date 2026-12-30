@@ -25,7 +25,7 @@ func deviceProblem(path string) string {
 				gid = fmt.Sprintf("group %d, which owns it", sys.Gid)
 			}
 		}
-		return fmt.Sprintf("Matinee isn't allowed to open the GPU at %s. Add Matinee's user to %s "+
+		return fmt.Sprintf("Denlight isn't allowed to open the GPU at %s. Add Denlight's user to %s "+
 			"(Helm: gpu.vaapi.groups; Docker: group_add).", path, gid)
 	case errors.Is(err, syscall.EPERM):
 		// The container's device rules, not file permissions.

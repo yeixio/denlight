@@ -25,7 +25,7 @@ import (
 	"time"
 )
 
-// The test binary stands in for matinee-pcremote when FAKE_PCREMOTE is set.
+// The test binary stands in for denlight-pcremote when FAKE_PCREMOTE is set.
 func TestMain(m *testing.M) {
 	if os.Getenv("FAKE_PCREMOTE") != "" {
 		os.Exit(fakeBridge(os.Args[1:]))
@@ -45,8 +45,8 @@ func fakeBridge(args []string) int {
 	case "query":
 		fmt.Println(`{"launchQuery":"&corever=1"}`)
 	case "play":
-		if os.Getenv("MATINEE_PC_RTSP") != "rtsp://pc:48010" || len(os.Getenv("MATINEE_PC_RIKEY")) != 32 {
-			os.Stdout.Write(msgBytes('E', []byte(`{"error":"bad launch `+os.Getenv("MATINEE_PC_RTSP")+`"}`)))
+		if os.Getenv("DENLIGHT_PC_RTSP") != "rtsp://pc:48010" || len(os.Getenv("DENLIGHT_PC_RIKEY")) != 32 {
+			os.Stdout.Write(msgBytes('E', []byte(`{"error":"bad launch `+os.Getenv("DENLIGHT_PC_RTSP")+`"}`)))
 			return 1
 		}
 		os.Stdout.Write(msgBytes('I', []byte(`{"width":1920,"height":1080,"fps":60}`)))
@@ -260,7 +260,7 @@ func TestPair(t *testing.T) {
 	if _, err := c.Info(context.Background(), other); err == nil {
 		t.Fatal("a different PC certificate was taken")
 	}
-	// Once the PC forgets Matinee, it says so.
+	// Once the PC forgets Denlight, it says so.
 	if err := c.Unpair(context.Background(), pc); err != nil {
 		t.Fatal(err)
 	}

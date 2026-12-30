@@ -16,7 +16,7 @@ import (
 )
 
 // Dev runs a plugin's server part straight from the folder it's built in,
-// the way a server runs it, for the matinee-plugin tool: what the plugin
+// the way a server runs it, for the denlight-plugin tool: what the plugin
 // makes of each file in a folder, what it looks up, and how it takes events.
 type Dev struct {
 	Manifest Manifest

@@ -1,18 +1,18 @@
 ---
 title: Home Assistant
-description: See what's playing on every Matinee player in Home Assistant, control them, and automate around what you watch. No API keys.
+description: See what's playing on every Denlight player in Home Assistant, control them, and automate around what you watch. No API keys.
 since: v0.1.1
 sidebar:
   order: 8
 ---
 
-Connect Matinee to [Home Assistant](https://www.home-assistant.io/) and every Matinee player in your home shows up there: the web player in each browser, the phone and tablet apps, and the TV apps. You can see what each one is playing, pause it, start a film on the living room TV, set a sleep timer, and build automations around what you watch, such as dimming the lights when a movie starts.
+Connect Denlight to [Home Assistant](https://www.home-assistant.io/) and every Denlight player in your home shows up there: the web player in each browser, the phone and tablet apps, and the TV apps. You can see what each one is playing, pause it, start a film on the living room TV, set a sleep timer, and build automations around what you watch, such as dimming the lights when a movie starts.
 
-Setting it up works like signing in a TV: Home Assistant finds Matinee on your network and shows a code, and you approve it in Matinee. There are no API keys or passwords to copy.
+Setting it up works like signing in a TV: Home Assistant finds Denlight on your network and shows a code, and you approve it in Denlight. There are no API keys or passwords to copy.
 
 ## What you get
 
-- **A media player for every Matinee player.** Each shows what's playing (with its poster), how far in it is, and who's watching, and takes play, pause, seek, stop, next episode and volume where the device has its own. Players come and go by themselves as apps open and close.
+- **A media player for every Denlight player.** Each shows what's playing (with its poster), how far in it is, and who's watching, and takes play, pause, seek, stop, next episode and volume where the device has its own. Players come and go by themselves as apps open and close.
 - **Start anything on any player.** Pick from your libraries in Home Assistant's media browser, or name a title in an automation: _play "The Muppet Movie" on the living room TV_. A show starts at the next episode the person on that device hasn't watched.
 - **A sleep timer and subtitles** for each player, as actions.
 - **Sensors:** how many players are playing right now (and what), how many titles each library has, and the newest addition.
@@ -21,19 +21,19 @@ Setting it up works like signing in a TV: Home Assistant finds Matinee on your n
 
 ## Setting it up
 
-You need a Matinee admin account, and Home Assistant 2026.1 or newer.
+You need a Denlight admin account, and Home Assistant 2026.1 or newer.
 
-1. **Install the integration.** In Home Assistant, open **HACS**, choose **Custom repositories** in the menu, and add `https://github.com/yeixio/matinee-home-assistant` as an **Integration**. Then search HACS for **Matinee**, download it, and restart Home Assistant.
-2. **Add Matinee.** When Matinee is on the same network, Home Assistant finds it by itself: open **Settings → Devices & services**, where Matinee waits under **Discovered**, and click **Add**. Otherwise click **Add integration**, pick **Matinee**, and type the address you open Matinee at, such as `http://192.168.1.20:7171`.
-3. **Approve the code.** Home Assistant shows a code and a link to your server's **/link** page. Open it on any phone or computer signed in to Matinee as an admin, check that it says **Home Assistant**, and click **Sign in**. Home Assistant carries on by itself.
+1. **Install the integration.** In Home Assistant, open **HACS**, choose **Custom repositories** in the menu, and add `https://github.com/yeixio/denlight-home-assistant` as an **Integration**. Then search HACS for **Denlight**, download it, and restart Home Assistant.
+2. **Add Denlight.** When Denlight is on the same network, Home Assistant finds it by itself: open **Settings → Devices & services**, where Denlight waits under **Discovered**, and click **Add**. Otherwise click **Add integration**, pick **Denlight**, and type the address you open Denlight at, such as `http://192.168.1.20:7171`.
+3. **Approve the code.** Home Assistant shows a code and a link to your server's **/link** page. Open it on any phone or computer signed in to Denlight as an admin, check that it says **Home Assistant**, and click **Sign in**. Home Assistant carries on by itself.
 
 ![Approving Home Assistant on the server's /link page](../images/link-home-assistant.webp)
 
-Home Assistant then appears in Matinee under **Settings → You → Your devices**, where you can sign it out at any time. It stays signed in as long as it's in use, so you won't have to do this again.
+Home Assistant then appears in Denlight under **Settings → You → Your devices**, where you can sign it out at any time. It stays signed in as long as it's in use, so you won't have to do this again.
 
 ## Controlling players
 
-Every Matinee player that's open shows up as a media player named after its device, such as _Living room TV_ or _Firefox on macOS_. A player that's closed shows as off, and comes back when the app opens again. Players work whether someone signed in or is watching at home without an account.
+Every Denlight player that's open shows up as a media player named after its device, such as _Living room TV_ or _Firefox on macOS_. A player that's closed shows as off, and comes back when the app opens again. Players work whether someone signed in or is watching at home without an account.
 
 When Home Assistant (or anything else) controls a player, the player says so for a moment, so nobody wonders why the film paused by itself:
 
@@ -41,7 +41,7 @@ When Home Assistant (or anything else) controls a player, the player says so for
 
 A few things to know:
 
-- The apps take commands while they're open on screen. A phone in someone's pocket isn't a player until they open Matinee.
+- The apps take commands while they're open on screen. A phone in someone's pocket isn't a player until they open Denlight.
 - TVs keep the volume to the TV itself, so TV players offer no volume control in Home Assistant.
 - In the web player, one tab per browser listens. The tab with the player open takes over.
 - A kids profile only plays what it could pick by itself. Starting something else on its player fails, and Home Assistant says the title wasn't found.
@@ -59,25 +59,25 @@ data:
   media_content_id: The Muppet Movie
 ```
 
-The content type can be `movie`, `tvshow`, `episode` or `music`, and narrows the search; the title doesn't have to be exact. To start partway, add `extra: { position: 600 }` (seconds). Items picked in the media browser use ids like `matinee://item/123`, which always mean that exact title.
+The content type can be `movie`, `tvshow`, `episode` or `music`, and narrows the search; the title doesn't have to be exact. To start partway, add `extra: { position: 600 }` (seconds). Items picked in the media browser use ids like `denlight://item/123`, which always mean that exact title.
 
 ### The sleep timer
 
-The **Matinee: Sleep timer** action works like the [player's own sleep timer](/docs/watching/playing/#sleep-timer): pause after so many minutes, or stop at the end of the episode or movie.
+The **Denlight: Sleep timer** action works like the [player's own sleep timer](/docs/watching/playing/#sleep-timer): pause after so many minutes, or stop at the end of the episode or movie.
 
 ```yaml
-action: matinee.sleep_timer
+action: denlight.sleep_timer
 target:
   entity_id: media_player.bedroom_tv
 data:
   minutes: 30 # or end_of_item: true; 0 turns it off
 ```
 
-**Matinee: Set subtitles** shows a subtitle track by its id, or none with an empty track. The player's `subtitles` attribute says which track is showing.
+**Denlight: Set subtitles** shows a subtitle track by its id, or none with an empty track. The player's `subtitles` attribute says which track is showing.
 
 ## Automations
 
-The **Activity** event entity fires for everything that happens, so you can pick it as a trigger in the automation editor. The same events arrive on Home Assistant's event bus as `matinee_event`, with:
+The **Activity** event entity fires for everything that happens, so you can pick it as a trigger in the automation editor. The same events arrive on Home Assistant's event bus as `denlight_event`, with:
 
 | Field | What it is |
 | --- | --- |
@@ -109,20 +109,20 @@ Tell everyone when a new episode arrives:
 ```yaml
 triggers:
   - trigger: event
-    event_type: matinee_event
+    event_type: denlight_event
     event_data:
       type: item_added
       kind: episode
 actions:
   - action: notify.notify
     data:
-      message: "New on Matinee: {{ trigger.event.data.show }}, {{ trigger.event.data.title }}"
+      message: "New on Denlight: {{ trigger.event.data.show }}, {{ trigger.event.data.title }}"
 ```
 
 ## If something's wrong
 
-- **Matinee wasn't discovered.** Discovery only works when Home Assistant and Matinee are on the same network. Add it by address instead. A server in Kubernetes is discovered when the Helm chart's discovery is on (see [Kubernetes](/docs/server/kubernetes/#the-apps-at-home)).
-- **"That account isn't a Matinee admin".** Approve the code while signed in as an admin. Home Assistant needs to see and control every player, which only admins may.
+- **Denlight wasn't discovered.** Discovery only works when Home Assistant and Denlight are on the same network. Add it by address instead. A server in Kubernetes is discovered when the Helm chart's discovery is on (see [Kubernetes](/docs/server/kubernetes/#the-apps-at-home)).
+- **"That account isn't a Denlight admin".** Approve the code while signed in as an admin. Home Assistant needs to see and control every player, which only admins may.
 - **A player doesn't show up.** Update the app or reload the web player: players from before this feature don't report what they play.
 - **Home Assistant asks to sign in again.** Someone signed it out under **Settings → You → Your devices**, or removed the admin account it used. Click **Reconfigure** and approve a new code.
-- **Players show as unavailable.** Home Assistant lost its connection to Matinee and reconnects by itself, waiting a little longer each time, up to a minute.
+- **Players show as unavailable.** Home Assistant lost its connection to Denlight and reconnects by itself, waiting a little longer each time, up to a minute.

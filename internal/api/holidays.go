@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // Holiday rows: in the weeks before a holiday, Home has a row of titles for

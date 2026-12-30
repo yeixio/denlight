@@ -23,7 +23,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/yeixio/matinee/internal/probe"
+	"github.com/yeixio/denlight/internal/probe"
 )
 
 const (

@@ -52,7 +52,7 @@ func LoadKey(path string) (ed25519.PrivateKey, error) {
 	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
 		return nil, err
 	}
-	b := pem.EncodeToMemory(&pem.Block{Type: "MATINEE SERVER KEY", Bytes: key.Seed()})
+	b := pem.EncodeToMemory(&pem.Block{Type: "DENLIGHT SERVER KEY", Bytes: key.Seed()})
 	return key, os.WriteFile(path, b, 0o600)
 }
 

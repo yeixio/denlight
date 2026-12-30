@@ -6,7 +6,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/yeixio/matinee/internal/store"
+	"github.com/yeixio/denlight/internal/store"
 )
 
 // The home screen's genre rows: a few genres from the library, a different
