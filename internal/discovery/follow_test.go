@@ -143,3 +143,40 @@ func hostPort(t *testing.T, raw string) (string, int) {
 	}
 	return u.Hostname(), p
 }
+
+// A following announcer uses the old service type as well as the new one,
+// so apps from before the rename still find the server.
+func TestFollowAnnouncesEveryServiceType(t *testing.T) {
+	oldReg := register
+	t.Cleanup(func() { register = oldReg })
+
+	var mu sync.Mutex
+	got := map[string]bool{}
+	both := make(chan struct{})
+	register = func(_, service, _ string, _ int, _ []string, _ []net.Interface) (shutdowner, error) {
+		mu.Lock()
+		defer mu.Unlock()
+		got[service] = true
+		if len(got) == len(services) {
+			close(both)
+		}
+		return &fakeServer{shut: make(chan struct{})}, nil
+	}
+
+	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan error)
+	go func() {
+		done <- Follow(ctx, Announcement{Port: 7172, Home: true}, slog.New(slog.DiscardHandler), func(context.Context) bool { return true }, time.Hour)
+	}()
+	select {
+	case <-both:
+	case <-time.After(5 * time.Second):
+		mu.Lock()
+		defer mu.Unlock()
+		t.Fatalf("announced as %v, want %v", got, services)
+	}
+	cancel()
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+}
