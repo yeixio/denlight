@@ -16,28 +16,31 @@ import (
 // stops announcing and the new one starts, and the apps aren't sent to an
 // address nothing listens on anymore.
 func Follow(ctx context.Context, a Announcement, log *slog.Logger, serving func(context.Context) bool, every time.Duration) error {
-	var server shutdowner
-	defer func() {
-		if server != nil {
-			server.Shutdown()
+	var servers []shutdowner
+	shutdown := func() {
+		for _, s := range servers {
+			s.Shutdown()
 		}
-	}()
+		servers = nil
+	}
+	defer shutdown()
 	tick := time.NewTicker(every)
 	defer tick.Stop()
 	for {
 		on := serving(ctx)
 		switch {
-		case on && server == nil:
-			s, err := register(instanceName(a), Service, "local.", a.Port, a.TXT(), homeInterfaces())
+		case on && servers == nil:
+			// Under the old service type too, or apps from before the
+			// rename don't find the server.
+			s, err := registerAll(instanceName(a), a, homeInterfaces())
 			if err != nil {
 				log.Warn("can't announce on the local network yet; trying again", "err", err, "retry_in", every)
 				break
 			}
-			server = s
+			servers = s
 			log.Info("announcing on the local network: the server is on this node", "name", instanceName(a), "port", a.Port, "url", a.URL)
-		case !on && server != nil:
-			server.Shutdown()
-			server = nil
+		case !on && servers != nil:
+			shutdown()
 			log.Info("stopped announcing: the server isn't on this node anymore", "port", a.Port)
 		}
 		select {
