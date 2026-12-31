@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://denlight.yeix.io/sitemap-index.xml
